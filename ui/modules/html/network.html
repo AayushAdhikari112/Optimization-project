@@ -56,4 +56,87 @@
             <button class="btn-disable">Disconnect in Sleep</button>
         </div>
     </div>
+
+    <!-- ==========================================
+         LOW-LATENCY GAMING & SECURE DNS ENGINE
+         ========================================== -->
+    <div style="margin: 28px 0 16px 0; border-top: 1px solid var(--border); padding-top: 24px;">
+        <h3 style="font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 4px;">Low-Latency Gaming &amp; DNS Engine</h3>
+        <p style="font-size: 13px; color: var(--text3); margin: 0;">Minimize packet wait times, stop Windows bandwidth throttling, and switch to high-speed encrypted DNS resolvers.</p>
+    </div>
+
+    <!-- Nagle's Algorithm & TCPNoDelay -->
+    <div class="opt-card">
+        <div class="opt-card-header">
+            <span class="opt-category">Multiplayer Gaming</span>
+            <span class="opt-risk-badge risk-advanced">⚡ HIGH IMPACT</span>
+        </div>
+        <div class="opt-title">Disable Nagle's Algorithm (TCPNoDelay)</div>
+        <div class="opt-grid">
+            <div class="opt-row"><span class="opt-label">Status</span><span class="opt-val bad">Packet Buffering Active</span></div>
+            <div class="opt-row"><span class="opt-label">Impact</span><span class="opt-val bad">Small TCP Packets Delayed</span></div>
+        </div>
+        <div class="opt-recommendation" style="border-color: #2563eb;">
+            <div class="opt-rec-title" style="color: #2563eb;">Recommendation</div>
+            <div class="opt-rec-text" style="color: #2563eb;">ENABLE TCPNODELAY</div>
+        </div>
+        <div class="opt-why">
+            <strong>Why?</strong>
+            Nagle's Algorithm buffers multiple small network packets together to save bandwidth before sending. In real-time multiplayer games (CS2, Valorant, Apex, Rocket League), this buffering creates artificial ping latency and hit registration delay. Enabling TCPNoDelay sends game packets immediately.
+        </div>
+        <div class="opt-actions">
+            <button class="btn-keep" onclick="runOpt(this, 'powershell -NoProfile -Command &quot;Get-NetAdapter | Where-Object Status -eq Up | ForEach-Object { Remove-ItemProperty -Path (\&quot;HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\\&quot; + $_.InterfaceGuid) -Name TcpAckFrequency, TCPNoDelay -ErrorAction SilentlyContinue }&quot;')">Leave Default</button>
+            <button class="btn-disable" onclick="runOpt(this, 'powershell -NoProfile -Command &quot;Get-NetAdapter | Where-Object Status -eq Up | ForEach-Object { $p = \&quot;HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\\&quot; + $_.InterfaceGuid; Set-ItemProperty -Path $p -Name TcpAckFrequency -Value 1 -Type DWord; Set-ItemProperty -Path $p -Name TCPNoDelay -Value 1 -Type DWord }&quot;')">Enable TCPNoDelay</button>
+        </div>
+    </div>
+
+    <!-- Network Throttling Index -->
+    <div class="opt-card">
+        <div class="opt-card-header">
+            <span class="opt-category">Network Throughput</span>
+            <span class="opt-risk-badge risk-safe">🟢 SAFE</span>
+        </div>
+        <div class="opt-title">Disable Windows Multimedia Network Throttling</div>
+        <div class="opt-grid">
+            <div class="opt-row"><span class="opt-label">Status</span><span class="opt-val bad">Throttled (Default: 10)</span></div>
+            <div class="opt-row"><span class="opt-label">Throughput</span><span class="opt-val bad">Capped during Audio/Video</span></div>
+        </div>
+        <div class="opt-recommendation" style="border-color: #16a34a;">
+            <div class="opt-rec-title" style="color: #16a34a;">Recommendation</div>
+            <div class="opt-rec-text" style="color: #16a34a;">REMOVE NETWORK THROTTLING</div>
+        </div>
+        <div class="opt-why">
+            <strong>Why?</strong>
+            Windows deliberately restricts non-multimedia network traffic to 10,000 packets per millisecond whenever multimedia apps or background audio run. Disabling this throttling ensures maximum internet bandwidth for games and large downloads.
+        </div>
+        <div class="opt-actions">
+            <button class="btn-keep" onclick="runOpt(this, 'reg add &quot;HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile&quot; /v &quot;NetworkThrottlingIndex&quot; /t REG_DWORD /d 10 /f')">Default (Throttled)</button>
+            <button class="btn-disable" onclick="runOpt(this, 'reg add &quot;HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile&quot; /v &quot;NetworkThrottlingIndex&quot; /t REG_DWORD /d 4294967295 /f &amp;&amp; reg add &quot;HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile&quot; /v &quot;SystemResponsiveness&quot; /t REG_DWORD /d 0 /f')">Remove Throttling</button>
+        </div>
+    </div>
+
+    <!-- 1-Click Secure DNS Switcher Card -->
+    <div class="opt-card">
+        <div class="opt-card-header">
+            <span class="opt-category">DNS Resolution</span>
+            <span class="opt-risk-badge risk-safe">⚡ 1-CLICK DNS</span>
+        </div>
+        <div class="opt-title">High-Speed Secure DNS Resolver Switcher</div>
+        <div class="opt-grid">
+            <div class="opt-row"><span class="opt-label">Current Provider</span><span id="dnsCurrentLabel" class="opt-val">ISP Default / Automatic</span></div>
+            <div class="opt-row"><span class="opt-label">Encrypted Resolution</span><span class="opt-val">Supported</span></div>
+        </div>
+        <div class="opt-why">
+            <strong>Why use custom DNS?</strong>
+            Default ISP DNS servers are often slow, track your web history, and fail to resolve domains during peak hours. Switching to Cloudflare or Google drastically cuts domain lookup times and prevents ISP interception.
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;">
+            <button class="btn btn-secondary dns-pill-btn" data-dns="cloudflare" type="button" style="padding:6px 14px; font-size:12px;">Cloudflare 1.1.1.1 (Fastest)</button>
+            <button class="btn btn-secondary dns-pill-btn" data-dns="google" type="button" style="padding:6px 14px; font-size:12px;">Google 8.8.8.8 (Reliable)</button>
+            <button class="btn btn-secondary dns-pill-btn" data-dns="quad9" type="button" style="padding:6px 14px; font-size:12px;">Quad9 9.9.9.9 (Malware Block)</button>
+            <button class="btn btn-secondary dns-pill-btn" data-dns="adguard" type="button" style="padding:6px 14px; font-size:12px;">AdGuard (Ad-Blocking)</button>
+            <button class="btn btn-secondary dns-pill-btn" data-dns="dhcp" type="button" style="padding:6px 14px; font-size:12px;">Restore Automatic (DHCP)</button>
+        </div>
+        <div id="dnsToastStatus" style="font-size:12px; color:#16a34a; font-weight:600; margin-top:10px; display:none;">DNS updated successfully.</div>
+    </div>
 </section>

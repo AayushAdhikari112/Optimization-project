@@ -4,7 +4,7 @@ import { CatalogLoader } from './catalog/catalog-loader'
 import { ConfigManager } from './config/config'
 import { JobQueue } from './queue/job-queue'
 import { checkIsAdmin } from './elevation/elevation'
-import { createRestorePointStub } from './restore-point/restore-point'
+import { createRestorePoint } from './restore-point/restore-point'
 import { InstalledAppInfo, JobType } from '../shared/types'
 import { logger } from './logger/logger'
 
@@ -137,7 +137,7 @@ export function registerIpcHandlers(
 
   // 10. Create Restore Point
   ipcMain.handle('system:restore-point', async () => {
-    return await createRestorePointStub()
+    return await createRestorePoint()
   })
 
   // 11. Open External URL

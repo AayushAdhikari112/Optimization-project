@@ -336,8 +336,12 @@ function renderActionBar(): void {
 
     // If restore point requested for batch
     if (showRestorePrompt && appState.createRestorePointBeforeBatch) {
-      await window.electronAPI.createRestorePoint()
-      appState.announceAria('System restore point requested.')
+      const result = await window.electronAPI.createRestorePoint()
+      appState.announceAria(result.message)
+      if (!result.success) {
+        window.alert(result.message + ' Installation was stopped.')
+        return
+      }
     }
 
     const idsToInstall = Array.from(appState.selectedAppIds)

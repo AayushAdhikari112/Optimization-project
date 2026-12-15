@@ -1,9 +1,14 @@
 <section class="section" id="section-priv-telemetry">
     <div class="section-hero">
         <div class="section-hero-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
         </div>
-        <div><h2>Telemetry & Privacy</h2><p>Stop unnecessary background data collection to save resources and protect privacy.</p></div>
+        <div>
+            <h2>Telemetry & Privacy</h2>
+            <p>Stop unnecessary background data collection to save resources and protect privacy.</p>
+        </div>
     </div>
 
     <!-- Windows Telemetry -->
@@ -14,8 +19,10 @@
         </div>
         <div class="opt-title">Connected User Experiences and Telemetry</div>
         <div class="opt-grid">
-            <div class="opt-row"><span class="opt-label">Status</span><span class="opt-val bad">Running (Full Data)</span></div>
-            <div class="opt-row"><span class="opt-label">Background Impact</span><span class="opt-val bad">High CPU / Disk I/O</span></div>
+            <div class="opt-row"><span class="opt-label">Status</span><span class="opt-val bad">Running (Full
+                    Data)</span></div>
+            <div class="opt-row"><span class="opt-label">Background Impact</span><span class="opt-val bad">High CPU /
+                    Disk I/O</span></div>
         </div>
         <div class="opt-recommendation" style="border-color: hsl(38,96%,54%);">
             <div class="opt-rec-title" style="color: hsl(38,96%,65%);">Recommendation</div>
@@ -23,7 +30,9 @@
         </div>
         <div class="opt-why">
             <strong>Why?</strong>
-            The Windows Telemetry service (DiagTrack) constantly runs in the background, collecting usage data, keystrokes, and system metrics to send to Microsoft. This consumes CPU cycles and disk bandwidth unnecessarily. Disabling it improves privacy and system responsiveness.
+            The Windows Telemetry service (DiagTrack) constantly runs in the background, collecting usage data,
+            keystrokes, and system metrics to send to Microsoft. This consumes CPU cycles and disk bandwidth
+            unnecessarily. Disabling it improves privacy and system responsiveness.
         </div>
         <div class="opt-actions">
             <button class="btn-keep">Keep Enabled</button>
@@ -48,14 +57,16 @@
         </div>
         <div class="opt-why">
             <strong>Why?</strong>
-            Windows tracks the apps you use, files you open, and websites you browse to create an "Activity History." If cloud sync is on, this data is uploaded. Disabling it stops local caching and network uploads, freeing up small amounts of resources.
+            Windows tracks the apps you use, files you open, and websites you browse to create an "Activity History." If
+            cloud sync is on, this data is uploaded. Disabling it stops local caching and network uploads, freeing up
+            small amounts of resources.
         </div>
         <div class="opt-actions">
             <button class="btn-keep">Keep Enabled</button>
             <button class="btn-disable">Disable Activity History</button>
         </div>
     </div>
-    
+
     <!-- Location Tracking -->
     <div class="opt-card">
         <div class="opt-card-header">
@@ -73,11 +84,151 @@
         </div>
         <div class="opt-why">
             <strong>Why?</strong>
-            The Windows Location Service runs in the background to provide location data to apps like Weather or Maps. On a stationary Desktop PC, this is largely unnecessary. Disabling it stops the background polling. (Note: Keep enabled on laptops if you use Find My Device).
+            The Windows Location Service runs in the background to provide location data to apps like Weather or Maps.
+            On a stationary Desktop PC, this is largely unnecessary. Disabling it stops the background polling. (Note:
+            Keep enabled on laptops if you use Find My Device).
         </div>
         <div class="opt-actions">
             <button class="btn-keep">Keep Enabled</button>
             <button class="btn-disable">Disable Location</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         WINDOWS 11 24H2 & AI PRIVACY SHIELD
+         ========================================== -->
+    <div style="margin: 28px 0 16px 0; border-top: 1px solid var(--border); padding-top: 24px;">
+        <h3 style="font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 4px;">Windows 11 24H2 AI &amp;
+            Explorer Shield</h3>
+        <p style="font-size: 13px; color: var(--text3); margin: 0;">Neutralize background AI polling, web search
+            latency, and unwanted Windows 11 shell integrations.</p>
+    </div>
+
+    <!-- Windows Recall & AI Snapshots -->
+    <div class="opt-card">
+        <div class="opt-card-header">
+            <span class="opt-category">AI &amp; Workload</span>
+            <span class="opt-risk-badge risk-advanced">🛡️ RECOMMENDED</span>
+        </div>
+        <div class="opt-title">Windows Recall &amp; AI Analysis Engine</div>
+        <div class="opt-grid">
+            <div class="opt-row"><span class="opt-label">Status</span><span class="opt-val bad">Active / Polling</span>
+            </div>
+            <div class="opt-row"><span class="opt-label">Privacy Impact</span><span class="opt-val bad">Periodic Screen
+                    Snapshots</span></div>
+        </div>
+        <div class="opt-recommendation" style="border-color: #2563eb;">
+            <div class="opt-rec-title" style="color: #2563eb;">Recommendation</div>
+            <div class="opt-rec-text" style="color: #2563eb;">DISABLE RECALL SNAPSHOTS</div>
+        </div>
+        <div class="opt-why">
+            <strong>Why?</strong>
+            Windows Recall takes periodic screenshots of your desktop and indexes your workflow with background AI
+            models. Disabling it prevents continuous NPU/CPU polling, protects confidential data, and saves significant
+            SSD write endurance.
+        </div>
+        <div class="opt-actions">
+            <button class="btn-keep"
+                onclick="runOpt(this, 'reg delete &quot;HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI&quot; /v &quot;DisableAIDataAnalysis&quot; /f')">Keep
+                Enabled</button>
+            <button class="btn-disable"
+                onclick="runOpt(this, 'reg add &quot;HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI&quot; /v &quot;DisableAIDataAnalysis&quot; /t REG_DWORD /d 1 /f')">Disable
+                Recall &amp; Snapshots</button>
+        </div>
+    </div>
+
+    <!-- Microsoft Copilot AppX & Service -->
+    <div class="opt-card">
+        <div class="opt-card-header">
+            <span class="opt-category">AI Assistant</span>
+            <span class="opt-risk-badge risk-moderate">🟡 MODERATE</span>
+        </div>
+        <div class="opt-title">Microsoft Copilot Background Purge</div>
+        <div class="opt-grid">
+            <div class="opt-row"><span class="opt-label">Status</span><span class="opt-val bad">Enabled</span></div>
+            <div class="opt-row"><span class="opt-label">Memory Overhead</span><span class="opt-val bad">~450 MB RAM
+                    idle</span></div>
+        </div>
+        <div class="opt-recommendation" style="border-color: #2563eb;">
+            <div class="opt-rec-title" style="color: #2563eb;">Recommendation</div>
+            <div class="opt-rec-text" style="color: #2563eb;">DISABLE FOR GAMING / WORK</div>
+        </div>
+        <div class="opt-why">
+            <strong>Why?</strong>
+            The Copilot AppX package runs persistent background worker processes that check for user queries and
+            telemetry. Turning off Copilot frees up background memory and prevents taskbar interruptions.
+        </div>
+        <div class="opt-actions">
+            <button class="btn-keep"
+                onclick="runOpt(this, 'reg delete &quot;HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot&quot; /v &quot;TurnOffWindowsCopilot&quot; /f')">Keep
+                Enabled</button>
+            <button class="btn-disable"
+                onclick="runOpt(this, 'reg add &quot;HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot&quot; /v &quot;TurnOffWindowsCopilot&quot; /t REG_DWORD /d 1 /f &amp;&amp; reg add &quot;HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot&quot; /v &quot;TurnOffWindowsCopilot&quot; /t REG_DWORD /d 1 /f')">Disable
+                Copilot</button>
+        </div>
+    </div>
+
+    <!-- Bing Search in Start Menu -->
+    <div class="opt-card">
+        <div class="opt-card-header">
+            <span class="opt-category">Start Menu</span>
+            <span class="opt-risk-badge risk-safe">🟢 SAFE</span>
+        </div>
+        <div class="opt-title">Disable Bing Web Search in Start Menu</div>
+        <div class="opt-grid">
+            <div class="opt-row"><span class="opt-label">Status</span><span class="opt-val bad">Web Search Active</span>
+            </div>
+            <div class="opt-row"><span class="opt-label">Search Speed</span><span class="opt-val bad">Noticeable Query
+                    Lag</span></div>
+        </div>
+        <div class="opt-recommendation" style="border-color: #16a34a;">
+            <div class="opt-rec-title" style="color: #16a34a;">Recommendation</div>
+            <div class="opt-rec-text" style="color: #16a34a;">LOCAL INSTANT SEARCH ONLY</div>
+        </div>
+        <div class="opt-why">
+            <strong>Why?</strong>
+            Every character typed into the Start Menu is sent to Microsoft Bing servers to return web results and
+            sponsored links. Disabling it makes Start Menu search instantaneous and completely private.
+        </div>
+        <div class="opt-actions">
+            <button class="btn-keep"
+                onclick="runOpt(this, 'reg delete &quot;HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer&quot; /v &quot;DisableSearchBoxSuggestions&quot; /f &amp;&amp; reg add &quot;HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search&quot; /v &quot;BingSearchEnabled&quot; /t REG_DWORD /d 1 /f')">Keep
+                Enabled</button>
+            <button class="btn-disable"
+                onclick="runOpt(this, 'reg add &quot;HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer&quot; /v &quot;DisableSearchBoxSuggestions&quot; /t REG_DWORD /d 1 /f &amp;&amp; reg add &quot;HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search&quot; /v &quot;BingSearchEnabled&quot; /t REG_DWORD /d 0 /f')">Strip
+                Bing Web Search</button>
+        </div>
+    </div>
+
+    <!-- Classic Context Menu -->
+    <div class="opt-card">
+        <div class="opt-card-header">
+            <span class="opt-category">File Explorer</span>
+            <span class="opt-risk-badge risk-safe">🟢 SAFE</span>
+        </div>
+        <div class="opt-title">Restore Classic Responsive Context Menu</div>
+        <div class="opt-grid">
+            <div class="opt-row"><span class="opt-label">Status</span><span class="opt-val bad">Windows 11 Nested
+                    Menu</span></div>
+            <div class="opt-row"><span class="opt-label">Speed</span><span class="opt-val bad">Requires Extra
+                    Click</span></div>
+        </div>
+        <div class="opt-recommendation" style="border-color: #16a34a;">
+            <div class="opt-rec-title" style="color: #16a34a;">Recommendation</div>
+            <div class="opt-rec-text" style="color: #16a34a;">CLASSIC DIRECT MENU</div>
+        </div>
+        <div class="opt-why">
+            <strong>Why?</strong>
+            Windows 11 hides essential actions behind an extra "Show more options" click. Restoring the classic Windows
+            10 style menu displays all actions immediately with zero animation delay.
+        </div>
+        <div class="opt-actions">
+            <button class="btn-keep"
+                onclick="runOpt(this, 'reg delete &quot;HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}&quot; /f')">Keep
+                Windows 11 Menu</button>
+            <button class="btn-disable"
+                onclick="runOpt(this, 'reg add &quot;HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32&quot; /f /ve')">Restore
+                Classic Menu</button>
         </div>
     </div>
 </section>

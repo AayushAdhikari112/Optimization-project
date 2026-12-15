@@ -173,37 +173,3 @@ async function loadPowerPlans() {
         })
     })
 }
-
-
-// ─── Gaming Mode ─────────────────────────────────────────────
-async function loadGamingMode() {
-    const active = await invoke('gaming-mode-status')
-    updateGamingModeUI(active)
-}
-
-function updateGamingModeUI(active) {
-    const card    = document.getElementById('gamingModeCard')
-    const text    = document.getElementById('gmStatusText')
-    const startBtn= document.getElementById('gmStartBtn')
-    const stopBtn = document.getElementById('gmStopBtn')
-    if (card)  { card.classList.toggle('active', active) }
-    if (text)  text.textContent = active ? 'Gaming Mode ACTIVE' : 'Gaming Mode Inactive'
-    if (startBtn) startBtn.style.display = active ? 'none' : ''
-    if (stopBtn)  stopBtn.style.display  = active ? '' : 'none'
-}
-
-document.getElementById('gmStartBtn')?.addEventListener('click', async function () {
-    const result = await invoke('gaming-mode-start')
-    if (result && result.success) {
-        updateGamingModeUI(true)
-        addLog('Gaming Mode activated', 'info')
-    }
-})
-
-document.getElementById('gmStopBtn')?.addEventListener('click', async function () {
-    const result = await invoke('gaming-mode-stop')
-    updateGamingModeUI(false)
-    addLog('Gaming Mode deactivated — settings restored', 'success')
-})
-
-

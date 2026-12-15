@@ -1,6 +1,96 @@
 <!-- ============================================================
-     SECTION: SOFTWARE INSTALL (winget)
+     SECTION: SOFTWARE INSTALL & PACKAGE MANAGER (Native)
 ============================================================ -->
-<section class="section" id="section-software-install" style="padding: 0; min-height: 800px; height: calc(100vh - 40px); overflow: hidden;">
-    <iframe src="dist/renderer/index.html" style="width: 100%; height: 100%; border: none; border-radius: 8px; background: #0b0f19;" title="Software Install & Package Manager"></iframe>
+<section class="section" id="section-software-install">
+    
+    <!-- Top Section Header -->
+    <div class="sw-header-card">
+        <div class="sw-header-info">
+            <div class="sw-title-row">
+                <h2>Software &amp; Package Manager</h2>
+                <span class="sw-status-badge">
+                    <span class="sw-status-dot"></span>
+                    Checking WinGet…
+                </span>
+            </div>
+            <p>Curated repository of Windows applications and one-click developer bundles powered by <code>winget</code>.</p>
+        </div>
+        <div class="sw-header-actions">
+            <button id="swRefreshCatalogBtn" class="btn btn-secondary" type="button" title="Refresh package repository">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+                Sync Catalog
+            </button>
+        </div>
+    </div>
+
+    <!-- Curated Bundles Grid -->
+    <div class="sw-section-title">
+        <h3>Curated 1-Click Bundles</h3>
+        <span>Instantly set up your workstation with pre-configured software packs</span>
+    </div>
+
+    <div class="sw-bundles-grid" id="swBundlesGrid">
+        <!-- Rendered dynamically by software-manager.js -->
+    </div>
+
+    <!-- Catalog Filter Bar -->
+    <div class="sw-section-title" style="margin-top: 24px;">
+        <h3>Explore Application Catalog</h3>
+        <span id="swAppCountBadge">Loading catalog…</span>
+    </div>
+
+    <div class="sw-filter-toolbar">
+        <div class="sw-search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="sw-search-icon">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="swSearchInput" placeholder="Search applications by name, publisher, or tag..." aria-label="Search software">
+        </div>
+
+        <div class="sw-toolbar-options">
+            <button type="button" id="swManage" class="btn btn-secondary">Updates &amp; removal</button>
+
+            <select id="swCategorySelect" class="sw-select" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="Development">Development</option>
+                <option value="Browsers">Browsers</option>
+                <option value="Utilities">Utilities</option>
+                <option value="Media">Media &amp; Audio</option>
+                <option value="Gaming">Gaming &amp; Stream</option>
+                <option value="Productivity">Productivity</option>
+                <option value="Security">Security</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Category Pills Navigation -->
+    <div class="sw-category-pills" id="swCategoryPills">
+        <button class="sw-pill active" data-category="all" type="button">All Applications</button>
+        <button class="sw-pill" data-category="Development" type="button">Development</button>
+        <button class="sw-pill" data-category="Browsers" type="button">Browsers</button>
+        <button class="sw-pill" data-category="Utilities" type="button">Utilities</button>
+        <button class="sw-pill" data-category="Media" type="button">Media</button>
+        <button class="sw-pill" data-category="Gaming" type="button">Gaming</button>
+        <button class="sw-pill" data-category="Productivity" type="button">Productivity</button>
+        <button class="sw-pill" data-category="Security" type="button">Security</button>
+    </div>
+
+    <!-- Apps Cards Grid -->
+    <div class="sw-apps-grid" id="swAppsGrid">
+        <!-- Rendered dynamically by software-manager.js -->
+    </div>
+
+    <!-- Live Installation Queue Bar -->
+    <div id="swQueueToast" class="sw-queue-toast hidden">
+        <div class="sw-queue-info">
+            <div class="sw-spinner"></div>
+            <span id="swQueueText">Installing application...</span>
+        </div>
+        <button id="swQueueDismissBtn" class="sw-queue-dismiss" type="button">&times;</button>
+    </div>
+
 </section>

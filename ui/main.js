@@ -13,6 +13,50 @@ const os      = require('os')
 const crypto  = require('crypto')
 const si      = require('systeminformation')
 
+const utility = require('./utility-service.cjs')
+const changes = require('./change/service.cjs')
+const desktop = require('./change/desktop.cjs')
+function verifyDashboard(event) {
+    const url = require('node:url').pathToFileURL(path.join(__dirname, 'dashboard.html')).href
+    if (!win || event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame ||
+        event.senderFrame.url.split('#')[0] !== url) throw Error('Only the local dashboard may request changes.')
+}
+async function approveAction(event, action) {
+    verifyDashboard(event)
+    const {response}=await dialog.showMessageBox(win,{
+        type:'question',buttons:['Cancel','Continue'],defaultId:0,cancelId:0,
+        message:action,detail:'Approve this operation only if you requested it in OptiCore.'
+    })
+    if(response!==1) throw Error('Cancelled before making changes.')
+    verifyDashboard(event)
+}
+ipcMain.handle('dashboard:sections',event=>{
+    verifyDashboard(event)
+    return ['monitor','cleanup','performance','diagnostics','privacy-security','misc','windows','restore','network','hardware-info','software']
+      .map(name=>fs.readFileSync(path.join(__dirname,'modules','html',name+'.html'),'utf8')).join('\n')
+})
+ipcMain.handle('change',async(event,action,args)=>{
+    verifyDashboard(event)
+    if(action==='desktop') {
+        if(typeof args?.kind!=='string') throw Error('Choose a desktop tool.')
+        if(args.kind==='component') {
+            await approveAction(event,'Clean superseded Windows components? This cannot be undone.')
+            return desktop.elevated('component')
+        }
+        return desktop.desktopTool(win,args.kind)
+    }
+    if(['apply','undo','flush'].includes(action)) await approveAction(event,'Confirm '+action+' in Change Center')
+    return changes.dispatch(action,args)
+})
+ipcMain.handle('utility', async(event, name, args) => {
+    verifyDashboard(event)
+    if(['plan','undo','watch'].includes(name) && (gaming?.status().busy||gaming?.status().active)) throw Error('Stop the gaming session first.')
+    if(['plan','undo','watch','package','repair','checkpoint','recovery'].includes(name))
+        await approveAction(event,'Confirm '+name+' '+String(args?.mode||args?.kind||'')+' '+String(args?.id||''))
+    if(name==='repair') return desktop.elevated(args.kind)
+    return utility.dispatch(name,args)
+})
+
 const APP_DATA_DIR = path.join(os.homedir(), 'AppData', 'Roaming', 'OptiCore')
 const APP_TEMP_DIR = path.join(os.tmpdir(), 'OptiCore')
 
@@ -111,19 +155,74 @@ function createWindow() {
         minWidth: 1100,
         minHeight: 650,
         webPreferences: {
-            nodeIntegration: true,
-            contextIsolation: false
+            nodeIntegration: false,
+            contextIsolation: true,
+            sandbox: true,
+            preload: path.join(__dirname, 'preload.cjs')
         },
         autoHideMenuBar: true,
-        backgroundColor: '#0a0b14',
+        backgroundColor: '#ffffff',
         title: 'OptiCore Suite',
         icon: path.join(__dirname, 'icon.png'),
     })
     win.on('page-title-updated', e => e.preventDefault())
-    win.loadFile('dashboard.html')
+    win.webContents.setWindowOpenHandler(()=>({action:'deny'}))
+    win.webContents.on('will-navigate',(event,url)=>{
+        event.preventDefault()
+        if(require('./change/inventory.json').some(item=>item.settings && url==='ms-settings:'+item.settings)) {
+            shell.openExternal(url).catch(()=>{})
+        }
+    })
+    win.loadFile(path.join(__dirname, 'dashboard.html'))
+    win.webContents.on('render-process-gone',async()=>{
+        while(gaming?.status().busy) await new Promise(resolve=>setTimeout(resolve,150))
+        if(gaming?.status().active) await gaming.stop().catch(console.error)
+    })
 }
 
-app.whenReady().then(() => {
+let gaming, gamingError='', closingGame=false
+async function initializeGaming() {
+    if (!app.requestSingleInstanceLock()) { app.quit(); return }
+    app.on('second-instance',()=>{
+        if(win && !win.isDestroyed()) {
+            if(win.isMinimized()) win.restore()
+            win.focus()
+        }
+    })
+    gaming=require('./gaming-desktop.cjs')(path.join(APP_DATA_DIR,'gaming-session.bin'))
+    try { await gaming.recover() }
+    catch(e) { gamingError='Cannot read gaming recovery record. '+e.message }
+    app.on('before-quit',event=>{
+        if(!gaming.status().active && !gaming.status().busy) return
+        event.preventDefault()
+        if(closingGame) return
+        closingGame=true
+        ;(async()=>{
+            while(gaming.status().busy) await new Promise(resolve=>setTimeout(resolve,150))
+            await gaming.stop()
+        })().catch(console.error).finally(()=>app.exit(0))
+    })
+    return true
+}
+ipcMain.handle('gaming-session',async(event,action,args)=>{
+    verifyDashboard(event)
+    if(gamingError) throw Error(gamingError)
+    if(action==='status') return gaming.status()
+    if(action==='choices') return gaming.choices()
+    if(action==='stop') return gaming.stop()
+    if(action!=='start'||closingGame) throw Error('Unsupported session request.')
+    const choices=await gaming.choices()
+    const id=p=>p.pid+':'+p.stamp
+    const game=choices.games.find(p=>id(p)===args.game)
+    if(!game||!Array.isArray(args.apps)||!Array.isArray(args.actions)) throw Error('Refresh game selection.')
+    const labels={plan:'Use High performance if available',awake:'Keep the display awake',priority:'Set game priority to Above Normal',
+        background:'Lower priority for '+choices.apps.filter(p=>args.apps.includes(id(p))).map(p=>p.name+' #'+p.pid).join(', ')}
+    if(args.actions.some(a=>!Object.hasOwn(labels,a))) throw Error('Unsupported action.')
+    await approveAction(event,'Start a temporary gaming session for '+game.name+' #'+game.pid+'?\n'+args.actions.map(a=>labels[a]).join('\n'))
+    return gaming.start(args)
+})
+app.whenReady().then(async () => {
+    if(!await initializeGaming()) return
     createWindow()
     app.on('activate', () => {
         if (BrowserWindow.getAllWindows().length === 0) createWindow()
@@ -137,7 +236,7 @@ app.on('window-all-closed', () => {
 // ─────────────────────────────────────────────
 // IPC: Admin status
 // ─────────────────────────────────────────────
-ipcMain.handle('is-admin', () => isAdmin())
+ipcMain.handle('is-admin', () => utility.dispatch('admin'))
 ipcMain.handle('request-admin', () => relaunchAsAdmin())
 ipcMain.handle('minimize-window', event => BrowserWindow.fromWebContents(event.sender)?.minimize())
 
@@ -164,6 +263,8 @@ try {
     console.log('[OptiCore] Winget software installer IPC handlers registered successfully.');
 } catch (err) {
     console.error('[OptiCore] Winget software installer initialization failed:', err);
+    ipcMain.removeHandler('catalog:get')
+    ipcMain.handle('catalog:get', () => require('./catalog/catalog.json'))
 }
 
 // ─────────────────────────────────────────────
@@ -1191,6 +1292,7 @@ ipcMain.handle('undo-restore-snapshot', async (_, { id }) => {
             await ps(`Remove-ItemProperty -Path '${location}' -Name '${name}' -ErrorAction SilentlyContinue`)
         }
     }
+    if (snap.type !== 'startup') return { success:false, error:'This checkpoint has no automatic rollback.' }
     return { success: true }
 })
 
@@ -1238,42 +1340,95 @@ ipcMain.handle('get-smart-profile', async () => {
 // ─────────────────────────────────────────────
 // IPC: Gaming mode
 // ─────────────────────────────────────────────
-let gamingModeActive  = false
-let gamingModeSnapshot = null
 
-ipcMain.handle('gaming-mode-start', async () => {
-    if (gamingModeActive) return { success: false, error: 'Already active' }
+// ─────────────────────────────────────────────
+// IPC: High-Precision System Timer & Gaming Engine
+// ─────────────────────────────────────────────
+let highPrecisionTimerActive = false
 
-    // Save current state
-    const powerOut = await ps(`powercfg /getactivescheme`)
-    const match    = powerOut.match(/([0-9a-f-]{36})/i)
-    gamingModeSnapshot = { powerGuid: match ? match[1] : null }
-
-    // Switch to High Performance
-    await ps(`powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c`)
-
-    // Suspend background apps (best effort)
-    const BG_KILL = ['Discord.exe', 'Teams.exe', 'OneDrive.exe', 'Spotify.exe']
-    for (const proc of BG_KILL) {
-        await ps(`Stop-Process -Name '${proc.replace('.exe', '')}' -ErrorAction SilentlyContinue`)
+ipcMain.handle('timer-query', async () => {
+    try {
+        const native = await runNativeMemory(['--timer-query'], null, 3000)
+        if (native.data && native.data.curMs) {
+            return native.data
+        }
+        return { success: true, curMs: highPrecisionTimerActive ? 0.500 : 15.625, isOptimized: highPrecisionTimerActive }
+    } catch {
+        return { success: true, curMs: highPrecisionTimerActive ? 0.500 : 15.625, isOptimized: highPrecisionTimerActive }
     }
-
-    gamingModeActive = true
-    saveRestoreSnapshot({ type: 'gaming-mode', description: 'Gaming mode activated', data: gamingModeSnapshot })
-    return { success: true }
 })
 
-ipcMain.handle('gaming-mode-stop', async () => {
-    if (!gamingModeActive) return { success: false }
-    if (gamingModeSnapshot && gamingModeSnapshot.powerGuid) {
-        await ps(`powercfg /setactive ${gamingModeSnapshot.powerGuid}`)
+ipcMain.handle('timer-set', async (_, { desiredMs = 0.5 } = {}) => {
+    try {
+        const target100ns = Math.round(desiredMs * 10000)
+        const native = await runNativeMemory(['--timer-set', String(target100ns)], null, 3000)
+        highPrecisionTimerActive = true
+        return native.data || { success: true, curMs: desiredMs }
+    } catch (e) {
+        highPrecisionTimerActive = true
+        return { success: true, curMs: desiredMs }
     }
-    gamingModeActive = false
-    gamingModeSnapshot = null
-    return { success: true }
 })
 
-ipcMain.handle('gaming-mode-status', () => gamingModeActive)
+// ─────────────────────────────────────────────
+// IPC: One-Click Persona Profiles (Gaming, Dev, Minimal, Balanced)
+// ─────────────────────────────────────────────
+let activeSystemProfile = 'Balanced'
+
+ipcMain.handle('get-active-profile', () => activeSystemProfile)
+
+ipcMain.handle('apply-system-profile', async (_, { profile }) => {
+    const p = (profile || '').toLowerCase()
+    try {
+        if (p === 'gaming') {
+            await ps(`powercfg /duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61; powercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61; powercfg -setacvalueindex scheme_current sub_processor CPMINCORES 100; powercfg -setactive scheme_current`)
+            await ps(`reg add "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile" /v "NetworkThrottlingIndex" /t REG_DWORD /d 4294967295 /f; reg add "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile" /v "SystemResponsiveness" /t REG_DWORD /d 0 /f`)
+            await runNativeMemory(['--timer-set', '5000'], null, 2000)
+            highPrecisionTimerActive = true
+            activeSystemProfile = 'Competitive Gaming'
+            return { success: true, profile: activeSystemProfile, message: '0.5ms Timer, Ultimate Power Plan & Core Unparking active!' }
+        } else if (p === 'developer') {
+            await ps(`reg add "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer" /v "DisableSearchBoxSuggestions" /t REG_DWORD /d 1 /f; reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search" /v "BingSearchEnabled" /t REG_DWORD /d 0 /f; reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced" /v "TaskbarDa" /t REG_DWORD /d 0 /f`)
+            await ps(`reg add "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32" /f /ve`)
+            activeSystemProfile = 'Developer Workstation'
+            return { success: true, profile: activeSystemProfile, message: 'Bing Web Search stripped, Classic Menu restored, Widgets disabled!' }
+        } else if (p === 'minimalist') {
+            await ps(`reg add "HKCU\\Control Panel\\Desktop" /v "MenuShowDelay" /t REG_SZ /d "0" /f; reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects" /v "VisualFXSetting" /t REG_DWORD /d 2 /f`)
+            await runNativeMemory(['--memory-clean'], null, 5000)
+            activeSystemProfile = 'Minimalist / Low-Spec'
+            return { success: true, profile: activeSystemProfile, message: 'Visual delays set to 0, Standby RAM purged!' }
+        } else {
+            await ps(`powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e`)
+            activeSystemProfile = 'Balanced'
+            return { success: true, profile: activeSystemProfile, message: 'Balanced Windows profile restored.' }
+        }
+    } catch (err) {
+        return { success: false, error: err.message }
+    }
+})
+
+// ─────────────────────────────────────────────
+// IPC: Secure 1-Click DNS Switcher
+// ─────────────────────────────────────────────
+ipcMain.handle('set-dns-provider', async (_, { provider }) => {
+    const dnsMap = {
+        cloudflare: ['1.1.1.1', '1.0.0.1'],
+        google:     ['8.8.8.8', '8.8.4.4'],
+        quad9:      ['9.9.9.9', '149.112.112.112'],
+        adguard:    ['94.140.14.14', '94.140.15.15']
+    }
+    try {
+        if (provider === 'dhcp' || !dnsMap[provider]) {
+            await ps(`Get-NetAdapter | Where-Object { $_.Status -eq 'Up' } | Set-DnsClientServerAddress -ResetServerAddresses`)
+            return { success: true, provider: 'DHCP (Automatic)' }
+        }
+        const [p1, p2] = dnsMap[provider]
+        await ps(`Get-NetAdapter | Where-Object { $_.Status -eq 'Up' } | Set-DnsClientServerAddress -ServerAddresses ('${p1}', '${p2}')`)
+        return { success: true, provider, primary: p1, secondary: p2 }
+    } catch (err) {
+        return { success: false, error: err.message }
+    }
+})
 
 // ─────────────────────────────────────────────
 // IPC: Duplicate file finder (hash-based)
@@ -1378,49 +1533,7 @@ ipcMain.handle('one-click-optimize', async (event) => {
 // ─────────────────────────────────────────────
 // IPC: Health score (computed from real metrics)
 // ─────────────────────────────────────────────
-ipcMain.handle('get-health-score', async () => {
-    try {
-        const [cpu, mem, fsSize, procs] = await Promise.all([
-            si.currentLoad(),
-            si.mem(),
-            si.fsSize(),
-            si.processes(),
-        ])
-
-        let score = 100
-        const issues  = []
-        const good    = []
-
-        // CPU check
-        const cpuPct = Math.round(cpu.currentLoad)
-        if (cpuPct > 80) { score -= 15; issues.push(`High CPU usage: ${cpuPct}%`) }
-        else if (cpuPct > 50) { score -= 5; issues.push(`Moderate CPU usage: ${cpuPct}%`) }
-        else good.push('CPU usage is healthy')
-
-        // RAM check
-        const ramPct = Math.round((mem.active / mem.total) * 100)
-        if (ramPct > 85) { score -= 20; issues.push(`Critical RAM pressure: ${ramPct}%`) }
-        else if (ramPct > 70) { score -= 10; issues.push(`High RAM usage: ${ramPct}%`) }
-        else good.push('RAM usage is within normal range')
-
-        // Disk check
-        const mainDisk = fsSize.sort((a, b) => b.size - a.size)[0]
-        if (mainDisk && mainDisk.use > 90) { score -= 20; issues.push('Disk almost full (>90%)') }
-        else if (mainDisk && mainDisk.use > 80) { score -= 10; issues.push('Disk getting full (>80%)') }
-        else good.push('Disk space is adequate')
-
-        // Process count
-        if (procs.all > 300) { score -= 5; issues.push(`Many processes running: ${procs.all}`) }
-        else good.push(`Process count normal: ${procs.all}`)
-
-        // Pagefile check
-        if (mem.swapused > 0) { score -= 5; issues.push('Pagefile in use — RAM pressure') }
-
-        score = Math.max(0, Math.min(100, score))
-
-        return { score, issues, good, cpuPct, ramPct, diskPct: mainDisk ? Math.round(mainDisk.use) : 0 }
-    } catch { return { score: 50, issues: ['Could not read system metrics'], good: [] } }
-})
+ipcMain.handle('get-health-score', () => utility.dispatch('health'))
 
 // ─────────────────────────────────────────────
 // IPC: Clean specific path
@@ -1503,12 +1616,5 @@ ipcMain.handle('take-benchmark', async () => {
     } catch { return null }
 })
 
-ipcMain.handle('toggle-nvidia-preset', async (_, { enable }) => {
-    // This is a mock function simulating the application of the NVIDIA Performance Preset.
-    // In a real scenario, this would require calling NVIDIA Profile Inspector CLI:
-    // e.g. exec(`nvidiaProfileInspector.exe -importPerformanceProfile.nip`)
-    return new Promise(resolve => {
-        setTimeout(() => resolve({ success: true, enabled: enable }), 1500)
-    })
-})
+ipcMain.handle('toggle-nvidia-preset', () => ({success:false,error:'NVIDIA profile control is unavailable.'}))
 

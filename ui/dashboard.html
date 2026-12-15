@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OptiCore | Dashboard</title>
-    <meta name="description" content="OptiCore — Full-featured PC optimization, diagnostics, and monitoring suite.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="OptiCore â€” Full-featured PC optimization, diagnostics, and monitoring suite.">
     <script>
         try {
             const theme = localStorage.getItem('opticore.theme');
@@ -18,7 +15,7 @@
             if (motion === 'reduce') document.documentElement.dataset.motion = motion;
         } catch {}
     </script>
-    <link rel="stylesheet" href="dashboard-v5.css">
+    <link rel="stylesheet" href="dashboard-v5.css?v=6">
 </head>
 <body>
 
@@ -27,11 +24,11 @@
     <!-- COZY-style Sidebar -->
     <aside class="cozy-sidebar" id="sidebarNav">
         <div class="sidebar-header">
-            <h1 class="logo">OptiCore</h1>
+            <h1 class="logo"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M5 17h6l3-10 5 18 3-8h5" fill="none" stroke="white" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>OptiCore</h1>
         </div>
         <div class="search-bar">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input id="pageSearch" type="search" placeholder="Search pages and tools" aria-label="Search pages and tools">
+            <input id="pageSearch" type="search" placeholder="Search tools" aria-label="Search pages and tools">
             <span class="hotkey">Ctrl K</span>
         </div>
         
@@ -41,11 +38,20 @@
                 <button class="nav-item active" data-section="dashboard">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg> Home
                 </button>
+                <button class="nav-item" data-section="toolbox">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 13h20M8 11v4m8-4v4"/></svg>Toolbox
+                </button>
+                <button class="nav-item" data-section="changes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6q0 6-8 10-8-4-8-10V6zM8 12l3 3 5-6"/></svg>Change Center
+                </button>
+                <button class="nav-item" data-section="utilities">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Utility Center
+                </button>
                 <button class="nav-item" data-section="diag-health">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg> Information
                 </button>
                 <button class="nav-item" data-section="perf-gaming">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg> Game Mode <span class="badge beta">Beta</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg> Extreme Gaming
                 </button>
                 <button class="nav-item" data-section="win-ui">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Windows UI
@@ -113,17 +119,12 @@
         <!-- Top Title Bar -->
         <header class="title-bar">
             <div class="title-left">
-                <button id="mobileNavToggle" class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebarNav" title="Open navigation">
+                <button id="mobileNavToggle" aria-controls="sidebarNav" class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebarNav" title="Open navigation">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
                 </button>
-                <div class="brand-icon-yuno">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                    </svg>
-                </div>
-                <h1>OptiCore <span>Tweaking Util</span> 2.0</h1>
+                <h1 id="pageTitle">System Overview</h1>
             </div>
-            <div class="title-center">OPTICORE <span class="demo-label">DEMO DATA</span></div>
+            <div class="title-center"><span class="demo-label">LOCAL PC</span></div>
             <div class="title-right">
                 <button id="minimizeWindowBtn" class="win-btn" type="button" aria-label="Minimize window" title="Minimize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
             </div>
@@ -160,23 +161,83 @@
             <div class="safety-card">
                 <div class="safety-header">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shield-icon"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                    <h3>System Safety</h3>
+                    <h3>System checkpoints</h3>
                 </div>
-                <p>Save a local checkpoint to your OptiCore history before making system changes.</p>
+                <p>Create a Windows restore point before changing system settings.</p>
                 <div class="safety-actions">
-                    <button id="createCheckpointBtn" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> Save checkpoint</button>
-                    <button id="openRestoreCenterBtn" class="btn btn-secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><polyline points="23 20 23 14 17 14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg> Change history</button>
+                    <button id="createCheckpointBtn" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> Create restore point</button>
+                    <button id="openRestoreCenterBtn" class="btn btn-secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><polyline points="23 20 23 14 17 14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg> Recovery</button>
                 </div>
-                <div id="checkpointStatus" class="last-backup" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Checkpoints are stored locally on this device.</div>
+                <div id="checkpointStatus" class="last-backup" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Requires administrator access and System Protection.</div>
             </div>
         </div>
 
+        <!-- PERSONA PROFILES & QUICK PRESETS -->
+        <div class="profile-presets-card">
+            <div class="preset-header">
+                <div>
+                    <div class="preset-title-row">
+                        <h3>Quick tools</h3>
+                        <span id="activeProfilePill" hidden></span>
+                    </div>
+                    <p class="preset-subtitle">Inspect this PC, compare performance or configure an automatic power plan.</p>
+                </div>
+            </div>
+            <div class="profile-buttons-grid">
+                <button class="profile-btn" data-profile="gaming" type="button">
+                    <div class="profile-btn-icon icon-gaming">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 12h4m-2-2v4m8-2h.01m3-2h.01"></path></svg>
+                    </div>
+                    <div class="profile-btn-content">
+                        <strong>Gaming</strong>
+                        <span>Analyze frame times from a gaming session.</span>
+                    </div>
+                </button>
+                <button class="profile-btn" data-profile="developer" type="button">
+                    <div class="profile-btn-icon icon-dev">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    </div>
+                    <div class="profile-btn-content">
+                        <strong>Benchmark</strong>
+                        <span>Compare two samples of the same workload.</span>
+                    </div>
+                </button>
+                <button class="profile-btn" data-profile="minimalist" type="button">
+                    <div class="profile-btn-icon icon-mini">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                    </div>
+                    <div class="profile-btn-content">
+                        <strong>PC Doctor</strong>
+                        <span>Check CPU, memory and drive usage.</span>
+                    </div>
+                </button>
+                <button class="profile-btn" data-profile="balanced" type="button">
+                    <div class="profile-btn-icon icon-balanced">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18"></path></svg>
+                    </div>
+                    <div class="profile-btn-content">
+                        <strong>Power profiles</strong>
+                        <span>Switch plans automatically for an app.</span>
+                    </div>
+                </button>
+            </div>
+            <div id="profileStatusToast" class="profile-status-message hidden">Profile applied successfully.</div>
+        </div>
+
+        <div class="system-snapshot">
+            <div class="snapshot-header">
+                <div>
+                    <h2>Hardware overview</h2>
+                    <p>Current system readings. Sensors depend on your hardware.</p>
+                </div>
+                <button id="refreshHealthBtn" class="btn btn-secondary">Refresh readings</button>
+            </div>
         <!-- HARDWARE MONITOR ROW -->
         <div class="hardware-grid">
             <div class="hw-card">
                 <div class="hw-head">
                     <div class="hw-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"></path></svg> CPU</div>
-                    <span id="cpuTempBadge" class="hw-badge neutral">-- °C</span>
+                    <span id="cpuTempBadge" class="hw-badge neutral">-- Â°C</span>
                 </div>
                 <div id="cpuOverviewValue" class="hw-value">--%</div>
                 <div class="hw-bar"><div id="cpuOverviewBar" class="fill cpu-fill" style="width: 0%"></div></div>
@@ -184,7 +245,7 @@
             <div class="hw-card">
                 <div class="hw-head">
                     <div class="hw-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg> GPU</div>
-                    <span id="gpuTempBadge" class="hw-badge neutral">-- °C</span>
+                    <span id="gpuTempBadge" class="hw-badge neutral">-- Â°C</span>
                 </div>
                 <div id="gpuOverviewValue" class="hw-value">--</div>
                 <div class="hw-bar"><div id="gpuOverviewBar" class="fill gpu-fill" style="width: 0%"></div></div>
@@ -207,28 +268,20 @@
             </div>
         </div>
 
-        <div class="system-snapshot">
-            <div class="snapshot-header">
-                <div>
-                    <h2>System preview</h2>
-                    <p>Simulated telemetry for interface preview; no device data is requested</p>
-                </div>
-                <button id="refreshHealthBtn" class="btn btn-secondary">Refresh preview</button>
-            </div>
             <div class="system-snapshot-grid">
                 <div class="snapshot-metric"><span>System uptime</span><strong id="si-uptime">--</strong></div>
                 <div class="snapshot-metric"><span>Running processes</span><strong id="si-procs">--</strong></div>
                 <div class="snapshot-metric"><span>Download rate</span><strong id="snapshotRx">-- KB/s</strong></div>
                 <div class="snapshot-metric"><span>Upload rate</span><strong id="snapshotTx">-- KB/s</strong></div>
             </div>
-            <div id="healthCheckTime" class="snapshot-status" role="status">Demo data only. System telemetry is disabled.</div>
+            <div id="healthCheckTime" class="snapshot-status" role="status">Waiting for readings…</div>
         </div>
 
         <div class="system-snapshot" style="margin-top:18px;">
             <div class="snapshot-header">
                 <div>
                     <h2>Recommended actions</h2>
-                    <p>Plain-language suggestions based on your usage profile.</p>
+                    <p>Based on your most recent readings.</p>
                 </div>
             </div>
             <div id="dashboardActionPanel" style="display:grid;gap:10px;margin-top:14px;"></div>
@@ -241,40 +294,20 @@
          SYSTEM MONITOR: Overview
     ============================================================ -->
     
+    <section id="section-toolbox" class="section"></section>
+    <section id="section-changes" class="section"></section>
+    <section id="section-utilities" class="section"></section>
     <div id="sections-container"></div>
     <script>
-        if (typeof require !== 'undefined') {
-            try {
-                const { ipcRenderer, shell } = require('electron');
-                window.electronAPI = {
-                    detectWinget: () => ipcRenderer.invoke('winget:detect'),
-                    getCatalog: () => ipcRenderer.invoke('catalog:get'),
-                    getInstalledStatus: (ids) => ipcRenderer.invoke('winget:installed-status', ids),
-                    getConfig: () => ipcRenderer.invoke('config:get'),
-                    saveConfig: (c) => ipcRenderer.invoke('config:save', c),
-                    enqueueJob: (id, t) => ipcRenderer.invoke('job:enqueue', id, t),
-                    cancelJob: (id) => ipcRenderer.invoke('job:cancel', id),
-                    retryJob: (id) => ipcRenderer.invoke('job:retry', id),
-                    getJobs: () => ipcRenderer.invoke('job:list'),
-                    createRestorePoint: () => ipcRenderer.invoke('system:restore-point'),
-                    openExternal: (url) => shell ? shell.openExternal(url) : ipcRenderer.invoke('system:open-external', url),
-                    openAppInstallerStore: () => ipcRenderer.invoke('system:open-store'),
-                    checkAdminStatus: () => ipcRenderer.invoke('system:is-admin'),
-                    onJobUpdate: (cb) => {
-                        const handler = (_event, job) => cb(job);
-                        ipcRenderer.on('job-updated', handler);
-                        return () => ipcRenderer.removeListener('job-updated', handler);
-                    },
-                    onQueueUpdate: (cb) => {
-                        const handler = (_event, jobs) => cb(jobs);
-                        ipcRenderer.on('queue-updated', handler);
-                        return () => ipcRenderer.removeListener('queue-updated', handler);
-                    }
-                };
-            } catch (e) {
-                console.warn('Could not initialize electronAPI bridge', e);
-            }
+        if(window.__IS_WEB_MODE__) {
+            document.querySelector('.demo-label').textContent='WEB PREVIEW'
+            document.getElementById('createCheckpointBtn').disabled=true
+            document.getElementById('checkpointStatus').textContent='Use the desktop app to make system changes.'
         }
+        window.electronAPI = {
+            getCatalog: () => window.ipcRenderer.invoke('catalog:get'),
+            checkAdminStatus: () => window.ipcRenderer.invoke('is-admin')
+        };
 
         (async function loadSections() {
             const sections = ["monitor","cleanup","performance","diagnostics","privacy-security","misc","windows","restore","network","hardware-info","software"];
@@ -290,12 +323,9 @@
                 });
             };
 
-            if (typeof require === 'function') {
+            if (window.desktopSections) {
                 try {
-                    const fs   = require('fs');
-                    const path = require('path');
-                    const html = sections.map(sec => fs.readFileSync(path.join(__dirname, 'modules', 'html', sec + '.html'), 'utf8')).join('\n');
-                    container.innerHTML = html;
+                    container.innerHTML = await window.desktopSections();
                     activateEmbeddedScripts();
                     document.dispatchEvent(new Event('sectionsLoaded'));
                     return;
@@ -384,14 +414,17 @@
 </div>
 
 <script>
-// Error handler — only write to log in Electron context
+// Error handler â€” only write to log in Electron context
 window.onerror = function(msg, url, line, col, error) {
     try { if (typeof require !== 'undefined') require('fs').appendFileSync('error.log', msg + ' ' + line + ':' + col + '\n'); } catch(e) {}
     console.error('[OptiCore]', msg, 'at', line);
 };
 </script>
 
-<script src="modules/js/core.js?v=4"></script>
+<script src="modules/js/measurements.js"></script>
+<script src="modules/js/change-center.js"></script>
+<script src="modules/js/utility-center.js"></script>
+<script src="modules/js/core.js?v=5"></script>
     <script src="modules/js/settings.js?v=1"></script>
     <script src="modules/js/monitor.js?v=2"></script>
     <script src="modules/js/memory-helpers.js?v=1"></script>
@@ -401,8 +434,15 @@ window.onerror = function(msg, url, line, col, error) {
     <script src="modules/js/diagnostics.js?v=2"></script>
     <script src="modules/js/privacy-security.js?v=2"></script>
     <script src="modules/js/hardware-info.js?v=2"></script>
+    <script src="modules/js/software-manager.js?v=1"></script>
+<script src="modules/js/safety-center.js?v=1"></script>
+<script src="modules/js/ui-rich.js?v=1"></script>
 
 
 
+<script src="modules/js/toolbox-helpers.js"></script>
+<script src="modules/js/toolbox.js"></script>
+<script src="modules/js/gaming-catalog.js"></script>
+<script src="modules/js/gaming-page.js"></script>
 </body>
 </html>

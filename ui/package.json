@@ -4,10 +4,11 @@
   "description": "OptiCore Login UI",
   "main": "main.js",
   "scripts": {
-    "dev": "npm run build && electron .",
-    "start": "electron .",
-    "demo": "npm run build && electron . --demo",
-    "standalone": "electron dist/main/index.js",
+    "dev": "npm run build && node scripts/start.mjs .",
+    "start": "node scripts/start.mjs .",
+    "web": "node web-server.mjs",
+    "demo": "npm run build && node scripts/start.mjs . --demo",
+    "standalone": "node scripts/start.mjs dist/main/index.js",
     "build": "node scripts/build.mjs",
     "test": "npm run build && node --test tests/*.test.cjs",
     "package": "npm run build && electron-packager . OptiCore --platform=win32 --arch=x64 --out=release --overwrite"

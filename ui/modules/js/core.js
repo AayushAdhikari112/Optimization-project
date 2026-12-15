@@ -9,60 +9,22 @@
 // ─── IPC bridge ───────────────────────────────────────────────
 let ipc = null
 try {
-    ipc = require('electron').ipcRenderer
+    ipc = window.ipcRenderer
 } catch {
     console.warn('Not in Electron — simulated mode')
 }
 
 async function invoke(channel, ...args) {
-    if (ipc) return ipc.invoke(channel, ...args)
+    if (ipc) return ipc.invoke(channel, ...args).catch(()=>null)
     console.warn('[OptiCore IPC] IPC IS NULL for channel:', channel);
     return null
 }
 
 // ─── Shared Optimization Helper ───────────────────────────────
-window.runOpt = function(btn, cmd) {
-    if (localStorage.getItem('opticore.confirmChanges') === 'true' && !window.confirm('This action will make a system change. Continue?')) return;
-    const orig = btn.textContent;
-    btn.textContent = '...';
-    btn.disabled = true;
-    try {
-        require('child_process').exec(cmd, (err) => {
-            btn.textContent = err ? '✗ Error' : '✓ Done';
-            btn.style.color = err ? 'var(--danger)' : 'var(--green)';
-            setTimeout(() => {
-                btn.textContent = orig;
-                btn.style.color = '';
-                btn.disabled = false;
-            }, 2500);
-        });
-    } catch(e) {
-        btn.textContent = orig;
-        btn.disabled = false;
-    }
-}
-
-// ─── Toggle Switch Helper ─────────────────────────────────────────
-window.runOptToggle = function(checkbox, enableCmd, disableCmd) {
-    const label = checkbox.closest('.pc-toggle-wrap').querySelector('.pc-toggle-label');
-    const cmd = checkbox.checked ? enableCmd : disableCmd;
-    if (checkbox.checked) {
-        label.textContent = 'Deactivate';
-        label.style.color = '#3b82f6';
-    } else {
-        label.textContent = 'Activate';
-        label.style.color = '#cbd5e1';
-    }
-    
-    if (!cmd) return; // e.g., if there's no reset command available
-    
-    // Simulate a button for runOpt
-    const dummyBtn = {
-        textContent: '',
-        style: {},
-        disabled: false
-    };
-    window.runOpt(dummyBtn, cmd);
+window.runOpt = function() { window.openChanges('catalog') }
+window.runOptToggle = function(input) {
+    input.checked = !input.checked
+    window.openChanges('catalog')
 }
 
 // ─── Tweak Details Drawer ─────────────────────────────────────────
@@ -96,86 +58,28 @@ window.openTweakDetails = function(card) {
     if (catEl) catEl.textContent = pill;
     if (descEl) descEl.textContent = desc;
 
-    // Check for toggle or button in card
-    const checkbox = card.querySelector('.pc-switch input[type="checkbox"], input[type="checkbox"]');
-    const runBtn = card.querySelector('.run-btn, button');
-
-    let command = '';
-    if (checkbox) {
-        const onchangeAttr = checkbox.getAttribute('onchange') || '';
-        const match = onchangeAttr.match(/runOptToggle\s*\(\s*this\s*,\s*['"]([^'"]*)['"]/);
-        if (match && match[1]) {
-            command = match[1];
-        } else if (onchangeAttr) {
-            command = onchangeAttr;
-        }
-    } else if (runBtn) {
-        const onclickAttr = runBtn.getAttribute('onclick') || '';
-        const match = onclickAttr.match(/runOpt\s*\(\s*this\s*,\s*['"]([^'"]*)['"]/);
-        if (match && match[1]) {
-            command = match[1];
-        } else if (onclickAttr) {
-            command = onclickAttr;
-        }
+    if (statusText) statusText.textContent='Reference only'
+    if (cmdCode) cmdCode.closest('.tweak-drawer-section').hidden=true
+    drawer.querySelectorAll('.tweak-drawer-meta-grid,.tweak-drawer-section:last-child').forEach(el=>el.hidden=true)
+    if(actionContainer){
+        const btn=document.createElement('button')
+        btn.className='btn btn-primary'
+        btn.textContent='Open Change Center'
+        btn.onclick=()=>{window.closeTweakDrawer(); window.openChanges('catalog')}
+        actionContainer.replaceChildren(btn)
     }
-
-    if (cmdCode) {
-        if (command && command.trim()) {
-            cmdCode.textContent = command.trim();
-        } else {
-            cmdCode.textContent = `Optimizes Windows component: ${title}`;
-        }
-    }
-
-    if (actionContainer && statusText) {
-        actionContainer.innerHTML = '';
-        if (checkbox) {
-            const isChecked = checkbox.checked;
-            statusText.textContent = isChecked ? 'Active (Applied)' : 'Inactive';
-            statusText.style.color = isChecked ? 'var(--primary, #4ade80)' : 'var(--text3)';
-
-            const toggleWrapper = document.createElement('div');
-            toggleWrapper.className = 'pc-toggle-wrap';
-            toggleWrapper.innerHTML = `
-                <span class="pc-toggle-label" style="font-weight: 600; color: ${isChecked ? '#3b82f6' : 'var(--text2)'}">${isChecked ? 'Deactivate' : 'Activate'}</span>
-                <label class="pc-switch">
-                    <input type="checkbox" ${isChecked ? 'checked' : ''} />
-                    <span class="pc-slider"></span>
-                </label>
-            `;
-            const drawerCheckbox = toggleWrapper.querySelector('input[type="checkbox"]');
-            drawerCheckbox.onchange = () => {
-                checkbox.click();
-                const nowChecked = checkbox.checked;
-                statusText.textContent = nowChecked ? 'Active (Applied)' : 'Inactive';
-                statusText.style.color = nowChecked ? 'var(--primary, #4ade80)' : 'var(--text3)';
-                const lbl = toggleWrapper.querySelector('.pc-toggle-label');
-                if (lbl) {
-                    lbl.textContent = nowChecked ? 'Deactivate' : 'Activate';
-                    lbl.style.color = nowChecked ? '#3b82f6' : 'var(--text2)';
-                }
-            };
-            actionContainer.appendChild(toggleWrapper);
-        } else if (runBtn) {
-            statusText.textContent = 'Available to run';
-            statusText.style.color = 'var(--primary, #4ade80)';
-            const btn = document.createElement('button');
-            btn.className = 'run-btn tweak-drawer-action-btn';
-            btn.textContent = runBtn.textContent?.trim() || 'Execute Tweak';
-            btn.onclick = () => {
-                runBtn.click();
-                btn.textContent = '✓ Executed';
-                setTimeout(() => { btn.textContent = runBtn.textContent?.trim() || 'Execute Tweak'; }, 2000);
-            };
-            actionContainer.appendChild(btn);
-        }
-    }
-
     drawer.classList.add('active');
     drawer.setAttribute('aria-hidden', 'false');
 };
 
 window.initTweakCardDetails = function() {
+    document.querySelectorAll('.section-apply-all,[onclick*="runOpt"],[onchange*="runOpt"]').forEach(control=>{
+        control.disabled=true
+        control.title='Unverified legacy operation. Review the Change Center for supported actions.'
+        if(control.tagName==='BUTTON') control.textContent='Reference only'
+        const label=control.closest('.pc-toggle-wrap')?.querySelector('.pc-toggle-label')
+        if(label) label.textContent='Reference only'
+    })
     document.querySelectorAll('.premium-card').forEach(card => {
         if (card.dataset.tweakDrawerBound) return;
         card.dataset.tweakDrawerBound = 'true';
@@ -259,46 +163,12 @@ function applyModePreference() {
 
 function updateQuickCleanPreview() {
     const el = document.getElementById('quickCleanPreview')
-    if (!el) return
-    const profile = getUsageProfile()
-    const previewMap = {
-        gaming: '~6.1 GB available',
-        work: '~4.8 GB available',
-        school: '~3.6 GB available',
-        general: '~4.2 GB available',
-    }
-    el.textContent = previewMap[profile] || previewMap.general
+    if (el) el.textContent = 'Scan required'
 }
 
 function renderSmartSuggestions() {
     const host = document.getElementById('smartSuggestions')
-    if (!host) return
-    const profile = getUsageProfile()
-    const suggestions = {
-        gaming: [
-            'Your startup has 3 apps that delay launch. Remove them?',
-            'Gaming profile is ready for a cleaner boot sequence.',
-            'A one-click cleanup could free ~6 GB for more headroom.'
-        ],
-        work: [
-            '6 rarely used apps have been sitting idle for 12+ months.',
-            'You can keep your workflow lean without affecting work files.',
-            'A privacy pass will reduce background noise during meetings.'
-        ],
-        school: [
-            'Your laptop is ready for a lighter startup profile.',
-            'Clear temporary files before a project or study session.',
-            'Battery saver is recommended if you work unplugged.'
-        ],
-        general: [
-            'Your PC is healthy, but startup apps could be trimmed.',
-            'A quick cleanup is recommended before your next session.',
-            'Privacy controls can reduce background data sharing.'
-        ]
-    }
-    host.innerHTML = (suggestions[profile] || suggestions.general).map(item => `
-        <div class="smart-suggestion" style="padding:12px 14px;border:1px solid rgba(148,163,184,0.2);border-radius:10px;background:rgba(15,23,42,0.65);color:#e2e8f0;line-height:1.5;">${item}</div>
-    `).join('')
+    if (host) host.textContent = 'Checking resources…'
 }
 
 function initializeFirstRunExperience() {
@@ -313,8 +183,9 @@ function initializeFirstRunExperience() {
         return
     }
 
-    const modal = document.createElement('div')
+    const modal = document.createElement('dialog')
     modal.id = 'firstRunModal'
+    modal.setAttribute('aria-label', 'Set up your PC')
     modal.style.position = 'fixed'
     modal.style.inset = '0'
     modal.style.background = 'rgba(5, 10, 20, 0.7)'
@@ -331,7 +202,7 @@ function initializeFirstRunExperience() {
                 </div>
                 <button id="closeOnboarding" type="button" style="background:transparent;border:1px solid rgba(148,163,184,0.3);color:#cbd5e1;border-radius:10px;padding:8px 12px;cursor:pointer;">Skip</button>
             </div>
-            <p style="margin:0 0 20px;color:#cbd5e1;line-height:1.6;">Choose the way you use your PC, and OptiCore will suggest safer, simpler defaults.</p>
+            <p style="margin:0 0 20px;color:#cbd5e1;line-height:1.6;">How do you use this PC? Your choice helps us suggest settings.</p>
             <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px;">
                 <button class="usage-profile-btn" data-profile="gaming" style="padding:16px;border-radius:12px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.08);color:#ecfdf5;cursor:pointer;">Gaming</button>
                 <button class="usage-profile-btn" data-profile="work" style="padding:16px;border-radius:12px;border:1px solid rgba(96,165,250,0.35);background:rgba(96,165,250,0.08);color:#dbeafe;cursor:pointer;">Work</button>
@@ -343,17 +214,23 @@ function initializeFirstRunExperience() {
                     <button class="mode-btn" data-mode="simple" style="padding:10px 14px;border-radius:10px;border:1px solid rgba(16,185,129,0.4);background:rgba(16,185,129,0.12);color:#ecfdf5;cursor:pointer;">Simple mode</button>
                     <button class="mode-btn" data-mode="advanced" style="padding:10px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.3);background:transparent;color:#cbd5e1;cursor:pointer;">Advanced</button>
                 </div>
-                <button id="startUsingOpticore" type="button" style="padding:12px 18px;border:none;border-radius:10px;background:linear-gradient(135deg,#10b981,#22d3ee);color:#041018;font-weight:700;cursor:pointer;">Start using OptiCore</button>
+                <button id="startUsingOpticore" type="button" style="padding:12px 18px;border:none;border-radius:10px;background:linear-gradient(135deg,#10b981,#22d3ee);color:#041018;font-weight:700;cursor:pointer;">Continue</button>
             </div>
         </div>
     `
     document.body.appendChild(modal)
+    modal.showModal()
+    modal.addEventListener('cancel', event => {
+        event.preventDefault()
+        modal.querySelector('#closeOnboarding').click()
+    })
 
     const profileButtons = modal.querySelectorAll('.usage-profile-btn')
     profileButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             profileButtons.forEach(b => b.style.borderColor = 'rgba(148,163,184,0.3)')
             btn.style.borderColor = 'rgba(34,211,238,0.9)'
+            profileButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)))
             localStorage.setItem('opticore.usageProfile', btn.dataset.profile)
         })
     })
@@ -393,6 +270,10 @@ function initializeFirstRunExperience() {
 
 // ─── Navigation ───────────────────────────────────────────────
 const sectionTitles = {
+    toolbox: 'Toolbox',
+    utilities: 'Utility Center',
+    changes: 'Change Center',
+    'software-install': 'Software Manager',
     dashboard:        'System Overview',
     'mon-overview':   'System Monitor — Overview',
     'mon-cpu':        'System Monitor — CPU',
@@ -407,15 +288,15 @@ const sectionTitles = {
     'cl-large':       'Cleaner — Large Files',
     'cl-dupes':       'Cleaner — Duplicate Finder',
     'cl-ssd':         'Cleaner — SSD',
-    'perf-startup':   'Weak PC — Startup Manager',
+    'perf-startup':   'Startup Manager',
     'perf-services':  'Services Manager',
     'perf-tasks':     'Performance — Scheduled Tasks',
     'perf-bgapps':    'Performance — Background Apps',
-    'perf-power':     'Extra — Power Plans',
-    'perf-gaming':    'Games — Gaming Mode',
+    'perf-power':     'Power Plans',
+    'perf-gaming':    'Extreme Gaming',
     'perf-cpu':       'CPU Tweaks',
     'perf-gpu':       'GPU Tweaks',
-    'diag-health':    'Information — System Health',
+    'diag-health':    'System Health',
     'diag-disk':      'Diagnostics — Disk Health',
     'diag-integrity': 'Diagnostics — Windows Integrity',
     'diag-net':       'Diagnostics — Network Diagnostics',
@@ -469,7 +350,6 @@ function getSectionLoaders() {
         'perf-tasks':    (typeof loadScheduledTasks !== 'undefined' ? loadScheduledTasks : () => {}),
         'perf-bgapps':   (typeof loadBackgroundApps !== 'undefined' ? loadBackgroundApps : () => {}),
         'perf-power':    (typeof loadPowerPlans !== 'undefined' ? loadPowerPlans : () => {}),
-        'perf-gaming':   (typeof loadGamingMode !== 'undefined' ? loadGamingMode : () => {}),
         'diag-health':   (typeof loadHealthAnalysis !== 'undefined' ? loadHealthAnalysis : () => {}),
         'diag-disk':     (typeof loadDiskHealth !== 'undefined' ? loadDiskHealth : () => {}),
         'diag-integrity':() => {},
@@ -499,19 +379,65 @@ function setMobileNavOpen(open) {
 mobileNavToggle?.addEventListener('click', () => setMobileNavOpen(!appLayout?.classList.contains('nav-open')))
 navScrim?.addEventListener('click', () => setMobileNavOpen(false))
 
+// ─── Persona Profiles & 1-Click DNS Handlers ──────────────────
+function initPersonaProfiles() {
+    const tools={gaming:'gaming',developer:'compare',minimalist:'doctor',balanced:'power'}
+    document.querySelectorAll('.profile-btn').forEach(button=>{
+        button.onclick=()=>window.openUtility(tools[button.dataset.profile])
+    })
+}
+
+function initDnsSwitcher() {
+    const dnsButtons = document.querySelectorAll('.dns-pill-btn');
+    const currentLabel = document.getElementById('dnsCurrentLabel');
+    const toast = document.getElementById('dnsToastStatus');
+
+    dnsButtons.forEach(btn => {
+        btn.addEventListener('click', async () => {
+            if (window.__IS_WEB_MODE__) { if(currentLabel) currentLabel.textContent='DNS changes require the desktop app.'; return }
+            const provider = btn.getAttribute('data-dns');
+            dnsButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (currentLabel) currentLabel.textContent = 'Configuring DNS...';
+            try {
+                const res = await invoke('set-dns-provider', { provider });
+                if (res && res.success) {
+                    if (currentLabel) currentLabel.textContent = res.primary ? `${res.provider} (${res.primary})` : 'Automatic (DHCP)';
+                    if (toast) {
+                        toast.textContent = `✓ DNS switched to ${res.provider} successfully!`;
+                        toast.style.display = 'block';
+                        setTimeout(() => { toast.style.display = 'none'; }, 4000);
+                    }
+                }
+            } catch (e) {
+                if (currentLabel) currentLabel.textContent = 'Error applying DNS';
+            }
+        });
+    });
+}
+
 // Promise that resolves once section HTML has been injected into the DOM
 let _sectionsReadyResolve;
 const sectionsReady = new Promise(res => { _sectionsReadyResolve = res; });
 document.addEventListener('sectionsLoaded', () => {
     _sectionsReadyResolve();
     setTimeout(window.initTweakCardDetails, 30);
+    setTimeout(initPersonaProfiles, 40);
+    setTimeout(initDnsSwitcher, 50);
 });
 // If sections were already injected synchronously (Electron), resolve immediately
 if (document.getElementById('sections-container')?.children.length > 0) {
     _sectionsReadyResolve();
     setTimeout(window.initTweakCardDetails, 30);
+    setTimeout(initPersonaProfiles, 40);
+    setTimeout(initDnsSwitcher, 50);
 }
-sectionsReady.then(() => setTimeout(window.initTweakCardDetails, 50));
+sectionsReady.then(() => {
+    setTimeout(window.initTweakCardDetails, 50);
+    setTimeout(initPersonaProfiles, 60);
+    setTimeout(initDnsSwitcher, 70);
+});
 
 async function navigateTo(sectionId) {
     // Wait for async section HTML to land in the DOM
@@ -533,10 +459,18 @@ async function navigateTo(sectionId) {
         }
     }
 
+    setMobileNavOpen(false)
     // Switch sections
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'))
     const target = document.getElementById('section-' + sectionId)
-    if (target) target.classList.add('active')
+    if (target) {
+        target.classList.add('active')
+        window.toolbox?.onNavigate(sectionId)
+        window.gamingPage?.navigate(sectionId)
+        if (sectionId === 'changes') window.renderChanges()
+        if (sectionId === 'utilities') window.renderUtility()
+        document.querySelector('.main-content').scrollTop = 0
+    }
 
     // Update title
     const titleEl = document.getElementById('pageTitle')
@@ -588,6 +522,8 @@ document.querySelectorAll('.nav-group-header').forEach(header => {
 const pageSearch = document.getElementById('pageSearch')
 if (pageSearch) {
     const searchTargets = {
+        'toolbox':'toolbox', 'change center':'changes', 'preferences':'changes', 'audit':'changes',
+        'utility': 'utilities', 'doctor': 'utilities',
         'dark mode': 'settings',
         'slow startup': 'perf-startup',
         'startup': 'perf-startup',
@@ -606,13 +542,29 @@ if (pageSearch) {
     pageSearch.addEventListener('input', () => {
         const query = pageSearch.value.trim().toLowerCase()
         document.querySelectorAll('.nav-item').forEach(item => {
-            item.hidden = query !== '' && !item.textContent.toLowerCase().includes(query)
+            item.hidden = query !== '' && !item.textContent.toLowerCase().includes(query) && !(item.dataset.section === 'toolbox' && window.toolbox?.find(query)) && !(item.dataset.section === 'utilities' && window.findUtility(query))
         })
     })
 
     pageSearch.addEventListener('keydown', event => {
         if (event.key === 'Enter') {
             const query = pageSearch.value.trim().toLowerCase()
+            const match = query && !Object.hasOwn(searchTargets,query) && window.toolbox?.find(query)
+            if (match) {
+                event.preventDefault()
+                pageSearch.value = ''
+                pageSearch.dispatchEvent(new Event('input'))
+                pageSearch.blur()
+                window.toolbox.open(match.id)
+                return
+            }
+            const tool=window.findUtility(query)
+            if(tool) {
+                event.preventDefault()
+                window.openUtility(tool)
+                pageSearch.blur()
+                return
+            }
             const target = Object.keys(searchTargets).find(key => query.includes(key))
             if (target) {
                 event.preventDefault()
@@ -625,6 +577,8 @@ if (pageSearch) {
     document.addEventListener('keydown', event => {
         if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
             event.preventDefault()
+            if (window.toolbox) return window.toolbox.palette()
+            if (matchMedia('(max-width: 1024px)').matches) setMobileNavOpen(true)
             pageSearch.focus()
             pageSearch.select()
         }
@@ -637,7 +591,7 @@ if (pageSearch) {
 }
 
 document.getElementById('sidebarHealthBtn')?.addEventListener('click', () => navigateTo('diag-health'))
-document.getElementById('openRestoreCenterBtn')?.addEventListener('click', () => navigateTo('restore'))
+document.getElementById('openRestoreCenterBtn')?.addEventListener('click', () => window.openUtility('recovery'))
 document.getElementById('minimizeWindowBtn')?.addEventListener('click', () => invoke('minimize-window'))
 
 const dashboardActionPanel = document.getElementById('dashboardActionPanel')
@@ -664,16 +618,11 @@ initializeFirstRunExperience()
 document.getElementById('createCheckpointBtn')?.addEventListener('click', async function () {
     const button = this
     const status = document.getElementById('checkpointStatus')
+    if (!confirm('Create a Windows restore point now?')) return
     button.disabled = true
     try {
-        const saved = await invoke('create-restore-snapshot', {
-            type: 'manual',
-            description: 'Dashboard checkpoint',
-            data: { createdAt: new Date().toISOString() },
-        })
-        if (!saved) throw new Error('Checkpoint could not be saved')
-        if (status) status.textContent = `Checkpoint saved locally at ${new Date().toLocaleTimeString()}.`
-        addLog('Local checkpoint saved', 'success')
+        const saved = await window.utilityCall('checkpoint')
+        if (status) status.textContent = 'Windows restore point created (#'+saved.id+').'
     } catch (error) {
         if (status) status.textContent = error.message || 'Checkpoint could not be saved.'
     } finally {
@@ -685,13 +634,12 @@ document.getElementById('refreshHealthBtn')?.addEventListener('click', async fun
     const button = this
     const status = document.getElementById('healthCheckTime')
     button.disabled = true
-    if (status) status.textContent = 'Updating simulated metrics...'
+    if (status) status.textContent = 'Updating readings...'
     try {
         await fetchStats()
         await refreshHealthScore()
-        if (status) status.textContent = `Demo preview refreshed at ${new Date().toLocaleTimeString()}.`
     } catch {
-        if (status) status.textContent = 'Demo preview could not be refreshed.'
+        if (status) status.textContent = 'Readings could not be refreshed.'
     } finally {
         button.disabled = false
     }
@@ -710,57 +658,19 @@ document.getElementById('act-dns')?.addEventListener('click',  () => dashAction(
 // ─── Live Stats Polling ───────────────────────────────────────
 let latestStats = null
 let lastHealthRefresh = 0
-let mockCycle = 0
-
-function createMockStats() {
-    const cycle = mockCycle++
-    const ramPct = 43 + (cycle % 4)
-    return {
-        cpu: 22 + ((cycle * 3) % 13),
-        ramPct,
-        ramUsed: (32 * ramPct / 100).toFixed(1),
-        ramTotal: '32.0',
-        commitMem: '15.4',
-        standby: '4.2',
-        swapUsed: '0.0',
-        swapTotal: '8.0',
-        diskPct: 64,
-        diskTotal: '1024',
-        cpuTemp: 48 + (cycle % 4),
-        gpuTemp: 42 + (cycle % 3),
-        gpuName: 'GeForce RTX 4070',
-        gpuLoad: 11 + ((cycle * 2) % 9),
-        vramUsed: 2350,
-        vramTotal: 12288,
-        netRxSec: 96 + ((cycle * 31) % 110),
-        netTxSec: 18 + ((cycle * 11) % 42),
-        uptimeSec: 86400 * 3 + 3660 * 5 + cycle * 3,
-        procCount: 184 + (cycle % 6),
-        osInfo: { platform: 'Windows', distro: 'Windows 11 Pro', release: '24H2', arch: 'x64' },
-    }
-}
-
-function createMockProcessList() {
-    return {
-        total: 186,
-        running: 72,
-        list: [
-            { pid: 4820, name: 'OptiCore UI', cpu: 8.2, mem: 0.38, memPct: 1.2 },
-            { pid: 3164, name: 'Browser', cpu: 6.4, mem: 1.24, memPct: 3.9 },
-            { pid: 1088, name: 'Desktop Window Manager', cpu: 3.1, mem: 0.29, memPct: 0.9 },
-            { pid: 2260, name: 'File Explorer', cpu: 1.8, mem: 0.16, memPct: 0.5 },
-            { pid: 3940, name: 'System Monitor', cpu: 1.2, mem: 0.22, memPct: 0.7 },
-        ],
-    }
-}
-
 async function fetchStats() {
-    const data = createMockStats()
-    latestStats = data
-    renderStats(data)
-    if (Date.now() - lastHealthRefresh > 30000) {
-        lastHealthRefresh = Date.now()
-        refreshHealthScore()
+    try {
+        const data=await window.utilityCall('stats')
+        latestStats=data
+        renderStats(data)
+        window.recordSample(data)
+        document.getElementById('healthCheckTime').textContent='Updated '+new Date(data.time).toLocaleTimeString()
+        if (Date.now()-lastHealthRefresh>10000) {
+            lastHealthRefresh=Date.now()
+            await refreshHealthScore()
+        }
+    } catch(e) {
+        document.getElementById('healthCheckTime').textContent='Readings unavailable. '+e.message
     }
 }
 
@@ -771,25 +681,25 @@ function renderStats(data) {
     const setW = (id, pct) => { const el = document.getElementById(id); if (el) el.style.width = Math.min(pct, 100) + '%' }
 
     // ── Dashboard stat cards ──
-    set('cpuOverviewValue', data.cpu + '%')
+    set('cpuOverviewValue', (data.cpu == null ? '—' : data.cpu + '%'))
     setW('cpuOverviewBar', data.cpu)
     set('cpuTempBadge', data.cpuTemp ? data.cpuTemp + ' °C' : 'Unavailable')
     set('ramOverviewUsed', data.ramUsed + ' GB')
     set('ramOverviewTotal', data.ramTotal)
     set('ramPctBadge', data.ramPct + '% used')
     setW('ramOverviewBar', data.ramPct)
-    set('diskOverviewValue', data.diskPct + '%')
+    set('diskOverviewValue', (data.diskPct == null ? '—' : data.diskPct + '%'))
     setW('diskOverviewBar', data.diskPct)
-    set('diskTotalBadge', data.diskTotal + ' GB total')
-    set('processSummary', data.procCount)
+    set('diskTotalBadge', (data.diskTotal == null ? '—' : data.diskTotal + ' GB total'))
+    set('processSummary', data.procCount ?? '—')
     set('uptimeSummary', formatUptime(data.uptimeSec))
-    set('snapshotRx', data.netRxSec + ' KB/s')
-    set('snapshotTx', data.netTxSec + ' KB/s')
+    set('snapshotRx', (data.netRxSec == null ? '—' : data.netRxSec + ' KB/s'))
+    set('snapshotTx', (data.netTxSec == null ? '—' : data.netTxSec + ' KB/s'))
     if (data.osInfo) {
         set('osInfo', [data.osInfo.distro || data.osInfo.platform, data.osInfo.release].filter(Boolean).join(' '))
     }
 
-    if (data.gpuLoad !== null && data.gpuLoad !== undefined) {
+    if (data.gpuLoad != null) {
         set('gpuOverviewValue', data.gpuLoad + '%')
         setW('gpuOverviewBar', data.gpuLoad)
     } else {
@@ -797,7 +707,7 @@ function renderStats(data) {
     }
     set('gpuTempBadge', data.gpuTemp ? data.gpuTemp + ' °C' : 'Unavailable')
 
-    set('cpu-val', data.cpu + '%')
+    set('cpu-val', (data.cpu == null ? '—' : data.cpu + '%'))
     setW('cpu-bar', data.cpu)
     const cpuFoot = document.getElementById('cpu-footer')
     if (cpuFoot) cpuFoot.textContent = data.cpu > 80 ? '⚠ High load' : data.cpu > 50 ? 'Moderate load' : 'Low load'
@@ -836,7 +746,7 @@ function renderStats(data) {
     }
 
     // ── System Monitor Overview ──
-    set('mo-cpu', data.cpu + '%')
+    set('mo-cpu', (data.cpu == null ? '—' : data.cpu + '%'))
     setW('mbar-cpu', data.cpu)
     set('mo-cpu-sub', data.cpu > 80 ? '⚠ High load' : 'Normal')
 
@@ -853,13 +763,13 @@ function renderStats(data) {
         set('mo-gpu-sub', 'Not available')
     }
 
-    set('mo-disk', data.diskPct + '%')
+    set('mo-disk', (data.diskPct == null ? '—' : data.diskPct + '%'))
     setW('mbar-disk', data.diskPct)
-    set('mo-disk-sub', data.diskTotal + ' GB total')
+    set('mo-disk-sub', (data.diskTotal == null ? '—' : data.diskTotal + ' GB total'))
 
-    set('mo-net-rx', data.netRxSec + ' KB/s')
+    set('mo-net-rx', (data.netRxSec == null ? '—' : data.netRxSec + ' KB/s'))
     setW('mbar-net', Math.min(data.netRxSec / 10, 100))
-    set('mo-net-sub', '↑ ' + data.netTxSec + ' KB/s')
+    set('mo-net-sub', '↑ ' + (data.netTxSec == null ? '—' : data.netTxSec + ' KB/s'))
 
     if (data.cpuTemp) {
         set('mo-temp', data.cpuTemp + '°C')
@@ -870,18 +780,18 @@ function renderStats(data) {
     }
 
     // ── System info row ──
-    set('si-procs', data.procCount)
-    set('si-commit', data.commitMem + ' GB')
-    set('si-standby', data.standby + ' GB')
+    set('si-procs', data.procCount ?? '—')
+    set('si-commit', data.commitMem == null ? '—' : data.commitMem + ' GB')
+    set('si-standby', data.standby == null ? '—' : data.standby + ' GB')
     if (data.uptimeSec) set('si-uptime', formatUptime(data.uptimeSec))
 
     // ── CPU big section ──
-    set('cpu-big-val', data.cpu + '%')
-    set('cpu-proc-val', data.procCount)
+    set('cpu-big-val', (data.cpu == null ? '—' : data.cpu + '%'))
+    set('cpu-proc-val', data.procCount ?? '—')
     set('cpu-status-val', data.cpu > 80 ? '⚠ High' : data.cpu > 50 ? 'Moderate' : '✓ Normal')
 
     // ── GPU big section ──
-    if (data.gpuLoad !== null) set('gpu-big-load', data.gpuLoad + '%')
+    if (data.gpuLoad != null) set('gpu-big-load', data.gpuLoad + '%')
     if (data.gpuTemp)          set('gpu-big-temp', data.gpuTemp + '°C')
     if (data.gpuName)          set('gpu-big-name', data.gpuName)
     if (data.vramUsed && data.vramTotal) {
@@ -889,8 +799,8 @@ function renderStats(data) {
     }
 
     // ── Network ──
-    set('net-dl-val', data.netRxSec + ' KB/s')
-    set('net-ul-val', data.netTxSec + ' KB/s')
+    set('net-dl-val', (data.netRxSec == null ? '—' : data.netRxSec + ' KB/s'))
+    set('net-ul-val', (data.netTxSec == null ? '—' : data.netTxSec + ' KB/s'))
 
     // ── Thermal ──
     if (data.cpuTemp) {
@@ -958,7 +868,8 @@ async function loadMonitorOverview() {
 }
 
 async function refreshProcessList() {
-    const data = createMockProcessList()
+    const data = await window.utilityCall('processes').catch(()=>null)
+    if(!data) return
 
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val }
     set('si-procs', data.total || '--')
@@ -971,27 +882,28 @@ async function refreshProcessList() {
     ;(data.list || []).slice(0, 15).forEach(p => {
         const tr = document.createElement('tr')
         const cls = p.cpu >= 30 ? 'proc-cpu-high' : p.cpu >= 10 ? 'proc-cpu-med' : 'proc-cpu-low'
-        tr.innerHTML = `<td>${p.name}</td><td class="${cls}">${p.cpu}%</td><td>${p.mem.toFixed(2)}</td><td>${p.memPct}%</td>`
+        tr.innerHTML = `<td>${String(p.name).replaceAll("&","&amp;").replaceAll("<","&lt;")}</td><td class="${cls}">${p.cpu}%</td><td>${p.mem.toFixed(2)}</td><td>${p.memPct}%</td>`
         tbody.appendChild(tr)
     })
 }
 
 async function loadThreadHandleCount() {
-    const data = { threads: 2148, handles: 42860 }
+    const data = { threads: '—', handles: '—' }
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val }
     set('si-threads', data.threads.toLocaleString())
     set('si-handles', data.handles.toLocaleString())
 }
 
 async function loadCpuSection() {
-    const data = createMockProcessList()
+    const data = await window.utilityCall('processes').catch(()=>null)
+    if(!data) return
     const tbody = document.getElementById('cpuProcBody')
     if (!tbody) return
     tbody.innerHTML = ''
     ;(data.list || []).slice(0, 15).forEach(p => {
         const tr = document.createElement('tr')
         const cls = p.cpu >= 30 ? 'proc-cpu-high' : p.cpu >= 10 ? 'proc-cpu-med' : 'proc-cpu-low'
-        tr.innerHTML = `<td>${p.name}</td><td>${p.pid}</td><td class="${cls}">${p.cpu}%</td><td>${p.mem.toFixed(2)}</td>`
+        tr.innerHTML = `<td>${String(p.name).replaceAll("&","&amp;").replaceAll("<","&lt;")}</td><td>${p.pid}</td><td class="${cls}">${p.cpu}%</td><td>${p.mem.toFixed(2)}</td>`
         tbody.appendChild(tr)
     })
     // RAM top list
@@ -1001,7 +913,7 @@ async function loadCpuSection() {
         const byRam = [...(data.list || [])].sort((a, b) => b.mem - a.mem).slice(0, 10)
         byRam.forEach(p => {
             const tr = document.createElement('tr')
-            tr.innerHTML = `<td>${p.name}</td><td>${p.mem.toFixed(2)}</td><td>${p.memPct}%</td>`
+            tr.innerHTML = `<td>${String(p.name).replaceAll("&","&amp;").replaceAll("<","&lt;")}</td><td>${p.mem.toFixed(2)}</td><td>${p.memPct}%</td>`
             ramTbody.appendChild(tr)
         })
     }
@@ -1026,40 +938,24 @@ if (scanBtn) {
 
 
 // ─── Health Score ─────────────────────────────────────────────
-function createMockHealthScore() {
-    const stats = latestStats || createMockStats()
-    let score = 100
-    const issues = []
-    const good = []
-
-    if (stats.cpu > 80) { score -= 15; issues.push(`High CPU usage: ${stats.cpu}%`) }
-    else if (stats.cpu > 50) { score -= 5; issues.push(`Moderate CPU usage: ${stats.cpu}%`) }
-    else good.push('CPU usage is healthy')
-    if (stats.ramPct > 85) { score -= 20; issues.push(`Critical RAM pressure: ${stats.ramPct}%`) }
-    else if (stats.ramPct > 70) { score -= 10; issues.push(`High RAM usage: ${stats.ramPct}%`) }
-    else good.push('RAM usage is within normal range')
-    if (stats.diskPct > 90) { score -= 20; issues.push('Disk almost full (>90%)') }
-    else if (stats.diskPct > 80) { score -= 10; issues.push('Disk getting full (>80%)') }
-    else good.push('Disk space is adequate')
-    if (stats.procCount > 300) { score -= 5; issues.push(`Many processes running: ${stats.procCount}`) }
-    else good.push(`Process count normal: ${stats.procCount}`)
-    return { score, issues, good, cpuPct: stats.cpu, ramPct: stats.ramPct, diskPct: stats.diskPct }
-}
-
 async function refreshHealthScore() {
-    const data = createMockHealthScore()
+    const data = await window.utilityCall('health').catch(()=>null)
+    if(!data) return
+    const host=document.getElementById('smartSuggestions')
+    if(host) host.textContent=data.issues.join(' · ') || 'CPU, memory and storage are below the alert thresholds.'
+
 
     // Dashboard widget
     const scoreEl  = document.getElementById('healthScore')
     const issuesEl = document.getElementById('healthIssues')
     const circle   = document.getElementById('healthCircle')
 
-    if (scoreEl) scoreEl.textContent = data.score
+    if (scoreEl) scoreEl.textContent = data.score ?? "—"
     if (circle) {
         const circumference = 2 * Math.PI * 45
         circle.style.strokeDashoffset = circumference - (data.score / 100) * circumference
-        const color = data.score >= 80 ? 'var(--green)' : data.score >= 60 ? 'var(--warn)' : 'var(--danger)'
-        circle.setAttribute('stroke', color)
+        const color = data.score === null ? 'var(--border)' : data.score >= 80 ? 'var(--green)' : data.score >= 60 ? 'var(--warn)' : 'var(--danger)'
+        circle.style.setProperty('stroke',color,'important')
     }
 
     if (issuesEl) {
@@ -1097,33 +993,22 @@ function loadHealthAnalysis(data) {
 }
 
 // Load on section visit
-getSectionLoaders()['diag-health'] = () => loadHealthAnalysis(createMockHealthScore())
+getSectionLoaders()['diag-health'] = refreshHealthScore
 
 
 // ─── Smart Profile ────────────────────────────────────────────
 async function loadSmartProfile() {
-    const data = {
-        cpu: 'Intel Core i7-13700K',
-        cores: 16,
-        ram: '32 GB DDR5',
-        storage: '1 TB NVMe SSD',
-        gpu: 'NVIDIA GeForce RTX 4070',
-        os: 'Windows 11 Pro 24H2',
-        profile: 'Demo workstation',
-    }
-    const el   = document.getElementById('profileBody')
+    const el=document.getElementById('profileBody')
     if (!el) return
-    if (!data) { el.innerHTML = '<div class="profile-loading">Could not detect hardware.</div>'; return }
-
-    el.innerHTML = `
-        <div class="profile-row"><span class="profile-row-label">CPU</span><span class="profile-row-val">${data.cpu || '--'}</span></div>
-        <div class="profile-row"><span class="profile-row-label">Cores</span><span class="profile-row-val">${data.cores || '--'}</span></div>
-        <div class="profile-row"><span class="profile-row-label">RAM</span><span class="profile-row-val">${data.ram || '--'}</span></div>
-        <div class="profile-row"><span class="profile-row-label">Storage</span><span class="profile-row-val">${data.storage || '--'}</span></div>
-        <div class="profile-row"><span class="profile-row-label">GPU</span><span class="profile-row-val">${data.gpu || '--'}</span></div>
-        <div class="profile-row"><span class="profile-row-label">OS</span><span class="profile-row-val">${data.os || '--'}</span></div>
-        <div class="profile-badge">${data.profile || 'General Use'}</div>
-    `
+    const data=await window.utilityCall('stats').catch(()=>null)
+    if (!data) {el.textContent='Hardware unavailable';return}
+    el.replaceChildren()
+    for (const [name,value] of Object.entries({RAM:data.ramTotal+' GiB',Storage:data.diskTotal ? data.diskTotal+' GiB' : null,GPU:data.gpuName,OS:data.osInfo?.distro})) {
+        const row=document.createElement('div')
+        row.className='profile-row'
+        row.textContent=name+' · '+(value ?? 'Unavailable')
+        el.appendChild(row)
+    }
 }
 loadSmartProfile()
 
@@ -1547,27 +1432,6 @@ async function loadRestoreCenter() {
         })
     })
 }
-
-
-// ─── Memory Optimize Button ───────────────────────────────────
-document.getElementById('optimize-ram-btn')?.addEventListener('click', function () {
-    if (this.classList.contains('running')) return
-    this.classList.add('running')
-    this.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg> Optimizing...`
-    setTimeout(() => {
-        const pct = parseInt(document.getElementById('ram-gauge-pct')?.textContent) || 60
-        const newPct = Math.max(pct - 18, 20)
-        updateRamGauge(newPct)
-        addLog(`Memory optimized — ~${pct - newPct}% RAM freed`, 'success')
-        this.classList.remove('running')
-        this.classList.add('done')
-        this.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Optimization Complete!`
-        setTimeout(() => {
-            this.classList.remove('done')
-            this.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg> Optimize Memory Now`
-        }, 3500)
-    }, 2200)
-})
 
 
 // ─── Reports / Benchmark ─────────────────────────────────────

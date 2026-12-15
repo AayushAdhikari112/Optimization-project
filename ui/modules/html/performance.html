@@ -140,6 +140,51 @@
 <button class="section-apply-all">Apply All</button>
 </div>
 <div class="tweak-grid-premium">
+<!-- High-Precision Timer Resolution Card -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe;">⚡ Input Latency (ISLC)</div>
+<div class="pc-title">0.50ms High-Precision System Timer</div>
+<div class="pc-desc">Overrides Windows default 15.6ms timer resolution to 0.50ms. Drastically tightens thread polling intervals, eliminating micro-stutters and input delay in esports games.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'opt_tool.exe --timer-set 5000', '')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- Ultimate Performance Power Scheme -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#fef2f2; color:#dc2626; border-color:#fecaca;">🔥 Power Architecture</div>
+<div class="pc-title">Ultimate Performance Power Scheme</div>
+<div class="pc-desc">Unlocks and activates the hidden Windows workstation scheme (e9a42b02-d5df). Eliminates all micro-latencies associated with dynamic frequency scaling.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 &amp;&amp; powercfg -setactive e9a42b02-d5df-448d-aa00-03f14749eb61', 'powercfg -setactive 381b4222-f694-41f0-9685-ff5bb260df2e')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- CPU Core Unparking -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#f0fdf4; color:#16a34a; border-color:#bbf7d0;">🚀 Multi-Core Throughput</div>
+<div class="pc-title">CPU Core Unparking (Zero Lag)</div>
+<div class="pc-desc">Forces all CPU physical and logical cores to remain 100% active, preventing core sleep states from introducing frame drops during sudden rendering loads.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'powercfg -setacvalueindex scheme_current sub_processor CPMINCORES 100 &amp;&amp; powercfg -setactive scheme_current', 'powercfg -setacvalueindex scheme_current sub_processor CPMINCORES 5 &amp;&amp; powercfg -setactive scheme_current')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
 <!-- Card 1 -->
 <div class="premium-card">
 <div class="pc-pill">FPS &amp; Latency</div>
@@ -512,6 +557,51 @@
 <button class="section-apply-all">Apply All</button>
 </div>
 <div class="tweak-grid-premium">
+<!-- High-Precision Timer Resolution Card -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe;">⚡ Input Latency (ISLC)</div>
+<div class="pc-title">0.50ms High-Precision System Timer</div>
+<div class="pc-desc">Overrides Windows default 15.6ms timer resolution to 0.50ms. Drastically tightens thread polling intervals, eliminating micro-stutters and input delay in esports games.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'opt_tool.exe --timer-set 5000', '')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- Ultimate Performance Power Scheme -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#fef2f2; color:#dc2626; border-color:#fecaca;">🔥 Power Architecture</div>
+<div class="pc-title">Ultimate Performance Power Scheme</div>
+<div class="pc-desc">Unlocks and activates the hidden Windows workstation scheme (e9a42b02-d5df). Eliminates all micro-latencies associated with dynamic frequency scaling.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 &amp;&amp; powercfg -setactive e9a42b02-d5df-448d-aa00-03f14749eb61', 'powercfg -setactive 381b4222-f694-41f0-9685-ff5bb260df2e')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- CPU Core Unparking -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#f0fdf4; color:#16a34a; border-color:#bbf7d0;">🚀 Multi-Core Throughput</div>
+<div class="pc-title">CPU Core Unparking (Zero Lag)</div>
+<div class="pc-desc">Forces all CPU physical and logical cores to remain 100% active, preventing core sleep states from introducing frame drops during sudden rendering loads.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'powercfg -setacvalueindex scheme_current sub_processor CPMINCORES 100 &amp;&amp; powercfg -setactive scheme_current', 'powercfg -setacvalueindex scheme_current sub_processor CPMINCORES 5 &amp;&amp; powercfg -setactive scheme_current')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
 <!-- set_gpu_power_profile(true) → High Performance GUID -->
 <div class="premium-card">
 <div class="pc-pill">Graphics</div>
@@ -918,6 +1008,51 @@
 <div><h2>Power &amp; Display (Extra)</h2><p>Power plans via <code>power_optimizer.c</code> and refresh rate via <code>screen_optimizer.c</code>.</p></div>
 </div>
 <div class="tweak-grid-premium">
+<!-- High-Precision Timer Resolution Card -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe;">⚡ Input Latency (ISLC)</div>
+<div class="pc-title">0.50ms High-Precision System Timer</div>
+<div class="pc-desc">Overrides Windows default 15.6ms timer resolution to 0.50ms. Drastically tightens thread polling intervals, eliminating micro-stutters and input delay in esports games.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'opt_tool.exe --timer-set 5000', '')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- Ultimate Performance Power Scheme -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#fef2f2; color:#dc2626; border-color:#fecaca;">🔥 Power Architecture</div>
+<div class="pc-title">Ultimate Performance Power Scheme</div>
+<div class="pc-desc">Unlocks and activates the hidden Windows workstation scheme (e9a42b02-d5df). Eliminates all micro-latencies associated with dynamic frequency scaling.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 &amp;&amp; powercfg -setactive e9a42b02-d5df-448d-aa00-03f14749eb61', 'powercfg -setactive 381b4222-f694-41f0-9685-ff5bb260df2e')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- CPU Core Unparking -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#f0fdf4; color:#16a34a; border-color:#bbf7d0;">🚀 Multi-Core Throughput</div>
+<div class="pc-title">CPU Core Unparking (Zero Lag)</div>
+<div class="pc-desc">Forces all CPU physical and logical cores to remain 100% active, preventing core sleep states from introducing frame drops during sudden rendering loads.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'powercfg -setacvalueindex scheme_current sub_processor CPMINCORES 100 &amp;&amp; powercfg -setactive scheme_current', 'powercfg -setacvalueindex scheme_current sub_processor CPMINCORES 5 &amp;&amp; powercfg -setactive scheme_current')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
 <!-- PROFILE_PERFORMANCE -->
 <div class="premium-card">
 <div class="pc-pill">System</div>
@@ -1033,357 +1168,7 @@
 <!-- ============================================================
      SECTION: GAMING MODE  (perf-gaming)
 ============================================================ -->
-<section class="section" id="section-perf-gaming">
-<style>
-        .gaming-hero {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            margin-bottom: 24px;
-            padding: 22px 26px;
-            background: linear-gradient(90deg, rgba(157, 110, 255, 0.14), rgba(18, 22, 29, 0.8));
-            border: 1px solid rgba(157, 110, 255, 0.26);
-            border-radius: 14px;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
-        }
-
-        .gaming-hero-icon {
-            width: 48px;
-            height: 48px;
-            background: rgba(157, 110, 255, 0.18);
-            border: 1px solid rgba(157, 110, 255, 0.28);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .gaming-hero-icon svg {
-            width: 22px;
-            height: 22px;
-            color: #d8c7ff;
-        }
-
-        .gaming-hero-text h2 {
-            margin: 0 0 6px;
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            color: #f3f5f8;
-        }
-
-        .gaming-hero-text p {
-            margin: 0;
-            color: #a2abb9;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .gaming-modes-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-        }
-
-        .gaming-mode-card {
-            position: relative;
-            overflow: hidden;
-            border-radius: 14px;
-            background: rgba(16, 18, 24, 0.95);
-            border: 1px solid rgba(255,255,255,0.06);
-            padding: 26px 22px 18px;
-            display: flex;
-            flex-direction: column;
-            transition: all 0.25s ease;
-            min-height: 430px;
-        }
-
-        .gaming-mode-card:hover {
-            transform: translateY(-2px);
-        }
-
-        .gmc-bg {
-            position: absolute;
-            inset: 0;
-            opacity: 0.2;
-            pointer-events: none;
-        }
-
-        .gmc-header {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 12px;
-        }
-
-        .gmc-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
-        }
-
-        .gmc-icon svg {
-            width: 24px;
-            height: 24px;
-        }
-
-        .gmc-title-area {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .gmc-title-wrap {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-
-        .gmc-title {
-            margin: 0;
-            font-size: 18px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            color: #f5f7fb;
-        }
-
-        .gmc-desc {
-            margin: 0;
-            color: #a2abb9;
-            font-size: 13px;
-            line-height: 1.6;
-            max-width: 98%;
-        }
-
-        .gmc-feature-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 18px;
-            margin-bottom: 8px;
-        }
-
-        .gmc-feature {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: rgba(10, 12, 16, 0.55);
-            border: 1px solid rgba(255,255,255,0.05);
-            color: #dfe6ef;
-            border-radius: 7px;
-            padding: 6px 9px;
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        .gmc-feature svg {
-            width: 12px;
-            height: 12px;
-            color: #53efb3;
-            flex-shrink: 0;
-        }
-
-        .gmc-actions {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            width: 100%;
-            margin-top: auto;
-        }
-
-        .gmc-btn {
-            width: 100%;
-            border: 1px solid transparent;
-            border-radius: 10px;
-            padding: 12px 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .card-normal {
-            border-color: rgba(168, 120, 255, 0.28);
-        }
-
-        .card-normal .gmc-bg {
-            background: radial-gradient(circle at top left, rgba(168, 120, 255, 0.18), transparent 58%);
-        }
-
-        .card-normal .gmc-icon {
-            background: rgba(168, 120, 255, 0.12);
-            border: 1px solid rgba(168, 120, 255, 0.2);
-        }
-
-        .card-normal .gmc-icon svg { color: #d7c7ff; }
-
-        .card-normal .gmc-btn-primary {
-            background: linear-gradient(180deg, #8a63ff, #7b4de4);
-            border-color: rgba(168, 120, 255, 0.45);
-            color: #fff;
-        }
-
-        .card-normal .gmc-btn-primary:hover {
-            filter: brightness(1.05);
-            box-shadow: 0 10px 22px rgba(139, 92, 246, 0.24);
-        }
-
-        .card-extreme {
-            border-color: rgba(239, 95, 85, 0.32);
-        }
-
-        .card-extreme .gmc-bg {
-            background: radial-gradient(circle at top left, rgba(239, 95, 85, 0.18), transparent 58%);
-        }
-
-        .card-extreme .gmc-icon {
-            background: rgba(239, 95, 85, 0.12);
-            border: 1px solid rgba(239, 95, 85, 0.22);
-        }
-
-        .card-extreme .gmc-icon svg { color: #f5b3ae; }
-
-        .card-extreme .gmc-btn-primary {
-            background: linear-gradient(180deg, #ef5a4f, #c7322d);
-            border-color: rgba(239, 95, 85, 0.45);
-            color: #fff;
-        }
-
-        .card-extreme .gmc-btn-primary:hover {
-            filter: brightness(1.05);
-            box-shadow: 0 10px 22px rgba(239, 95, 85, 0.22);
-        }
-
-        .gmc-btn-secondary {
-            background: rgba(255,255,255,0.02);
-            border-color: rgba(255,255,255,0.08);
-            color: #aab3bf;
-        }
-
-        .gmc-btn-secondary:hover {
-            background: rgba(255,255,255,0.04);
-            color: #edf2f8;
-        }
-
-        .badge-safe {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 4px 8px;
-            border-radius: 6px;
-            background: rgba(168, 120, 255, 0.12);
-            border: 1px solid rgba(168, 120, 255, 0.22);
-            color: #d7c7ff;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .badge-max {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 4px 8px;
-            border-radius: 6px;
-            background: rgba(239, 95, 85, 0.12);
-            border: 1px solid rgba(239, 95, 85, 0.22);
-            color: #f5b3ae;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-    </style>
-<div class="gaming-hero">
-<div class="gaming-hero-icon">
-<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="12" rx="2" width="20" x="2" y="6"></rect><path d="M6 12h.01M10 12h.01M14 12h.01M18 12h.01"></path></svg>
-</div>
-<div class="gaming-hero-text">
-<h2>OptiCore Gaming Profiles</h2>
-<p>Unleash maximum hardware potential. Choose a profile to instantly reconfigure your PC for gaming.</p>
-</div>
-</div>
-<div class="gaming-modes-grid">
-<!-- Normal Gaming Mode -->
-<div class="gaming-mode-card card-normal">
-<div class="gmc-bg"></div>
-<div class="gmc-header">
-<div class="gmc-icon">
-<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>
-</div>
-<div class="gmc-title-area">
-<div class="gmc-title-wrap">
-<h3 class="gmc-title">Normal Gaming Mode</h3>
-<span class="badge-safe">SAFE</span>
-</div>
-<p class="gmc-desc">Applies standard, safe gaming optimizations. Enables Windows Game Mode, sets CPU to high performance during gameplay, prioritises game processes, and disables background telemetry.</p>
-<div class="gmc-feature-list">
-<div class="gmc-feature"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Windows Game Mode</div>
-<div class="gmc-feature"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> CPU High Perf</div>
-<div class="gmc-feature"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Telemetry Block</div>
-</div>
-</div>
-</div>
-<div class="gmc-actions">
-<button class="gmc-btn gmc-btn-primary" onclick="runOpt(this,'opt_tool.exe normal_gaming_enable')">
-<svg fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                    Enable Profile
-                </button>
-<button class="gmc-btn gmc-btn-secondary" onclick="runOpt(this,'opt_tool.exe normal_gaming_disable')">
-<svg fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect></svg>
-                    Restore
-                </button>
-</div>
-</div>
-<!-- Extreme Gaming Mode -->
-<div class="gaming-mode-card card-extreme">
-<div class="gmc-bg"></div>
-<div class="gmc-header">
-<div class="gmc-icon">
-<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
-</div>
-<div class="gmc-title-area">
-<div class="gmc-title-wrap">
-<h3 class="gmc-title">Extreme Gaming Mode</h3>
-<span class="badge-max">MAX FPS</span>
-</div>
-<p class="gmc-desc">Aggressive bare-bones mode. Disables Explorer.exe (desktop UI), shuts down all non-essential Windows services (Print Spooler, Bluetooth, Windows Update), and allocates 100% hardware priority strictly to the game.</p>
-<div class="gmc-feature-list">
-<div class="gmc-feature"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Explorer UI Killed</div>
-<div class="gmc-feature"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> 40+ Services Stopped</div>
-<div class="gmc-feature"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> 100% CPU Priority</div>
-</div>
-</div>
-</div>
-<div class="gmc-actions">
-<button class="gmc-btn gmc-btn-primary" onclick="runOpt(this,'opt_tool.exe extreme_gaming_enable')">
-<svg fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                    Enable Extreme Mode
-                </button>
-<button class="gmc-btn gmc-btn-secondary" onclick="runOpt(this,'opt_tool.exe extreme_gaming_disable')">
-<svg fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect></svg>
-                    Restore System
-                </button>
-</div>
-</div>
-</div>
-</section>
+<section class="section" id="section-perf-gaming"></section>
 <!-- ============================================================
      SECTION: STARTUP / WEAK PC  (startup_manager.c)
 ============================================================ -->
@@ -1396,6 +1181,51 @@
 <button class="section-apply-all">Apply All</button>
 </div>
 <div class="tweak-grid-premium">
+<!-- High-Precision Timer Resolution Card -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe;">⚡ Input Latency (ISLC)</div>
+<div class="pc-title">0.50ms High-Precision System Timer</div>
+<div class="pc-desc">Overrides Windows default 15.6ms timer resolution to 0.50ms. Drastically tightens thread polling intervals, eliminating micro-stutters and input delay in esports games.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'opt_tool.exe --timer-set 5000', '')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- Ultimate Performance Power Scheme -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#fef2f2; color:#dc2626; border-color:#fecaca;">🔥 Power Architecture</div>
+<div class="pc-title">Ultimate Performance Power Scheme</div>
+<div class="pc-desc">Unlocks and activates the hidden Windows workstation scheme (e9a42b02-d5df). Eliminates all micro-latencies associated with dynamic frequency scaling.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 &amp;&amp; powercfg -setactive e9a42b02-d5df-448d-aa00-03f14749eb61', 'powercfg -setactive 381b4222-f694-41f0-9685-ff5bb260df2e')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- CPU Core Unparking -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#f0fdf4; color:#16a34a; border-color:#bbf7d0;">🚀 Multi-Core Throughput</div>
+<div class="pc-title">CPU Core Unparking (Zero Lag)</div>
+<div class="pc-desc">Forces all CPU physical and logical cores to remain 100% active, preventing core sleep states from introducing frame drops during sudden rendering loads.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'powercfg -setacvalueindex scheme_current sub_processor CPMINCORES 100 &amp;&amp; powercfg -setactive scheme_current', 'powercfg -setacvalueindex scheme_current sub_processor CPMINCORES 5 &amp;&amp; powercfg -setactive scheme_current')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
 <div class="premium-card" style="grid-column: 1 / -1;">
 <div class="pc-pill">Utility Presets</div>
 <div class="pc-title">System Utility Profiles</div>
@@ -1512,6 +1342,51 @@
 <div><h2>Services Optimizer</h2><p>Manage Windows background services for performance gains.</p></div>
 </div>
 <div class="tweak-grid-premium">
+<!-- High-Precision Timer Resolution Card -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe;">⚡ Input Latency (ISLC)</div>
+<div class="pc-title">0.50ms High-Precision System Timer</div>
+<div class="pc-desc">Overrides Windows default 15.6ms timer resolution to 0.50ms. Drastically tightens thread polling intervals, eliminating micro-stutters and input delay in esports games.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'opt_tool.exe --timer-set 5000', '')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- Ultimate Performance Power Scheme -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#fef2f2; color:#dc2626; border-color:#fecaca;">🔥 Power Architecture</div>
+<div class="pc-title">Ultimate Performance Power Scheme</div>
+<div class="pc-desc">Unlocks and activates the hidden Windows workstation scheme (e9a42b02-d5df). Eliminates all micro-latencies associated with dynamic frequency scaling.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 &amp;&amp; powercfg -setactive e9a42b02-d5df-448d-aa00-03f14749eb61', 'powercfg -setactive 381b4222-f694-41f0-9685-ff5bb260df2e')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- CPU Core Unparking -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#f0fdf4; color:#16a34a; border-color:#bbf7d0;">🚀 Multi-Core Throughput</div>
+<div class="pc-title">CPU Core Unparking (Zero Lag)</div>
+<div class="pc-desc">Forces all CPU physical and logical cores to remain 100% active, preventing core sleep states from introducing frame drops during sudden rendering loads.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'powercfg -setacvalueindex scheme_current sub_processor CPMINCORES 100 &amp;&amp; powercfg -setactive scheme_current', 'powercfg -setacvalueindex scheme_current sub_processor CPMINCORES 5 &amp;&amp; powercfg -setactive scheme_current')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
 <div class="premium-card">
 <div class="pc-pill">System</div>
 <div class="pc-title">SysMain (Superfetch)</div>
@@ -1610,6 +1485,51 @@
         <button class="section-apply-all">Apply All</button>
     </div>
     <div class="tweak-grid-premium">
+<!-- High-Precision Timer Resolution Card -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe;">⚡ Input Latency (ISLC)</div>
+<div class="pc-title">0.50ms High-Precision System Timer</div>
+<div class="pc-desc">Overrides Windows default 15.6ms timer resolution to 0.50ms. Drastically tightens thread polling intervals, eliminating micro-stutters and input delay in esports games.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'opt_tool.exe --timer-set 5000', '')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- Ultimate Performance Power Scheme -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#fef2f2; color:#dc2626; border-color:#fecaca;">🔥 Power Architecture</div>
+<div class="pc-title">Ultimate Performance Power Scheme</div>
+<div class="pc-desc">Unlocks and activates the hidden Windows workstation scheme (e9a42b02-d5df). Eliminates all micro-latencies associated with dynamic frequency scaling.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 &amp;&amp; powercfg -setactive e9a42b02-d5df-448d-aa00-03f14749eb61', 'powercfg -setactive 381b4222-f694-41f0-9685-ff5bb260df2e')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- CPU Core Unparking -->
+<div class="premium-card">
+<div class="pc-pill" style="background:#f0fdf4; color:#16a34a; border-color:#bbf7d0;">🚀 Multi-Core Throughput</div>
+<div class="pc-title">CPU Core Unparking (Zero Lag)</div>
+<div class="pc-desc">Forces all CPU physical and logical cores to remain 100% active, preventing core sleep states from introducing frame drops during sudden rendering loads.</div>
+<div class="pc-footer">
+<div class="pc-toggle-wrap">
+<span class="pc-toggle-label">Activate</span>
+<label class="pc-switch">
+<input onchange="runOptToggle(this, 'powercfg -setacvalueindex scheme_current sub_processor CPMINCORES 100 &amp;&amp; powercfg -setactive scheme_current', 'powercfg -setacvalueindex scheme_current sub_processor CPMINCORES 5 &amp;&amp; powercfg -setactive scheme_current')" type="checkbox"/>
+<span class="pc-slider"></span>
+</label>
+</div>
+</div>
+</div>
         <div class="premium-card">
             <div class="pc-pill">Storage</div>
             <div class="pc-title">Enable TRIM for SSDs</div>

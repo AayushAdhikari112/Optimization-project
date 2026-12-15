@@ -9,6 +9,26 @@
 typedef LONG NTSTATUS;
 typedef NTSTATUS (NTAPI *NtQuerySystemInformationFn)(ULONG, PVOID, ULONG, PULONG);
 typedef NTSTATUS (NTAPI *NtSetSystemInformationFn)(ULONG, PVOID, ULONG);
+typedef NTSTATUS (NTAPI *NtQueryTimerResolutionFn)(PULONG, PULONG, PULONG);
+typedef NTSTATUS (NTAPI *NtSetTimerResolutionFn)(ULONG, BOOLEAN, PULONG);
+
+static BOOL query_timer_resolution(ULONG *minRes, ULONG *maxRes, ULONG *curRes) {
+    HMODULE ntdll = GetModuleHandleW(L"ntdll.dll");
+    NtQueryTimerResolutionFn query;
+    if (!ntdll) return FALSE;
+    query = (NtQueryTimerResolutionFn)GetProcAddress(ntdll, "NtQueryTimerResolution");
+    if (!query) return FALSE;
+    return query(minRes, maxRes, curRes) >= 0;
+}
+
+static BOOL set_timer_resolution(ULONG desired100ns, ULONG *currentRes) {
+    HMODULE ntdll = GetModuleHandleW(L"ntdll.dll");
+    NtSetTimerResolutionFn setRes;
+    if (!ntdll) return FALSE;
+    setRes = (NtSetTimerResolutionFn)GetProcAddress(ntdll, "NtSetTimerResolution");
+    if (!setRes) return FALSE;
+    return setRes(desired100ns, TRUE, currentRes) >= 0;
+}
 
 #define SYSTEM_MEMORY_LIST_INFORMATION 80
 #define MEMORY_EMPTY_WORKING_SETS 2
@@ -207,8 +227,8 @@ static BOOL enable_required_privileges(MemoryCleanResult *result) {
     fflush(stdout);
     if (!OpenProcessToken(GetCurrentProcess(), TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY, &token)) {
         snprintf(error, sizeof(error), "OpenProcessToken failed (%lu)", GetLastError());
-    } else if (!enable_privilege(token, SE_PROFILE_SINGLE_PROCESS_NAME, "SeProfileSingleProcessPrivilege", error, sizeof(error))) {
-    } else if (!enable_privilege(token, SE_INCREASE_QUOTA_NAME, "SeIncreaseQuotaPrivilege", error, sizeof(error))) {
+    } else if (!enable_privilege(token, L"SeProfileSingleProcessPrivilege", "SeProfileSingleProcessPrivilege", error, sizeof(error))) {
+    } else if (!enable_privilege(token, L"SeIncreaseQuotaPrivilege", "SeIncreaseQuotaPrivilege", error, sizeof(error))) {
     } else {
         success = TRUE;
     }
@@ -304,6 +324,32 @@ int memory_optimizer_cli(int argc, char **argv) {
         print_stats_json(&stats);
         putchar('\n');
         return 0;
+    }
+    if (strcmp(argv[1], "--timer-query") == 0) {
+        ULONG minRes = 156250, maxRes = 5000, curRes = 156250;
+        if (query_timer_resolution(&minRes, &maxRes, &curRes)) {
+            double curMs = (double)curRes / 10000.0;
+            double minMs = (double)minRes / 10000.0;
+            double maxMs = (double)maxRes / 10000.0;
+            printf("{\"success\":true,\"min100ns\":%lu,\"max100ns\":%lu,\"cur100ns\":%lu,\"curMs\":%.3f,\"minMs\":%.3f,\"maxMs\":%.3f,\"isOptimized\":%s}\n",
+                minRes, maxRes, curRes, curMs, minMs, maxMs, (curRes <= 10000) ? "true" : "false");
+            return 0;
+        }
+        printf("{\"success\":false,\"error\":\"Could not query timer resolution\"}\n");
+        return 1;
+    }
+    if (strcmp(argv[1], "--timer-set") == 0) {
+        ULONG curRes = 0;
+        ULONG target = 5000;
+        if (argc > 2) target = (ULONG)atol(argv[2]);
+        if (target < 5000) target = 5000;
+        if (set_timer_resolution(target, &curRes)) {
+            double curMs = (double)curRes / 10000.0;
+            printf("{\"success\":true,\"cur100ns\":%lu,\"curMs\":%.3f}\n", curRes, curMs);
+            return 0;
+        }
+        printf("{\"success\":false,\"error\":\"Could not set timer resolution\"}\n");
+        return 1;
     }
     if (strcmp(argv[1], "--memory-clean") == 0) {
         MemoryCleanOptions options = { TRUE, TRUE, TRUE, TRUE, FALSE };

@@ -2,10 +2,11 @@
 
 ;(function initializeMemoryOptimization() {
     const section = document.getElementById('section-mon-ram')
-    if (!section || !window.MemoryOptimizationHelpers) return
+    if (!section) { document.addEventListener('sectionsLoaded', initializeMemoryOptimization, {once:true});return }
+    if(!window.MemoryOptimizationHelpers) return
 
     const { AutoCleanPolicy, CleanIntervalLimiter, cleanWithService, calculateFreedBytes } = window.MemoryOptimizationHelpers
-    const ipcRenderer = require('electron').ipcRenderer
+    const ipcRenderer = window.ipcRenderer
     const elements = {
         button: document.getElementById('optimize-ram-btn'),
         buttonLabel: document.getElementById('optimize-ram-label'),
@@ -32,7 +33,7 @@
     let isRunning = false
     let lastAutoCleanAt = Number(localStorage.getItem('ram-last-auto-clean-at')) || 0
     if (lastAutoCleanAt) autoCleanPolicy.lastTriggeredAt = lastAutoCleanAt
-    elements.autoToggle.checked = localStorage.getItem('ram-auto-clean-enabled') === 'true'
+    elements.autoToggle.checked = false
     elements.threshold.value = localStorage.getItem('ram-auto-clean-threshold') || '15'
 
     function formatGB(bytes) {
@@ -61,7 +62,8 @@
 
     function updateAvailability() {
         elements.button.disabled = isRunning || !isElevated || !nativeReady
-        elements.autoToggle.disabled = !isElevated || !nativeReady
+        elements.autoToggle.disabled = true
+        elements.autoState.textContent='Manual checks only'
         elements.adminPrompt.hidden = isElevated
         elements.nativeNote.hidden = nativeReady
         elements.nativeNote.textContent = nativeReady ? '' : 'Native memory service unavailable. Build the C service to enable cleaning.'
@@ -186,11 +188,11 @@
         autoCleanPolicy.reset()
     }
 
-    elements.button.addEventListener('click', () => performClean(false))
+    elements.button.addEventListener('click', () => { if(confirm('Run a manual memory cleanup? Applications may slow down while reloading pages. This cannot be undone.')) performClean(false) })
     elements.aggressive.addEventListener('change', () => {
         elements.aggressiveWarning.hidden = !elements.aggressive.checked
     })
-    elements.restartAdmin.addEventListener('click', () => invoke('request-admin'))
+    elements.restartAdmin.hidden=true
     elements.autoToggle.addEventListener('change', () => {
         localStorage.setItem('ram-auto-clean-enabled', String(elements.autoToggle.checked))
         updateTimeLabels()

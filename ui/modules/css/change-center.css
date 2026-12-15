@@ -1,0 +1,27 @@
+#section-changes {min-width:0}
+#section-changes .uc-tabs button[data-action="tab"].btn-primary {color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 10%,var(--surface))!important;border-color:var(--accent)!important}
+#section-changes .uc-tabs button.btn-secondary {color:var(--text2)!important;background:var(--surface)!important}
+.cc-status:not(:empty){background:var(--surface2);border-left:3px solid var(--accent);padding:12px 14px;border-radius:8px}
+.cc-list{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.cc-list article,.cc-option,.cc-event{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:18px;display:flex;flex-direction:column;min-width:0}
+.cc-meta,.cc-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.cc-meta{justify-content:space-between;color:var(--text2);font-size:12px}
+.cc-meta b{background:var(--surface2);padding:4px 8px;border-radius:6px}
+.cc-actions{margin-top:auto;font-size:13px;color:var(--text2)}
+.cc-actions a{text-decoration:none}
+.cc-option,.cc-event{margin:10px 0;gap:10px}
+.cc-option{cursor:pointer;align-items:center;flex-direction:row}
+.cc-option:has(input:checked){border-color:var(--accent);background:var(--surface2)}
+.cc-option input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+.cc-option small,.cc-event small{display:block;color:var(--text2);font-size:13px;line-height:1.6}
+.cc-event {align-items:start}
+#section-changes pre{white-space:pre-wrap;overflow:auto;max-height:55vh;padding:16px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:12px;line-height:1.6;margin:14px 0}
+.cc-body .uc-bar input[type=search]{flex:1 1 220px}
+.cc-result{scroll-margin-top:16px}
+.cc-count{font-size:13px;color:var(--text2)}
+@media(max-width:640px){.cc-list{grid-template-columns:minmax(0,1fr)}.cc-actions>*{flex:1 1 auto}}
+
+
+.cc-availability {font-size:12px;color:var(--text2);padding-bottom:10px}
+.cc-list article .cc-availability {margin-top:auto}
+.cc-list article .cc-actions{margin-top:0}
