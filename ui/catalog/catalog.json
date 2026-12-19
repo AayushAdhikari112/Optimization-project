@@ -1,31 +1,85 @@
 {
   "$schema": "./schema.json",
   "version": "1.0.0",
-  "lastUpdated": "2026-10-12T00:00:00Z",
+  "lastUpdated": "2026-12-19T00:00:00Z",
   "bundles": [
     {
       "id": "bundle-essentials",
       "name": "New PC essentials",
       "description": "Essential apps for a clean, secure, and productive everyday PC experience.",
-      "appIds": ["Mozilla.Firefox", "7zip.7zip", "VideoLAN.VLC", "Bitwarden.Bitwarden"]
+      "appIds": [
+        "Mozilla.Firefox",
+        "7zip.7zip",
+        "VideoLAN.VLC",
+        "Bitwarden.Bitwarden"
+      ]
     },
     {
       "id": "bundle-developer",
       "name": "Developer pack",
       "description": "Foundational tooling for modern software engineering and scripting on Windows.",
-      "appIds": ["Microsoft.VisualStudioCode", "Git.Git", "OpenJS.NodeJS.LTS", "Microsoft.PowerToys"]
+      "appIds": [
+        "Microsoft.VisualStudioCode",
+        "Git.Git",
+        "OpenJS.NodeJS.LTS",
+        "Microsoft.PowerToys"
+      ]
     },
     {
       "id": "bundle-gaming",
       "name": "Gaming pack",
       "description": "Leading game launchers and high-performance streaming software.",
-      "appIds": ["Valve.Steam", "Discord.Discord", "OBSProject.OBSStudio"]
+      "appIds": [
+        "Valve.Steam",
+        "Discord.Discord",
+        "OBSProject.OBSStudio"
+      ]
     },
     {
       "id": "bundle-student",
       "name": "Student pack",
       "description": "Note-taking, document editing, and research tools designed for study workflows.",
-      "appIds": ["LibreOffice.LibreOffice", "Obsidian.Obsidian", "Mozilla.Firefox", "Notion.Notion"]
+      "appIds": [
+        "LibreOffice.LibreOffice",
+        "Obsidian.Obsidian",
+        "Mozilla.Firefox",
+        "Notion.Notion"
+      ]
+    },
+    {
+      "id": "bundle-creator",
+      "name": "Creator pack",
+      "description": "Editing, drawing, recording and design tools for content creators.",
+      "appIds": [
+        "OBSProject.OBSStudio",
+        "Audacity.Audacity",
+        "GIMP.GIMP",
+        "Inkscape.Inkscape",
+        "BlenderFoundation.Blender"
+      ]
+    },
+    {
+      "id": "bundle-privacy",
+      "name": "Privacy & security pack",
+      "description": "Encrypted messaging, VPN, passwords and disk encryption.",
+      "appIds": [
+        "OpenWhisperSystems.Signal",
+        "Proton.ProtonVPN",
+        "Bitwarden.Bitwarden",
+        "IDRIX.VeraCrypt"
+      ]
+    },
+    {
+      "id": "bundle-diagnostics",
+      "name": "Hardware & diagnostics pack",
+      "description": "Monitor temperatures, check drive health and inspect your system.",
+      "appIds": [
+        "CPUID.CPU-Z",
+        "TechPowerUp.GPU-Z",
+        "REALiX.HWiNFO",
+        "CrystalDewWorld.CrystalDiskInfo",
+        "voidtools.Everything"
+      ]
     }
   ],
   "apps": [
@@ -35,7 +89,12 @@
       "publisher": "Mozilla",
       "description": "Fast, private, and open-source web browser backed by a non-profit.",
       "category": "Browsers",
-      "tags": ["browser", "web", "privacy", "open-source"],
+      "tags": [
+        "browser",
+        "web",
+        "privacy",
+        "open-source"
+      ],
       "website": "https://www.mozilla.org/firefox/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><circle cx='24' cy='24' r='20' fill='%23FF7139'/><path d='M24 8c-8.8 0-16 7.2-16 16s7.2 16 16 16c7.7 0 14.1-5.5 15.6-12.8-1.5 1.7-3.7 2.8-6.1 2.8-4.7 0-8.5-3.8-8.5-8.5 0-2.4 1-4.5 2.6-6C26.1 8.5 25.1 8 24 8z' fill='%23FFE500'/></svg>",
       "safety": "safe",
@@ -43,7 +102,9 @@
       "fallbackDownload": {
         "url": "https://download.mozilla.org/?product=firefox-stub&os=win&lang=en-US",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "silentArgs": ["/S"]
+        "silentArgs": [
+          "/S"
+        ]
       }
     },
     {
@@ -52,7 +113,11 @@
       "publisher": "Google LLC",
       "description": "Popular and versatile web browser with seamless Google account integration.",
       "category": "Browsers",
-      "tags": ["browser", "web", "google"],
+      "tags": [
+        "browser",
+        "web",
+        "google"
+      ],
       "website": "https://www.google.com/chrome/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><circle cx='24' cy='24' r='20' fill='%234285F4'/><circle cx='24' cy='24' r='10' fill='%23EA4335'/><circle cx='24' cy='24' r='6' fill='%23FBBC05'/></svg>",
       "safety": "safe",
@@ -64,7 +129,12 @@
       "publisher": "Brave Software, Inc.",
       "description": "Chromium-based browser with built-in ad blocking and strict privacy protections.",
       "category": "Browsers",
-      "tags": ["browser", "privacy", "adblock", "chromium"],
+      "tags": [
+        "browser",
+        "privacy",
+        "adblock",
+        "chromium"
+      ],
       "website": "https://brave.com/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='40' height='40' x='4' y='4' rx='8' fill='%23FF2000'/><path d='M24 14l8 6v10l-8 6-8-6V20z' fill='%23FFF'/></svg>",
       "safety": "safe",
@@ -76,7 +146,13 @@
       "publisher": "VideoLAN",
       "description": "Free and open-source cross-platform multimedia player that plays most codecs.",
       "category": "Media",
-      "tags": ["media", "video", "audio", "player", "open-source"],
+      "tags": [
+        "media",
+        "video",
+        "audio",
+        "player",
+        "open-source"
+      ],
       "website": "https://www.videolan.org/vlc/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M24 4L10 40h28L24 4z' fill='%23FF8800'/><path d='M15 28h18l-3-8H18l-3 8z' fill='%23FFF'/></svg>",
       "safety": "safe",
@@ -84,7 +160,9 @@
       "fallbackDownload": {
         "url": "https://get.videolan.org/vlc/3.0.21/win64/vlc-3.0.21-win64.exe",
         "sha256": "4b6c8916d8a39b4f2cfaea5e219fb09cb46ee456b92a2a07d667e43da652a6a1",
-        "silentArgs": ["/S"]
+        "silentArgs": [
+          "/S"
+        ]
       }
     },
     {
@@ -93,7 +171,12 @@
       "publisher": "Spotify AB",
       "description": "Digital music streaming service providing access to millions of songs and podcasts.",
       "category": "Media",
-      "tags": ["music", "streaming", "audio", "podcast"],
+      "tags": [
+        "music",
+        "streaming",
+        "audio",
+        "podcast"
+      ],
       "website": "https://www.spotify.com/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><circle cx='24' cy='24' r='20' fill='%231DB954'/><path d='M14 19c6-1.5 14-1 19 2M16 24c5-1.2 11-.8 15 1.5M18 29c4-.9 8-.6 11 1.2' stroke='%23FFF' stroke-width='3' stroke-linecap='round' fill='none'/></svg>",
       "safety": "safe",
@@ -105,7 +188,12 @@
       "publisher": "OBS Project",
       "description": "Open-source software for real-time video recording and live broadcasting.",
       "category": "Media",
-      "tags": ["streaming", "recording", "broadcast", "open-source"],
+      "tags": [
+        "streaming",
+        "recording",
+        "broadcast",
+        "open-source"
+      ],
       "website": "https://obsproject.com/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><circle cx='24' cy='24' r='20' fill='%23302C34'/><circle cx='24' cy='24' r='8' fill='%23FFF'/></svg>",
       "safety": "safe",
@@ -117,7 +205,13 @@
       "publisher": "Igor Pavlov",
       "description": "High-compression file archiver supporting ZIP, 7z, TAR, and RAR archives.",
       "category": "Utilities",
-      "tags": ["archive", "zip", "compression", "utility", "open-source"],
+      "tags": [
+        "archive",
+        "zip",
+        "compression",
+        "utility",
+        "open-source"
+      ],
       "website": "https://www.7-zip.org/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='40' height='40' x='4' y='4' rx='4' fill='%23000'/><text x='10' y='32' fill='%23FFF' font-family='sans-serif' font-weight='bold' font-size='22'>7z</text></svg>",
       "safety": "safe",
@@ -125,7 +219,9 @@
       "fallbackDownload": {
         "url": "https://www.7-zip.org/a/7z2409-x64.exe",
         "sha256": "42aa46d5c5e8c1481b7e4ef349603e8784d2847a195b28d7120a1ce16ec3f92d",
-        "silentArgs": ["/S"]
+        "silentArgs": [
+          "/S"
+        ]
       }
     },
     {
@@ -134,7 +230,12 @@
       "publisher": "Microsoft Corporation",
       "description": "System utility suite to streamline Windows workflows and customize shortcuts.",
       "category": "Utilities",
-      "tags": ["utility", "productivity", "system", "microsoft"],
+      "tags": [
+        "utility",
+        "productivity",
+        "system",
+        "microsoft"
+      ],
       "website": "https://learn.microsoft.com/windows/powertoys/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='40' height='40' x='4' y='4' rx='8' fill='%230078D4'/><path d='M16 16h16v16H16z' fill='%23FFF'/></svg>",
       "safety": "safe",
@@ -146,7 +247,13 @@
       "publisher": "Don Ho",
       "description": "Fast and lightweight source code editor with syntax highlighting.",
       "category": "Utilities",
-      "tags": ["editor", "text", "developer", "notepad", "open-source"],
+      "tags": [
+        "editor",
+        "text",
+        "developer",
+        "notepad",
+        "open-source"
+      ],
       "website": "https://notepad-plus-plus.org/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='40' height='40' x='4' y='4' rx='8' fill='%2390C53F'/><text x='12' y='32' fill='%23FFF' font-family='sans-serif' font-weight='bold' font-size='20'>N++</text></svg>",
       "safety": "safe",
@@ -158,7 +265,13 @@
       "publisher": "Microsoft Corporation",
       "description": "Extensible and lightweight code editor with rich language and debugger support.",
       "category": "Development",
-      "tags": ["ide", "editor", "developer", "typescript", "git"],
+      "tags": [
+        "ide",
+        "editor",
+        "developer",
+        "typescript",
+        "git"
+      ],
       "website": "https://code.visualstudio.com/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M36 6l-14 13-7-6-5 3v16l5 3 7-6 14 13V6z' fill='%23007ACC'/></svg>",
       "safety": "safe",
@@ -170,7 +283,12 @@
       "publisher": "The Git Development Community",
       "description": "Standard distributed version control system for tracking changes in source code.",
       "category": "Development",
-      "tags": ["vcs", "git", "cli", "open-source"],
+      "tags": [
+        "vcs",
+        "git",
+        "cli",
+        "open-source"
+      ],
       "website": "https://git-scm.com/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='36' height='36' x='6' y='6' rx='6' transform='rotate(45 24 24)' fill='%23F05032'/><circle cx='24' cy='24' r='4' fill='%23FFF'/></svg>",
       "safety": "safe",
@@ -182,7 +300,12 @@
       "publisher": "OpenJS Foundation",
       "description": "JavaScript runtime environment designed for scalable network tools and apps.",
       "category": "Development",
-      "tags": ["javascript", "runtime", "node", "backend"],
+      "tags": [
+        "javascript",
+        "runtime",
+        "node",
+        "backend"
+      ],
       "website": "https://nodejs.org/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><polygon points='24,6 40,15 40,33 24,42 8,33 8,15' fill='%23339933'/><circle cx='24' cy='24' r='6' fill='%23FFF'/></svg>",
       "safety": "safe",
@@ -194,7 +317,12 @@
       "publisher": "Valve Corporation",
       "description": "Premier digital gaming store and community client with cloud saves and chat.",
       "category": "Gaming",
-      "tags": ["games", "store", "launcher", "gaming"],
+      "tags": [
+        "games",
+        "store",
+        "launcher",
+        "gaming"
+      ],
       "website": "https://store.steampowered.com/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><circle cx='24' cy='24' r='20' fill='%23171A21'/><circle cx='24' cy='24' r='8' fill='%2366C0F4'/></svg>",
       "safety": "safe",
@@ -206,7 +334,12 @@
       "publisher": "Epic Games, Inc.",
       "description": "Game launcher providing access to the Unreal Engine ecosystem and PC games.",
       "category": "Gaming",
-      "tags": ["games", "unreal", "launcher", "store"],
+      "tags": [
+        "games",
+        "unreal",
+        "launcher",
+        "store"
+      ],
       "website": "https://store.epicgames.com/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='40' height='40' x='4' y='4' rx='8' fill='%232B2B2B'/><path d='M24 10l10 8-5 18-5 2-5-2-5-18z' fill='%23FFF'/></svg>",
       "safety": "caution",
@@ -218,7 +351,12 @@
       "publisher": "GOG.com",
       "description": "Gaming client designed to connect multiple gaming libraries with DRM-free downloads.",
       "category": "Gaming",
-      "tags": ["games", "drm-free", "launcher", "gog"],
+      "tags": [
+        "games",
+        "drm-free",
+        "launcher",
+        "gog"
+      ],
       "website": "https://www.gog.com/galaxy",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><circle cx='24' cy='24' r='20' fill='%238A2BE2'/><circle cx='24' cy='24' r='7' fill='%23FFF'/></svg>",
       "safety": "safe",
@@ -230,7 +368,12 @@
       "publisher": "Discord Inc.",
       "description": "All-in-one voice and text chat client popular for gaming and group communities.",
       "category": "Communication",
-      "tags": ["chat", "voice", "community", "messaging"],
+      "tags": [
+        "chat",
+        "voice",
+        "community",
+        "messaging"
+      ],
       "website": "https://discord.com/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><circle cx='24' cy='24' r='20' fill='%235865F2'/><path d='M16 28c2 2 5 2 5 2l2-3c-3-1-4-2-4-2 1 .1 2 .2 3 .2 5 0 9-2 9-2s-1 1-4 2l2 3s3 0 5-2c2-6 1-13 1-13s-3-2-6-2l-1 2c-3-.4-5-.4-8 0l-1-2c-3 0-6 2-6 2s-1 7 1 13z' fill='%23FFF'/></svg>",
       "safety": "safe",
@@ -242,7 +385,12 @@
       "publisher": "Telegram FZ-LLC",
       "description": "Fast and secure cloud-based messaging app with synchronization across devices.",
       "category": "Communication",
-      "tags": ["chat", "messaging", "privacy", "telegram"],
+      "tags": [
+        "chat",
+        "messaging",
+        "privacy",
+        "telegram"
+      ],
       "website": "https://desktop.telegram.org/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><circle cx='24' cy='24' r='20' fill='%232AABEE'/><path d='M34 14L12 22l6 4 3 8 4-4 6 4 3-20z' fill='%23FFF'/></svg>",
       "safety": "safe",
@@ -254,7 +402,12 @@
       "publisher": "Zoom Video Communications, Inc.",
       "description": "Enterprise cloud platform for video meetings, chat, and collaborative workspace.",
       "category": "Communication",
-      "tags": ["video", "meetings", "conferencing", "calls"],
+      "tags": [
+        "video",
+        "meetings",
+        "conferencing",
+        "calls"
+      ],
       "website": "https://zoom.us/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='40' height='40' x='4' y='4' rx='8' fill='%232D8CFF'/><circle cx='20' cy='24' r='6' fill='%23FFF'/><polygon points='28,20 34,16 34,32 28,28' fill='%23FFF'/></svg>",
       "safety": "safe",
@@ -266,7 +419,12 @@
       "publisher": "The Document Foundation",
       "description": "Free and comprehensive open-source office productivity suite.",
       "category": "Productivity",
-      "tags": ["office", "documents", "spreadsheets", "open-source"],
+      "tags": [
+        "office",
+        "documents",
+        "spreadsheets",
+        "open-source"
+      ],
       "website": "https://www.libreoffice.org/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='40' height='40' x='4' y='4' rx='6' fill='%2318A303'/><path d='M14 12h14l8 8v16H14z' fill='%23FFF'/></svg>",
       "safety": "safe",
@@ -278,7 +436,12 @@
       "publisher": "Dynalist Inc.",
       "description": "Powerful markdown knowledge base and local personal wiki application.",
       "category": "Productivity",
-      "tags": ["notes", "markdown", "knowledge", "wiki"],
+      "tags": [
+        "notes",
+        "markdown",
+        "knowledge",
+        "wiki"
+      ],
       "website": "https://obsidian.md/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><polygon points='24,6 38,18 32,42 16,42 10,18' fill='%237C3AED'/><circle cx='24' cy='24' r='5' fill='%23FFF'/></svg>",
       "safety": "safe",
@@ -290,7 +453,12 @@
       "publisher": "Notion Labs, Incorporated",
       "description": "Connected workspace for notes, project docs, and team collaboration databases.",
       "category": "Productivity",
-      "tags": ["notes", "workspace", "docs", "database"],
+      "tags": [
+        "notes",
+        "workspace",
+        "docs",
+        "database"
+      ],
       "website": "https://www.notion.so/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='40' height='40' x='4' y='4' rx='8' fill='%23000'/><text x='14' y='32' fill='%23FFF' font-family='serif' font-weight='bold' font-size='24'>N</text></svg>",
       "safety": "safe",
@@ -302,7 +470,13 @@
       "publisher": "Bitwarden Inc.",
       "description": "End-to-end encrypted password manager for securely storing credentials and notes.",
       "category": "Security",
-      "tags": ["password", "security", "vault", "encryption", "open-source"],
+      "tags": [
+        "password",
+        "security",
+        "vault",
+        "encryption",
+        "open-source"
+      ],
       "website": "https://bitwarden.com/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='40' height='40' x='4' y='4' rx='8' fill='%23175DDC'/><path d='M16 16h16v12a8 8 0 0 1-8 8 8 8 0 0 1-8-8z' fill='%23FFF'/></svg>",
       "safety": "safe",
@@ -314,7 +488,12 @@
       "publisher": "KeePassXC Team",
       "description": "Offline and locally stored password manager with military-grade database encryption.",
       "category": "Security",
-      "tags": ["passwords", "offline", "security", "open-source"],
+      "tags": [
+        "passwords",
+        "offline",
+        "security",
+        "open-source"
+      ],
       "website": "https://keepassxc.org/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><circle cx='24' cy='24' r='20' fill='%235E9946'/><circle cx='24' cy='24' r='7' fill='%23FFF'/></svg>",
       "safety": "safe",
@@ -326,11 +505,1268 @@
       "publisher": "Malwarebytes",
       "description": "Cybersecurity scanner that detects and removes advanced malware and ransomware.",
       "category": "Security",
-      "tags": ["antivirus", "malware", "security", "scanner"],
+      "tags": [
+        "antivirus",
+        "malware",
+        "security",
+        "scanner"
+      ],
       "website": "https://www.malwarebytes.com/",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='40' height='40' x='4' y='4' rx='8' fill='%230066FF'/><text x='14' y='32' fill='%23FFF' font-family='sans-serif' font-weight='bold' font-size='22'>M</text></svg>",
       "safety": "caution",
       "installScope": "machine"
+    },
+    {
+      "id": "Opera.Opera",
+      "name": "Opera",
+      "publisher": "Opera",
+      "description": "Feature-rich browser with built-in VPN, ad blocker and sidebar apps.",
+      "category": "Browsers",
+      "tags": [
+        "browser",
+        "vpn",
+        "web"
+      ],
+      "website": "https://www.opera.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23FF1B2D'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>O</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Vivaldi.Vivaldi",
+      "name": "Vivaldi",
+      "publisher": "Vivaldi Technologies",
+      "description": "Highly customizable browser with tab stacking, notes and built-in tools.",
+      "category": "Browsers",
+      "tags": [
+        "browser",
+        "customizable"
+      ],
+      "website": "https://vivaldi.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23EF3939'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>V</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "TorProject.TorBrowser",
+      "name": "Tor Browser",
+      "publisher": "The Tor Project",
+      "description": "Anonymous browsing routed through the Tor network.",
+      "category": "Browsers",
+      "tags": [
+        "browser",
+        "privacy",
+        "anonymity"
+      ],
+      "website": "https://www.torproject.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%237D4698'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>T</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "LibreWolf.LibreWolf",
+      "name": "LibreWolf",
+      "publisher": "LibreWolf",
+      "description": "Privacy-hardened Firefox fork with tracking protection on by default.",
+      "category": "Browsers",
+      "tags": [
+        "browser",
+        "privacy",
+        "open-source"
+      ],
+      "website": "https://librewolf.net/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%2300ACFF'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>L</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Waterfox.Waterfox",
+      "name": "Waterfox",
+      "publisher": "Waterfox",
+      "description": "Firefox-based browser focused on privacy and classic customization.",
+      "category": "Browsers",
+      "tags": [
+        "browser",
+        "privacy"
+      ],
+      "website": "https://www.waterfox.net/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%230A84FF'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>W</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Audacity.Audacity",
+      "name": "Audacity",
+      "publisher": "Audacity Team",
+      "description": "Free multi-track audio recorder and editor.",
+      "category": "Media",
+      "tags": [
+        "audio",
+        "editor",
+        "recording"
+      ],
+      "website": "https://www.audacityteam.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%230000CC'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>A</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "HandBrake.HandBrake",
+      "name": "HandBrake",
+      "publisher": "HandBrake Team",
+      "description": "Open-source video transcoder for converting almost any format.",
+      "category": "Media",
+      "tags": [
+        "video",
+        "converter",
+        "transcode"
+      ],
+      "website": "https://handbrake.fr/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23E8892A'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>H</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "BlenderFoundation.Blender",
+      "name": "Blender",
+      "publisher": "Blender Foundation",
+      "description": "Complete 3D suite for modeling, animation, rendering and video editing.",
+      "category": "Media",
+      "tags": [
+        "3d",
+        "animation",
+        "render"
+      ],
+      "website": "https://www.blender.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23EA7600'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>B</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "KDE.Kdenlive",
+      "name": "Kdenlive",
+      "publisher": "KDE",
+      "description": "Powerful open-source non-linear video editor.",
+      "category": "Media",
+      "tags": [
+        "video",
+        "editor"
+      ],
+      "website": "https://kdenlive.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%232E8BC0'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>K</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "GIMP.GIMP",
+      "name": "GIMP",
+      "publisher": "The GIMP Team",
+      "description": "Free image editor for photo retouching and composition.",
+      "category": "Media",
+      "tags": [
+        "image",
+        "editor",
+        "photo"
+      ],
+      "website": "https://www.gimp.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%237B6A3E'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>G</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "KDE.Krita",
+      "name": "Krita",
+      "publisher": "KDE",
+      "description": "Professional digital painting and illustration program.",
+      "category": "Media",
+      "tags": [
+        "art",
+        "painting",
+        "drawing"
+      ],
+      "website": "https://krita.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%233BABC3'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>K</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Inkscape.Inkscape",
+      "name": "Inkscape",
+      "publisher": "Inkscape Project",
+      "description": "Vector graphics editor for logos, icons and illustrations.",
+      "category": "Media",
+      "tags": [
+        "vector",
+        "design",
+        "svg"
+      ],
+      "website": "https://inkscape.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%232B2B2B'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>I</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "PeterPawlowski.foobar2000",
+      "name": "foobar2000",
+      "publisher": "Peter Pawlowski",
+      "description": "Lightweight, highly customizable audio player.",
+      "category": "Media",
+      "tags": [
+        "audio",
+        "player",
+        "music"
+      ],
+      "website": "https://www.foobar2000.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%234A4A4A'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>F</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "clsid2.mpc-hc",
+      "name": "MPC-HC",
+      "publisher": "clsid2",
+      "description": "Light, fast media player supporting most video and audio formats.",
+      "category": "Media",
+      "tags": [
+        "video",
+        "player"
+      ],
+      "website": "https://github.com/clsid2/mpc-hc",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%233A6EA5'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>M</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "XBMCFoundation.Kodi",
+      "name": "Kodi",
+      "publisher": "Kodi Foundation",
+      "description": "Open-source home theater and media center software.",
+      "category": "Media",
+      "tags": [
+        "media-center",
+        "streaming"
+      ],
+      "website": "https://kodi.tv/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%2317B2E7'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>K</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "ShareX.ShareX",
+      "name": "ShareX",
+      "publisher": "ShareX Team",
+      "description": "Screen capture, recording and sharing tool with automation workflows.",
+      "category": "Media",
+      "tags": [
+        "screenshot",
+        "recording"
+      ],
+      "website": "https://getsharex.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23E6542B'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>S</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "voidtools.Everything",
+      "name": "Everything",
+      "publisher": "voidtools",
+      "description": "Instant file and folder search for Windows.",
+      "category": "Utilities",
+      "tags": [
+        "search",
+        "files",
+        "fast"
+      ],
+      "website": "https://www.voidtools.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23F08A24'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>E</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "WinDirStat.WinDirStat",
+      "name": "WinDirStat",
+      "publisher": "WinDirStat Team",
+      "description": "Disk usage statistics viewer that maps what is using your space.",
+      "category": "Utilities",
+      "tags": [
+        "disk",
+        "cleanup",
+        "storage"
+      ],
+      "website": "https://windirstat.net/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%232F7D32'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>W</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Rufus.Rufus",
+      "name": "Rufus",
+      "publisher": "Pete Batard",
+      "description": "Create bootable USB drives from ISO images.",
+      "category": "Utilities",
+      "tags": [
+        "usb",
+        "boot",
+        "iso"
+      ],
+      "website": "https://rufus.ie/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%234F5B66'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>R</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Balena.Etcher",
+      "name": "balenaEtcher",
+      "publisher": "Balena",
+      "description": "Flash OS images to SD cards and USB drives safely.",
+      "category": "Utilities",
+      "tags": [
+        "usb",
+        "flash",
+        "iso"
+      ],
+      "website": "https://etcher.balena.io/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%2318CC9D'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>B</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Ventoy.Ventoy",
+      "name": "Ventoy",
+      "publisher": "Ventoy",
+      "description": "Boot many ISO files from one USB drive without reformatting.",
+      "category": "Utilities",
+      "tags": [
+        "usb",
+        "boot",
+        "multiboot"
+      ],
+      "website": "https://www.ventoy.net/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%231F6FB5'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>V</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "CPUID.CPU-Z",
+      "name": "CPU-Z",
+      "publisher": "CPUID",
+      "description": "Detailed CPU, mainboard and memory information.",
+      "category": "Utilities",
+      "tags": [
+        "hardware",
+        "cpu",
+        "info"
+      ],
+      "website": "https://www.cpuid.com/softwares/cpu-z.html",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%231E4F8C'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>C</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "TechPowerUp.GPU-Z",
+      "name": "GPU-Z",
+      "publisher": "TechPowerUp",
+      "description": "Graphics card information and sensor monitoring.",
+      "category": "Utilities",
+      "tags": [
+        "hardware",
+        "gpu",
+        "monitor"
+      ],
+      "website": "https://www.techpowerup.com/gpuz/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%2376B900'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>G</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "REALiX.HWiNFO",
+      "name": "HWiNFO",
+      "publisher": "REALiX",
+      "description": "In-depth hardware analysis, monitoring and reporting.",
+      "category": "Utilities",
+      "tags": [
+        "hardware",
+        "sensors",
+        "monitor"
+      ],
+      "website": "https://www.hwinfo.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23E31837'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>H</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "CrystalDewWorld.CrystalDiskInfo",
+      "name": "CrystalDiskInfo",
+      "publisher": "Crystal Dew World",
+      "description": "Drive health monitor reading S.M.A.R.T. status.",
+      "category": "Utilities",
+      "tags": [
+        "disk",
+        "health",
+        "smart"
+      ],
+      "website": "https://crystalmark.info/en/software/crystaldiskinfo/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%233B82C4'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>C</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "CrystalDewWorld.CrystalDiskMark",
+      "name": "CrystalDiskMark",
+      "publisher": "Crystal Dew World",
+      "description": "Quick storage benchmark for sequential and random speeds.",
+      "category": "Utilities",
+      "tags": [
+        "disk",
+        "benchmark"
+      ],
+      "website": "https://crystalmark.info/en/software/crystaldiskmark/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%232B6CB0'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>C</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Microsoft.Sysinternals.ProcessExplorer",
+      "name": "Process Explorer",
+      "publisher": "Microsoft",
+      "description": "Advanced task manager showing which process holds which handle.",
+      "category": "Utilities",
+      "tags": [
+        "process",
+        "diagnostics"
+      ],
+      "website": "https://learn.microsoft.com/sysinternals/downloads/process-explorer",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%230F6CBD'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>P</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Microsoft.Sysinternals.Autoruns",
+      "name": "Autoruns",
+      "publisher": "Microsoft",
+      "description": "See and disable everything that starts with Windows.",
+      "category": "Utilities",
+      "tags": [
+        "startup",
+        "diagnostics"
+      ],
+      "website": "https://learn.microsoft.com/sysinternals/downloads/autoruns",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%230F6CBD'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>A</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Klocman.BulkCrapUninstaller",
+      "name": "Bulk Crap Uninstaller",
+      "publisher": "Marcin Szeniak",
+      "description": "Remove many programs at once and clean leftovers.",
+      "category": "Utilities",
+      "tags": [
+        "uninstall",
+        "cleanup"
+      ],
+      "website": "https://www.bcuninstaller.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23C0392B'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>B</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Wagnardsoft.DisplayDriverUninstaller",
+      "name": "Display Driver Uninstaller",
+      "publisher": "Wagnardsoft",
+      "description": "Completely remove GPU drivers before a clean install.",
+      "category": "Utilities",
+      "tags": [
+        "gpu",
+        "driver",
+        "cleanup"
+      ],
+      "website": "https://www.wagnardsoft.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%235B5BD6'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>D</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Guru3D.Afterburner",
+      "name": "MSI Afterburner",
+      "publisher": "MSI / Guru3D",
+      "description": "GPU overclocking, fan curves and on-screen monitoring.",
+      "category": "Utilities",
+      "tags": [
+        "gpu",
+        "overclock",
+        "monitor"
+      ],
+      "website": "https://www.msi.com/Landing/afterburner",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23D62828'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>M</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Rem0o.FanControl",
+      "name": "Fan Control",
+      "publisher": "RÃ©mi Mercier",
+      "description": "Custom fan curves for all your system fans.",
+      "category": "Utilities",
+      "tags": [
+        "fan",
+        "cooling",
+        "hardware"
+      ],
+      "website": "https://getfancontrol.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%232A9D8F'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>F</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "AutoHotkey.AutoHotkey",
+      "name": "AutoHotkey",
+      "publisher": "AutoHotkey Foundation",
+      "description": "Scripting language for keyboard shortcuts and automation.",
+      "category": "Utilities",
+      "tags": [
+        "automation",
+        "scripting"
+      ],
+      "website": "https://www.autohotkey.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23334155'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>A</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "qBittorrent.qBittorrent",
+      "name": "qBittorrent",
+      "publisher": "qBittorrent Project",
+      "description": "Open-source BitTorrent client with no ads.",
+      "category": "Utilities",
+      "tags": [
+        "torrent",
+        "download"
+      ],
+      "website": "https://www.qbittorrent.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%232F67BA'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>Q</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "M2Team.NanaZip",
+      "name": "NanaZip",
+      "publisher": "M2-Team",
+      "description": "Modern open-source archiver based on 7-Zip with Windows 11 integration.",
+      "category": "Utilities",
+      "tags": [
+        "archive",
+        "zip"
+      ],
+      "website": "https://github.com/M2Team/NanaZip",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%236D5BD0'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>N</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "WiresharkFoundation.Wireshark",
+      "name": "Wireshark",
+      "publisher": "Wireshark Foundation",
+      "description": "Network protocol analyzer for troubleshooting traffic.",
+      "category": "Utilities",
+      "tags": [
+        "network",
+        "packets"
+      ],
+      "website": "https://www.wireshark.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%231679A7'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>W</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "TeamViewer.TeamViewer",
+      "name": "TeamViewer",
+      "publisher": "TeamViewer",
+      "description": "Remote access and support software.",
+      "category": "Utilities",
+      "tags": [
+        "remote",
+        "support"
+      ],
+      "website": "https://www.teamviewer.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%230E8EE9'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>T</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "AnyDesk.AnyDesk",
+      "name": "AnyDesk",
+      "publisher": "AnyDesk Software",
+      "description": "Fast, lightweight remote desktop.",
+      "category": "Utilities",
+      "tags": [
+        "remote",
+        "support"
+      ],
+      "website": "https://anydesk.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23EF443B'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>A</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Python.Python.3.12",
+      "name": "Python 3.12",
+      "publisher": "Python Software Foundation",
+      "description": "Python programming language and standard library.",
+      "category": "Development",
+      "tags": [
+        "python",
+        "language"
+      ],
+      "website": "https://www.python.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%233776AB'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>P</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Docker.DockerDesktop",
+      "name": "Docker Desktop",
+      "publisher": "Docker",
+      "description": "Build, run and share containerized applications.",
+      "category": "Development",
+      "tags": [
+        "containers",
+        "devops"
+      ],
+      "website": "https://www.docker.com/products/docker-desktop/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%232496ED'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>D</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Postman.Postman",
+      "name": "Postman",
+      "publisher": "Postman",
+      "description": "API platform for building and testing requests.",
+      "category": "Development",
+      "tags": [
+        "api",
+        "testing"
+      ],
+      "website": "https://www.postman.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23FF6C37'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>P</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "JetBrains.Toolbox",
+      "name": "JetBrains Toolbox",
+      "publisher": "JetBrains",
+      "description": "Install and update JetBrains IDEs from one place.",
+      "category": "Development",
+      "tags": [
+        "ide",
+        "tools"
+      ],
+      "website": "https://www.jetbrains.com/toolbox-app/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23FF318C'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>J</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Microsoft.WindowsTerminal",
+      "name": "Windows Terminal",
+      "publisher": "Microsoft",
+      "description": "Modern tabbed terminal for PowerShell, CMD and WSL.",
+      "category": "Development",
+      "tags": [
+        "terminal",
+        "shell"
+      ],
+      "website": "https://aka.ms/terminal",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%231F1F1F'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>W</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Microsoft.PowerShell",
+      "name": "PowerShell 7",
+      "publisher": "Microsoft",
+      "description": "Cross-platform command-line shell and scripting language.",
+      "category": "Development",
+      "tags": [
+        "shell",
+        "scripting"
+      ],
+      "website": "https://github.com/PowerShell/PowerShell",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%232671BE'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>P</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "GitHub.GitHubDesktop",
+      "name": "GitHub Desktop",
+      "publisher": "GitHub",
+      "description": "Simple Git client for GitHub repositories.",
+      "category": "Development",
+      "tags": [
+        "git",
+        "github"
+      ],
+      "website": "https://desktop.github.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%2324292F'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>G</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "GoLang.Go",
+      "name": "Go",
+      "publisher": "Google",
+      "description": "Go programming language toolchain.",
+      "category": "Development",
+      "tags": [
+        "go",
+        "language"
+      ],
+      "website": "https://go.dev/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%2300ADD8'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>G</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Rustlang.Rustup",
+      "name": "Rustup",
+      "publisher": "Rust Project",
+      "description": "Installer and version manager for the Rust toolchain.",
+      "category": "Development",
+      "tags": [
+        "rust",
+        "language"
+      ],
+      "website": "https://rustup.rs/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23B7410E'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>R</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "EclipseAdoptium.Temurin.21.JDK",
+      "name": "Temurin JDK 21",
+      "publisher": "Eclipse Adoptium",
+      "description": "Open-source Java 21 development kit.",
+      "category": "Development",
+      "tags": [
+        "java",
+        "jdk"
+      ],
+      "website": "https://adoptium.net/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23F4511E'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>T</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "PuTTY.PuTTY",
+      "name": "PuTTY",
+      "publisher": "Simon Tatham",
+      "description": "SSH and telnet client.",
+      "category": "Development",
+      "tags": [
+        "ssh",
+        "remote"
+      ],
+      "website": "https://www.chiark.greenend.org.uk/~sgtatham/putty/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%236B7280'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>P</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "WinSCP.WinSCP",
+      "name": "WinSCP",
+      "publisher": "Martin Prikryl",
+      "description": "SFTP and SCP file transfer client.",
+      "category": "Development",
+      "tags": [
+        "sftp",
+        "transfer"
+      ],
+      "website": "https://winscp.net/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%232F6EB5'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>W</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "DBeaver.DBeaver.Community",
+      "name": "DBeaver",
+      "publisher": "DBeaver Corp",
+      "description": "Universal database tool for SQL and NoSQL.",
+      "category": "Development",
+      "tags": [
+        "database",
+        "sql"
+      ],
+      "website": "https://dbeaver.io/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%237A4B2E'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>D</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "SublimeHQ.SublimeText.4",
+      "name": "Sublime Text 4",
+      "publisher": "Sublime HQ",
+      "description": "Fast, polished text and code editor.",
+      "category": "Development",
+      "tags": [
+        "editor",
+        "code"
+      ],
+      "website": "https://www.sublimetext.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23FF9800'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>S</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Blizzard.BattleNet",
+      "name": "Battle.net",
+      "publisher": "Blizzard",
+      "description": "Launcher for Blizzard games.",
+      "category": "Gaming",
+      "tags": [
+        "launcher",
+        "blizzard"
+      ],
+      "website": "https://www.blizzard.com/apps/battle.net/desktop",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23148EFF'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>B</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "ElectronicArts.EADesktop",
+      "name": "EA app",
+      "publisher": "Electronic Arts",
+      "description": "Launcher for EA games and EA Play.",
+      "category": "Gaming",
+      "tags": [
+        "launcher",
+        "ea"
+      ],
+      "website": "https://www.ea.com/ea-app",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23FF4747'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>E</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Ubisoft.Connect",
+      "name": "Ubisoft Connect",
+      "publisher": "Ubisoft",
+      "description": "Launcher for Ubisoft games.",
+      "category": "Gaming",
+      "tags": [
+        "launcher",
+        "ubisoft"
+      ],
+      "website": "https://www.ubisoft.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%230070FF'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>U</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Playnite.Playnite",
+      "name": "Playnite",
+      "publisher": "Playnite",
+      "description": "Open-source library that unifies all your game launchers.",
+      "category": "Gaming",
+      "tags": [
+        "launcher",
+        "library"
+      ],
+      "website": "https://playnite.link/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%236D28D9'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>P</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "HeroicGamesLauncher.HeroicGamesLauncher",
+      "name": "Heroic Games Launcher",
+      "publisher": "Heroic",
+      "description": "Open-source launcher for Epic, GOG and Amazon games.",
+      "category": "Gaming",
+      "tags": [
+        "launcher",
+        "epic",
+        "gog"
+      ],
+      "website": "https://heroicgameslauncher.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%235C6BC0'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>H</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "OpenWhisperSystems.Signal",
+      "name": "Signal",
+      "publisher": "Signal Foundation",
+      "description": "Private, end-to-end encrypted messaging.",
+      "category": "Communication",
+      "tags": [
+        "messaging",
+        "privacy"
+      ],
+      "website": "https://signal.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%233A76F0'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>S</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "SlackTechnologies.Slack",
+      "name": "Slack",
+      "publisher": "Slack",
+      "description": "Team chat and collaboration.",
+      "category": "Communication",
+      "tags": [
+        "chat",
+        "work"
+      ],
+      "website": "https://slack.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%234A154B'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>S</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Microsoft.Teams",
+      "name": "Microsoft Teams",
+      "publisher": "Microsoft",
+      "description": "Chat, meetings and collaboration for work and school.",
+      "category": "Communication",
+      "tags": [
+        "chat",
+        "meetings"
+      ],
+      "website": "https://www.microsoft.com/microsoft-teams/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%235059C9'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>M</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Mozilla.Thunderbird",
+      "name": "Thunderbird",
+      "publisher": "Mozilla",
+      "description": "Free email client with calendar and contacts.",
+      "category": "Communication",
+      "tags": [
+        "email",
+        "calendar"
+      ],
+      "website": "https://www.thunderbird.net/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%230A84FF'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>T</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Element.Element",
+      "name": "Element",
+      "publisher": "Element",
+      "description": "Secure collaboration on the Matrix network.",
+      "category": "Communication",
+      "tags": [
+        "chat",
+        "matrix"
+      ],
+      "website": "https://element.io/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%230DBD8B'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>E</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Adobe.Acrobat.Reader.64-bit",
+      "name": "Adobe Acrobat Reader",
+      "publisher": "Adobe",
+      "description": "View, sign and annotate PDF documents.",
+      "category": "Productivity",
+      "tags": [
+        "pdf",
+        "reader"
+      ],
+      "website": "https://www.adobe.com/acrobat/pdf-reader.html",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23EC1C24'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>A</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "SumatraPDF.SumatraPDF",
+      "name": "SumatraPDF",
+      "publisher": "Krzysztof Kowalczyk",
+      "description": "Minimal, very fast PDF and e-book reader.",
+      "category": "Productivity",
+      "tags": [
+        "pdf",
+        "ebook"
+      ],
+      "website": "https://www.sumatrapdfreader.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23F2C300'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>S</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Joplin.Joplin",
+      "name": "Joplin",
+      "publisher": "Laurent Cozic",
+      "description": "Open-source note-taking with sync and end-to-end encryption.",
+      "category": "Productivity",
+      "tags": [
+        "notes",
+        "markdown"
+      ],
+      "website": "https://joplinapp.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%231071D3'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>J</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Logseq.Logseq",
+      "name": "Logseq",
+      "publisher": "Logseq",
+      "description": "Privacy-first outliner and knowledge base.",
+      "category": "Productivity",
+      "tags": [
+        "notes",
+        "knowledge"
+      ],
+      "website": "https://logseq.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%230F766E'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>L</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Dropbox.Dropbox",
+      "name": "Dropbox",
+      "publisher": "Dropbox",
+      "description": "Cloud storage and file sync.",
+      "category": "Productivity",
+      "tags": [
+        "cloud",
+        "sync"
+      ],
+      "website": "https://www.dropbox.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%230061FF'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>D</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Google.GoogleDrive",
+      "name": "Google Drive",
+      "publisher": "Google",
+      "description": "Sync and share files with Google Drive.",
+      "category": "Productivity",
+      "tags": [
+        "cloud",
+        "sync"
+      ],
+      "website": "https://www.google.com/drive/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%231FA463'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>G</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "DigitalScholar.Zotero",
+      "name": "Zotero",
+      "publisher": "Corporation for Digital Scholarship",
+      "description": "Reference manager for research and citations.",
+      "category": "Productivity",
+      "tags": [
+        "research",
+        "citations"
+      ],
+      "website": "https://www.zotero.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23CC2936'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>Z</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "calibre.calibre",
+      "name": "calibre",
+      "publisher": "Kovid Goyal",
+      "description": "E-book manager and converter.",
+      "category": "Productivity",
+      "tags": [
+        "ebook",
+        "library"
+      ],
+      "website": "https://calibre-ebook.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%232E7D32'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>C</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "ONLYOFFICE.DesktopEditors",
+      "name": "ONLYOFFICE Desktop Editors",
+      "publisher": "Ascensio System SIA",
+      "description": "Office suite compatible with Microsoft formats.",
+      "category": "Productivity",
+      "tags": [
+        "office",
+        "documents"
+      ],
+      "website": "https://www.onlyoffice.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23FF6F3D'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>O</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Proton.ProtonVPN",
+      "name": "Proton VPN",
+      "publisher": "Proton",
+      "description": "No-logs VPN from the makers of Proton Mail.",
+      "category": "Security",
+      "tags": [
+        "vpn",
+        "privacy"
+      ],
+      "website": "https://protonvpn.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%236D4AFF'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>P</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Proton.ProtonPass",
+      "name": "Proton Pass",
+      "publisher": "Proton",
+      "description": "Encrypted password manager with email aliases.",
+      "category": "Security",
+      "tags": [
+        "passwords",
+        "privacy"
+      ],
+      "website": "https://proton.me/pass",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%236D4AFF'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>P</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Cloudflare.Warp",
+      "name": "Cloudflare WARP",
+      "publisher": "Cloudflare",
+      "description": "Encrypts traffic leaving your device using 1.1.1.1.",
+      "category": "Security",
+      "tags": [
+        "vpn",
+        "dns"
+      ],
+      "website": "https://one.one.one.one/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23F38020'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>C</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "AgileBits.1Password",
+      "name": "1Password",
+      "publisher": "AgileBits",
+      "description": "Password manager with secure vaults.",
+      "category": "Security",
+      "tags": [
+        "passwords"
+      ],
+      "website": "https://1password.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%231A8CFF'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>1</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "IDRIX.VeraCrypt",
+      "name": "VeraCrypt",
+      "publisher": "IDRIX",
+      "description": "Disk encryption for volumes and system drives.",
+      "category": "Security",
+      "tags": [
+        "encryption",
+        "disk"
+      ],
+      "website": "https://veracrypt.fr/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%234B5563'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>V</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Cryptomator.Cryptomator",
+      "name": "Cryptomator",
+      "publisher": "Skymatic",
+      "description": "Client-side encryption for cloud storage.",
+      "category": "Security",
+      "tags": [
+        "encryption",
+        "cloud"
+      ],
+      "website": "https://cryptomator.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%2349B04A'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>C</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Insecure.Nmap",
+      "name": "Nmap",
+      "publisher": "Nmap Project",
+      "description": "Network discovery and security auditing.",
+      "category": "Security",
+      "tags": [
+        "network",
+        "scanner"
+      ],
+      "website": "https://nmap.org/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%231B3A57'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>N</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Henry++.simplewall",
+      "name": "simplewall",
+      "publisher": "Henry++",
+      "description": "Lightweight firewall front-end for Windows Filtering Platform.",
+      "category": "Security",
+      "tags": [
+        "firewall",
+        "network"
+      ],
+      "website": "https://github.com/henrypp/simplewall",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%230EA5E9'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>S</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Tailscale.Tailscale",
+      "name": "Tailscale",
+      "publisher": "Tailscale",
+      "description": "Zero-config mesh VPN between your devices.",
+      "category": "Security",
+      "tags": [
+        "vpn",
+        "network"
+      ],
+      "website": "https://tailscale.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%231F2937'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>T</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "MullvadVPN.MullvadVPN",
+      "name": "Mullvad VPN",
+      "publisher": "Mullvad",
+      "description": "Privacy-focused VPN with no account email.",
+      "category": "Security",
+      "tags": [
+        "vpn",
+        "privacy"
+      ],
+      "website": "https://mullvad.net/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23294D73'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>M</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
+    },
+    {
+      "id": "Sandboxie.Plus",
+      "name": "Sandboxie-Plus",
+      "publisher": "Sandboxie",
+      "description": "Run untrusted programs in an isolated sandbox.",
+      "category": "Security",
+      "tags": [
+        "sandbox",
+        "isolation"
+      ],
+      "website": "https://sandboxie-plus.com/",
+      "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%233B82F6'/><text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'>S</text></svg>",
+      "safety": "safe",
+      "installScope": "either"
     }
   ]
 }
