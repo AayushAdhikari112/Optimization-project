@@ -1,7 +1,7 @@
 'use strict'
 
 const preferenceDefaults = {
-    theme: 'system',
+    theme: 'dark',
     density: 'comfortable',
     motion: 'full',
     confirmChanges: 'false',

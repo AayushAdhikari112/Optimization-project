@@ -50,7 +50,7 @@
 
 .safety-card h3 {
     margin: 0;
-    color: #fff;
+    color: var(--on-accent);
     font-size: 18px;
     font-weight: 700;
 }
@@ -102,7 +102,7 @@
 }
 .btn-secondary:hover {
     background: #25262a;
-    color: #fff;
+    color: var(--on-accent);
     border-color: #333;
 }
 
@@ -128,7 +128,7 @@
     font-size: 13px;
 }
 .status-item strong {
-    color: #fff;
+    color: var(--on-accent);
     font-weight: 600;
 }
 .dot {
@@ -196,7 +196,7 @@
 .health-score {
     font-size: 28px;
     font-weight: 900;
-    background: linear-gradient(135deg, #fff, #9ca3af);
+    background: linear-gradient(135deg, var(--surface), #9ca3af);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     line-height: 1;
@@ -269,7 +269,7 @@
 .hw-value {
     font-size: 24px;
     font-weight: 800;
-    color: #fff;
+    color: var(--on-accent);
     margin-bottom: 16px;
     display: flex;
     align-items: baseline;
@@ -293,7 +293,7 @@
     border-radius: 3px;
     position: relative;
 }
-.cpu-fill { background: linear-gradient(90deg, #3b82f6, #60a5fa); box-shadow: 0 0 10px rgba(59, 130, 246, 0.5); }
+.cpu-fill { background: linear-gradient(90deg, var(--accent2), var(--accent3)); box-shadow: 0 0 10px rgba(59, 130, 246, 0.5); }
 .gpu-fill { background: linear-gradient(90deg, #ef4444, #f87171); box-shadow: 0 0 10px rgba(239, 68, 68, 0.5); }
 .ram-fill { background: linear-gradient(90deg, var(--primary), var(--accent3)); box-shadow: 0 0 10px rgba(50, 107, 86, 0.5); }
 .disk-fill { background: linear-gradient(90deg, #10b981, #34d399); box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
@@ -310,7 +310,7 @@
 }
 .feedback-header h2 {
     font-size: 18px;
-    color: #fff;
+    color: var(--on-accent);
     margin: 0;
 }
 .trust-badge {
@@ -370,7 +370,7 @@
     gap: 12px;
     font-size: 13px;
     font-weight: 600;
-    color: #fff;
+    color: var(--on-accent);
 }
 .metric.before { color: #9ca3af; }
 .metric.before span { color: #6b7280; font-weight: 500; }
@@ -420,7 +420,7 @@
 }
 .btn-clear-logs:hover {
     background: #1f2023;
-    color: #fff;
+    color: var(--on-accent);
 }
 .btn-clear-logs svg {
     width: 12px; height: 12px;
@@ -450,12 +450,12 @@
 }
 .log-item.success .log-status { background: rgba(16, 185, 129, 0.1); color: #10b981; }
 .log-item.warning .log-status { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
-.log-item.running .log-status { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+.log-item.running .log-status { background: rgba(59, 130, 246, 0.1); color: var(--accent2); }
 
 .spinner {
     width: 14px; height: 14px;
     border: 2px solid rgba(59, 130, 246, 0.3);
-    border-top-color: #3b82f6;
+    border-top-color: var(--accent2);
     border-radius: 50%;
     animation: spin 1s linear infinite;
 }
@@ -483,7 +483,7 @@
 }
 .log-progress-bar .fill {
     height: 100%;
-    background: #3b82f6;
+    background: var(--accent2);
     border-radius: 2px;
     box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
 }
@@ -534,7 +534,7 @@
 .gauge-score {
     font-size: 26px;
     font-weight: 800;
-    color: #fff;
+    color: var(--on-accent);
     line-height: 1;
     margin-bottom: 4px;
 }

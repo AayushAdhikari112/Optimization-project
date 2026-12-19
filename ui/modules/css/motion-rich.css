@@ -46,10 +46,10 @@
 /* ultra-pro.css forced -apple-system with !important, diagnostics.css forced Manrope,
    buttons and inputs never inherited. This wins on specificity. */
 html body, html body :where(button, input, select, textarea) { font-family: var(--oc-font-ui); }
-html body *:not(svg):not(svg *):not(code):not(pre):not(kbd):not(samp):not(textarea):not([class*="mono"]):not(.si-os-sub):not(.si-fw-value):not(.hw-stat-v):not(.hw-stick-model):not(.si-stick-model):not(.rt-ver) {
+html body *:not(svg):not(svg *):not(code):not(pre):not(kbd):not(samp):not(textarea):not([class*="mono"]):not(.si-os-sub):not(.si-fw-value):not(.hw-stat-v):not(.hw-stick-model):not(.si-stick-model):not(.rt-ver):not(.oc-v-top b):not(.health-score):not(.sw-bundle-count):not(.oc-mono) {
   font-family: var(--oc-font-ui) !important;
 }
-code, kbd, pre, samp, textarea, [class*="mono"], .si-os-sub, .si-fw-value, .hw-stat-v, .hw-stick-model, .si-stick-model, .rt-ver {
+code, kbd, pre, samp, textarea, [class*="mono"], .si-os-sub, .si-fw-value, .hw-stat-v, .hw-stick-model, .si-stick-model, .rt-ver, .oc-v-top b, .health-score, .sw-bundle-count, .oc-mono {
   font-family: var(--oc-font-mono) !important;
 }
 html body :where(.health-score, .hw-stat-v, .oc-v-top b, td, .stat-value) { font-variant-numeric: tabular-nums; }

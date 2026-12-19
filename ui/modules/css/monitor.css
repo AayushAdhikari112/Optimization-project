@@ -859,7 +859,7 @@
     padding: 7px 14px;
     background: linear-gradient(135deg,hsl(235,65%,42%),hsl(235,65%,52%));
     border: none; border-radius: 6px;
-    color: #fff; font-size: 12.5px; font-weight: 600;
+    color: var(--on-accent); font-size: 12.5px; font-weight: 600;
     cursor: pointer; transition: all var(--transition);
 }
 .tool-btn:hover { opacity: 0.9; }

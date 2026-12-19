@@ -34,7 +34,7 @@ body {
     font-size: 26px;
     font-weight: 900;
     letter-spacing: -0.5px;
-    color: #fff;
+    color: var(--on-accent);
     margin: 0 0 28px 8px;
     display: flex;
     align-items: center;
@@ -61,7 +61,7 @@ body {
     border: 1px solid #252628;
     border-radius: 8px;
     padding: 10px 12px 10px 36px;
-    color: #fff;
+    color: var(--on-accent);
     font-size: 13px;
     outline: none;
     transition: border-color 0.2s;
@@ -150,7 +150,7 @@ body {
 
 .cozy-sidebar .nav-item.active {
     background: #25262a;
-    color: #fff;
+    color: var(--on-accent);
 }
 .cozy-sidebar .nav-item.active svg {
     color: #8b5cf6;
@@ -183,7 +183,7 @@ body {
     display: inline-flex;
     align-items: center;
     background: #2d2e32;
-    color: #fff;
+    color: var(--on-accent);
     padding: 5px 12px;
     border-radius: 16px;
     font-size: 12px;
@@ -209,7 +209,7 @@ body {
 
 .cozy-sidebar .premium-btn {
     width: 100%;
-    background: #fff;
+    background: var(--surface);
     color: #000;
     border: none;
     padding: 12px;

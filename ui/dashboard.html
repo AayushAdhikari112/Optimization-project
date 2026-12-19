@@ -11,11 +11,12 @@
             const density = localStorage.getItem('opticore.density');
             const motion = localStorage.getItem('opticore.motion');
             if (theme && theme !== 'system') document.documentElement.dataset.theme = theme;
+            else if (!theme) document.documentElement.dataset.theme = 'dark';
             if (density === 'compact') document.documentElement.dataset.density = density;
             if (motion === 'reduce') document.documentElement.dataset.motion = motion;
         } catch {}
     </script>
-    <link rel="stylesheet" href="dashboard-v5.css?v=7">
+    <link rel="stylesheet" href="dashboard-v5.css?v=10">
 </head>
 <body>
 

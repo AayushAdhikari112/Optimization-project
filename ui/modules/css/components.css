@@ -189,7 +189,7 @@ body::before {
     padding: 14px 10px;
     border: none; border-radius: var(--radius-sm);
     background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 50%, #0891b2 100%);
-    color: #fff;
+    color: var(--on-accent);
     font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
     cursor: pointer;
     display: flex; flex-direction: column; align-items: center; gap: 6px;

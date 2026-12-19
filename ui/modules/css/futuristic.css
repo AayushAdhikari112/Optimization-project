@@ -1,0 +1,261 @@
+/* OptiCore "Signal" theme: simple, flat, slightly futuristic.
+ * One cyan accent, near-black blue surfaces, hairline borders, mono numerals.
+ * Everything keys off tokens, so light and dark share the same structure.
+ * Loaded last. Light = :root, dark = [data-theme="dark"] or OS dark when unset. */
+
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2f5f8;
+  --bg2: #e9eef3;
+  --bg3: #dfe7ee;
+  --surface: #ffffff;
+  --surface2: #f5f8fb;
+  --surface-hover: #edf2f7;
+  --glass: var(--surface);
+  --glass2: var(--surface2);
+  --border: #dae3eb;
+  --border2: #c3d0dc;
+  --border-hot: var(--accent);
+  --text: #0a1622;
+  --text2: #41556a;
+  --text3: #5a6d81;
+  --accent: #0e7490;
+  --accent2: #0891b2;
+  --accent3: #22d3ee;
+  --primary: var(--accent);
+  --on-primary: #ffffff;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(14, 116, 144, .09);
+  --accent-line: rgba(14, 116, 144, .32);
+  --cyan: var(--accent);
+  --cyan2: var(--accent2);
+  --green: #15803d;
+  --green2: #16a34a;
+  --highlight: #b45309;
+  --warn: #b45309;
+  --warn2: #d97706;
+  --danger: #c2362b;
+  --danger2: #dc2626;
+  --oc-danger: #c2362b;
+  --oc-ok-soft: rgba(14, 116, 144, .1);
+  --oc-warn-soft: rgba(180, 83, 9, .12);
+  --oc-danger-soft: rgba(194, 54, 43, .1);
+  --glow: 0 0 0 transparent;
+  --grid-dot: rgba(10, 22, 34, .07);
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #070b10;
+  --bg2: #0a1017;
+  --bg3: #111a24;
+  --surface: #0d141c;
+  --surface2: #121b26;
+  --surface-hover: #172231;
+  --border: #1b2734;
+  --border2: #29394b;
+  --text: #e8eef5;
+  --text2: #a5b3c2;
+  --text3: #7a8999;
+  --accent: #2dd4ef;
+  --accent2: #67e8f9;
+  --accent3: #a5f3fc;
+  --on-primary: #03161b;
+  --on-accent: #03161b;
+  --accent-soft: rgba(45, 212, 239, .1);
+  --accent-line: rgba(45, 212, 239, .36);
+  --green: #34d399;
+  --green2: #4ade80;
+  --highlight: #fbbf24;
+  --warn: #fbbf24;
+  --warn2: #fcd34d;
+  --danger: #ff7070;
+  --danger2: #ff9090;
+  --oc-danger: #ff7070;
+  --oc-ok-soft: rgba(45, 212, 239, .12);
+  --oc-warn-soft: rgba(251, 191, 36, .13);
+  --oc-danger-soft: rgba(255, 112, 112, .13);
+  --glow: 0 0 22px rgba(45, 212, 239, .28);
+  --grid-dot: rgba(148, 190, 220, .07);
+  --oc-shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
+  --oc-shadow-2: 0 18px 40px -16px rgba(0, 0, 0, .75), 0 0 0 1px rgba(45, 212, 239, .06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #070b10; --bg2: #0a1017; --bg3: #111a24; --surface: #0d141c; --surface2: #121b26; --surface-hover: #172231;
+    --border: #1b2734; --border2: #29394b; --text: #e8eef5; --text2: #a5b3c2; --text3: #7a8999;
+    --accent: #2dd4ef; --accent2: #67e8f9; --accent3: #a5f3fc; --on-primary: #03161b; --on-accent: #03161b;
+    --accent-soft: rgba(45, 212, 239, .1); --accent-line: rgba(45, 212, 239, .36);
+    --green: #34d399; --green2: #4ade80; --highlight: #fbbf24; --warn: #fbbf24; --warn2: #fcd34d;
+    --danger: #ff7070; --danger2: #ff9090; --oc-danger: #ff7070;
+    --oc-ok-soft: rgba(45, 212, 239, .12); --oc-warn-soft: rgba(251, 191, 36, .13); --oc-danger-soft: rgba(255, 112, 112, .13);
+    --glow: 0 0 22px rgba(45, 212, 239, .28); --grid-dot: rgba(148, 190, 220, .07);
+    --oc-shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
+    --oc-shadow-2: 0 18px 40px -16px rgba(0, 0, 0, .75), 0 0 0 1px rgba(45, 212, 239, .06);
+  }
+}
+
+/* ---------- Canvas ---------- */
+html body, html body .app-layout, html body .main-wrapper {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+html body {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px) !important;
+  background-size: 22px 22px !important;
+  letter-spacing: -.003em;
+}
+html body .app-layout, html body .main-wrapper, html body main { background-image: none !important; }
+::selection { background: var(--accent-line); color: var(--text); }
+* { scrollbar-width: thin; scrollbar-color: var(--border2) transparent; }
+
+/* ---------- Header ---------- */
+html body .main-wrapper > header, html body .app-layout header {
+  background: color-mix(in srgb, var(--bg) 82%, transparent) !important;
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+html body #pageTitle, html body header h1 { font-weight: 600 !important; letter-spacing: -.02em !important; color: var(--text) !important; }
+html body .demo-label, html body .title-center {
+  background: transparent !important; color: var(--accent) !important;
+  border: 1px solid var(--accent-line) !important; border-radius: 999px !important;
+  font-family: var(--oc-font-mono) !important; font-size: 11px !important; letter-spacing: .06em;
+}
+
+/* ---------- Sidebar ---------- */
+html body .cozy-sidebar {
+  background: var(--bg2) !important;
+  border-right: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+html body .cozy-sidebar .logo { color: var(--text) !important; font-weight: 650; letter-spacing: -.02em; }
+html body .nav-item {
+  border-radius: 10px !important; color: var(--text2) !important; background: transparent !important;
+}
+html body .nav-item:hover { background: var(--surface-hover) !important; color: var(--text) !important; }
+html body .nav-item.active {
+  background: var(--accent-soft) !important; color: var(--accent) !important; font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--accent-line) !important;
+}
+html body .nav-item.active svg { color: var(--accent); filter: drop-shadow(0 0 6px var(--accent-line)); }
+html body .nav-item::before { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+html body .cozy-sidebar input[type="search"], html body .search-bar {
+  background: var(--surface) !important; border: 1px solid var(--border) !important; border-radius: 10px !important; color: var(--text) !important;
+}
+html body .search-bar:focus-within { border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-soft) !important; }
+html body .search-bar .hotkey, html body kbd {
+  font-family: var(--oc-font-mono) !important; background: var(--surface2) !important; color: var(--text3) !important;
+  border: 1px solid var(--border2) !important; border-radius: 6px !important;
+}
+
+/* ---------- Surfaces ---------- */
+html body :where(.premium-card, .health-card, .card, .panel, .si-panel, .utility-card, .oc-vital, .hw-card, .safety-card, .sw-bundle-card, .sw-app-card, .software-card, .profile-presets-card, .system-snapshot, .tip-banner, .oc-notice) {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--oc-r-md) !important;
+  box-shadow: none !important;
+  color: var(--text);
+}
+@media (hover: hover) {
+  html body :where(.premium-card, .oc-vital, .utility-card, .sw-bundle-card, .sw-app-card, .software-card):hover {
+    border-color: var(--accent-line) !important;
+    box-shadow: var(--oc-shadow-2), var(--glow) !important;
+    transform: translateY(-2px);
+  }
+}
+html body :where(h1, h2, h3, h4, strong, b) { color: var(--text); }
+html body :where(p, .sub, .desc, small) { color: var(--text2); }
+
+/* ---------- Buttons ---------- */
+html body :where(.btn, .premium-btn, .win-btn, button.btn-primary, .btn-primary, .sw-install-btn, .sw-bundle-btn) {
+  border-radius: 10px !important; font-weight: 600;
+}
+html body :where(.btn-primary, .btn.primary, .premium-btn.primary, .sw-bundle-btn, .sw-install-btn:not(.secondary)) {
+  background: var(--accent) !important; color: var(--on-accent) !important; border: 1px solid var(--accent) !important;
+  box-shadow: var(--glow);
+}
+html body :where(.btn-primary, .sw-bundle-btn, .sw-install-btn):not(:disabled):hover {
+  background: var(--accent2) !important; border-color: var(--accent2) !important;
+}
+html body :where(.btn-secondary, .btn.secondary) {
+  background: transparent !important; color: var(--text) !important; border: 1px solid var(--border2) !important;
+}
+html body :where(.btn-secondary, .btn.secondary):hover { border-color: var(--accent) !important; color: var(--accent) !important; background: var(--accent-soft) !important; }
+html body button:disabled, html body .btn:disabled { opacity: .5; }
+
+/* ---------- Inputs / chips ---------- */
+html body :where(input[type="text"], input[type="search"], input[type="number"], select, textarea, .sw-select) {
+  background: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--border2) !important; border-radius: 10px !important;
+}
+html body :where(input, select, textarea):focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-soft) !important; outline: none; }
+html body :where(.sw-pill, .oc-chips button, .chip, .si-tab, .tab) {
+  background: transparent !important; color: var(--text2) !important; border: 1px solid var(--border) !important; border-radius: 999px !important;
+}
+html body :where(.sw-pill, .oc-chips button, .chip, .si-tab, .tab):hover { border-color: var(--accent-line) !important; color: var(--text) !important; }
+html body :where(.sw-pill.active, .oc-chips button.on, .chip.active, .si-tab.active, .tab.active) {
+  background: var(--accent-soft) !important; color: var(--accent) !important; border-color: var(--accent-line) !important;
+}
+html body .oc-chips { background: var(--surface) !important; border-radius: 999px !important; }
+
+/* ---------- Switches ---------- */
+html body input[type="checkbox"], html body input[type="radio"] { accent-color: var(--accent) !important; }
+html body .pc-switch input:checked + * { background: var(--accent) !important; box-shadow: var(--glow); }
+
+/* ---------- Live numbers ---------- */
+html body :where(.oc-v-top b, .health-score, .hw-stat-v, .stat-value, .metric-value, [class*="-value"], .sw-bundle-count) {
+  font-family: var(--oc-font-mono) !important; font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+}
+html body .oc-v-bar { height: 4px !important; background: var(--bg3) !important; border-radius: 4px !important; }
+html body .oc-v-bar i { background: var(--accent) !important; border-radius: 4px !important; box-shadow: 0 0 10px var(--accent-line); }
+html body .oc-vital[data-level="mid"] .oc-v-bar i { background: var(--warn) !important; }
+html body .oc-vital[data-level="high"] .oc-v-bar i { background: var(--danger) !important; }
+html body .oc-v-spark path:last-child { stroke: var(--accent) !important; }
+html body .oc-v-spark path:first-child { fill: var(--accent) !important; }
+
+/* ---------- Health ring ---------- */
+html body .health-svg .bg { stroke: var(--bg3) !important; }
+html body .health-svg .progress, html body #healthCircle { stroke: var(--accent) !important; filter: drop-shadow(0 0 5px var(--accent-line)); stroke-linecap: round; }
+html body .ring-glow { background: radial-gradient(circle, var(--accent-soft), transparent 68%) !important; }
+html body .health-score { font-size: 34px; font-weight: 600; color: var(--text) !important; }
+html body .health-label { color: var(--text3) !important; }
+
+/* ---------- Status ---------- */
+html body .dot.green { background: var(--green) !important; color: var(--green); }
+html body .dot.red, html body .dot.danger { background: var(--danger) !important; }
+html body .dot.yellow, html body .dot.warn { background: var(--warn) !important; }
+html body :where(.tweak-tag, .badge, .tag, .sw-tag, .hw-badge) { border-radius: 6px !important; }
+
+/* ---------- Progress bar + palette + toasts pick up tokens ---------- */
+html body #ocProgress { background: var(--accent) !important; box-shadow: 0 0 10px var(--accent); height: 2px; }
+.oc-pal, .oc-toast, #ocTop { border-color: var(--border2); }
+.oc-pal { box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .6), 0 0 0 1px var(--accent-soft); }
+#ocPalette { background: color-mix(in srgb, var(--bg) 70%, transparent); }
+.oc-pal li[aria-selected="true"] { box-shadow: inset 2px 0 0 var(--accent); }
+
+/* ---------- Dialogs / drawer ---------- */
+html body :where(.tweak-drawer-panel, dialog, .modal) { background: var(--surface) !important; color: var(--text) !important; border-color: var(--border2) !important; }
+html body :where(.tweak-drawer-overlay)::backdrop { background: rgba(3, 8, 12, .6); backdrop-filter: blur(4px); }
+
+/* ---------- Tables ---------- */
+html body table { border-color: var(--border); }
+html body :where(th, td) { border-color: var(--border) !important; }
+html body th { color: var(--text3) !important; font-weight: 600; }
+html body tr:hover td { background: var(--surface-hover); }
+
+/* ---------- Leaks: components with inline or hard-coded pastel colours ---------- */
+html body :where(.pc-pill, .pc-pill[style], main .premium-card .pc-pill) {
+  background: var(--accent-soft) !important; color: var(--accent) !important;
+  border: 1px solid var(--accent-line) !important; border-radius: 7px !important;
+}
+html body :where(.pc-pill) * { color: inherit !important; }
+html body :where(.icon-gaming, .icon-dev, .icon-mini, .profile-btn-icon) {
+  background: var(--accent-soft) !important; color: var(--accent) !important;
+}
+html body .sw-status-badge { background: var(--oc-ok-soft) !important; color: var(--green) !important; border: 1px solid var(--accent-line) !important; }
+html body .sw-status-badge.update, html body .sw-status-badge.warn { background: var(--oc-warn-soft) !important; color: var(--warn) !important; }

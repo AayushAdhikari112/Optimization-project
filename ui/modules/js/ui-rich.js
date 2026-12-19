@@ -165,9 +165,8 @@
   function toggleTheme() {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     // The stylesheets define light as "no attribute"; only dark has its own tokens.
-    if (next === 'dark') document.documentElement.dataset.theme = 'dark';
-    else delete document.documentElement.dataset.theme;
-    try { localStorage.setItem('opticore.theme', next === 'dark' ? 'dark' : 'system'); } catch {}
+    document.documentElement.dataset.theme = next;   // explicit, so light stays light on a dark OS
+    try { localStorage.setItem('opticore.theme', next); } catch {}
   }
   document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || /input|textarea|select/i.test((e.target.tagName || ''))) return;
