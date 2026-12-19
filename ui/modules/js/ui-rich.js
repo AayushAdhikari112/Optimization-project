@@ -67,14 +67,19 @@
   }
   async function tick() {
     const s = await window.utilityCall('stats').catch(()=>null);
-    if (!s || typeof s !== 'object') return;
-    const vals = { cpu: s.cpuUsage ?? s.cpu, ram: s.ramPct, disk: s.diskPct };
+    const available = s && typeof s === 'object';
+    const vals = { cpu: s?.cpuUsage ?? s?.cpu, ram: s?.ramPct, disk: s?.diskPct };
     METRICS.forEach(m => {
       const v = vals[m.key];
-      if (!Number.isFinite(v)) return;
+      const el = dock.querySelector('[data-k='+m.key+']');
+      if (!Number.isFinite(v)) {
+        el.querySelector('b').textContent='—';
+        el.querySelector('i').style.width='0%';
+        el.querySelector('.oc-v-spark').replaceChildren();
+        return;
+      }
       const h = history[m.key];
       h.push(v); if (h.length > LEN) h.shift();
-      const el = $('.oc-vital[data-k="' + m.key + '"]', dock);
       el.querySelector('b').textContent = Math.round(v) + '%';
       const bar = el.querySelector('.oc-v-bar i');
       bar.style.width = Math.min(100, v) + '%';
@@ -82,7 +87,7 @@
       el.querySelector('.oc-v-spark').innerHTML = spark(h, m.color);
     });
     const t = $('[data-temp]', dock);
-    if (t) t.textContent = s.cpuTemp ? Math.round(s.cpuTemp) + '°C' : 'N/A';
+    if (t) t.textContent = available && s.cpuTemp ? Math.round(s.cpuTemp) + '°C' : '—';
   }
 
   /* ---------- Tweak filter ---------- */

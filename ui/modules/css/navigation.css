@@ -1,0 +1,70 @@
+/* Application frame. Keep a single scroll container for content and filters. */
+.app-layout { --gutter: clamp(18px, 2.3vw, 36px); height: 100dvh; }
+#sidebarNav { padding: 0 !important; gap: 0; }
+#sidebarNav .sidebar-header, .main-wrapper .title-bar {
+  display: flex; align-items: center; height: 72px; min-height: 72px !important;
+  margin: 0; border-radius: 0 !important; padding: 0 var(--gutter) !important;
+  border: 0 !important; border-bottom: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+#sidebarNav .sidebar-header { padding-inline: 20px !important; }
+#sidebarNav .logo { margin: 0; font-size: 21px !important; letter-spacing: -.7px !important; }
+#sidebarNav .search-bar { height: 40px; flex-shrink: 0; border-radius: 10px !important; }
+#sidebarNav .search-bar { gap: 8px; align-items: center; }
+#sidebarNav .search-bar :is(.search-icon,.hotkey) { position: static; flex: none; white-space: nowrap; }
+#sidebarNav #pageSearch {
+  flex: 1; min-width: 0; width: 100%; height: 100%;
+  padding: 0 !important; background: transparent !important; border: 0 !important;
+  box-shadow: none !important; outline: none !important;
+}
+#sidebarNav .search-bar:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+#minimizeWindowBtn[hidden] { display: none !important; }
+#closeNavigation { display: none; }
+#sidebarNav .sidebar-menu { padding: 0; margin: 0; flex: 1; min-height: 0; }
+#sidebarNav .menu-section { margin: 0; padding: 5px 12px !important; }
+#sidebarNav .menu-label { padding: 8px 10px !important; letter-spacing: 1.2px !important; }
+#sidebarNav .nav-item[data-section] {
+  min-height: 38px; margin: 2px 0; padding: 8px 12px !important;
+  font-size: 13.5px !important; border-radius: 9px !important; gap: 12px;
+}
+#sidebarNav .nav-item svg { width: 18px !important; height: 18px !important; stroke-width: 1.7; }
+#sidebarNav .nav-item.active { color: var(--accent) !important; font-weight: 650 !important; }
+#sidebarNav .premium-box { margin: 12px; padding: 12px !important; border-radius: 12px !important; }
+#sidebarNav .premium-box p { display: none; }
+#sidebarNav .premium-btn { margin-top: 8px; min-height: 34px; font-size: 13px !important; }
+.main-wrapper { min-width: 0; }
+.main-wrapper .title-bar { gap: 12px; justify-content: flex-start; }
+.title-bar .title-left { min-width: 0; }
+#pageTitle { font-size: 23px !important; letter-spacing: -.7px; line-height: 1.2; margin: 0; }
+.title-bar .title-center { position: static; transform: none; margin-left: auto; background: none !important; border: none !important; padding: 0 !important; }
+.title-bar .title-right { margin: 0; display: flex; align-items: center; gap: 6px; }
+.title-bar .demo-label { letter-spacing: .08em; font-size: 10px; }
+#ocTheme { margin: 0; -webkit-app-region: no-drag; }
+@media(max-width:1024px) {
+  #closeNavigation {
+    display: grid; place-items: center; margin-left: auto; width: 44px; height: 44px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 10px; cursor: pointer; -webkit-app-region: no-drag;
+  }
+  #appLayout { display: block !important; width: 100%; }
+  #appLayout .main-wrapper { width: 100%; height: 100%; margin: 0 !important; }
+  #appLayout #sidebarNav { position: fixed !important; inset: 0 auto 0 0; width: min(290px,85vw) !important; z-index: 1300; height: 100dvh; visibility: hidden; transform: translateX(-100%) !important; }
+  #appLayout.nav-open #sidebarNav { transform: none !important; visibility: visible; }
+  #appLayout.nav-open #navScrim { display: block; position: fixed; inset: 0; background: rgba(5,10,20,.45); z-index: 1299; opacity: 1; pointer-events: auto; }
+  #mobileNavToggle { display: grid !important; place-items: center; background: var(--surface); color: var(--text); border: 1px solid var(--border); width: 42px; height: 42px; flex-shrink: 0; }
+  #sidebarNav .nav-item[data-section] { min-height: 44px; }
+}
+@media(max-height:540px) {
+  #sidebarNav .sidebar-menu { flex: 1 0 auto; overflow: visible; }
+  #appLayout #sidebarNav { overflow-y: auto !important; }
+}
+
+@media (max-width: 520px) {
+  .title-bar .title-center { flex: none; }
+  .title-bar #pageTitle { text-wrap: balance; overflow-wrap: anywhere; }
+  .title-bar .title-left { flex: 1; }
+  .title-bar .title-right { flex: none; }
+}
+@media (max-width: 380px) {
+  .main-wrapper .title-bar .title-center { display: none; }
+}

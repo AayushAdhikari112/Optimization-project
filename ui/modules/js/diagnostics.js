@@ -33,37 +33,30 @@ async function loadBattery() {
     `
 }
 
-// ─── Tab Navigation ────────────────────────────────────────────
-document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.si-tab');
-    if (!btn) return;
-    
-    const tabsContainer = btn.closest('.si-tabs');
-    if (!tabsContainer) return;
-    
-    const section = btn.closest('.section');
-    if (!section) return;
-
-    tabsContainer.querySelectorAll('.si-tab').forEach(t => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-        t.removeAttribute('aria-current');
-    });
-
-    section.querySelectorAll('.si-panel').forEach(p => {
-        p.classList.remove('active');
-        p.style.display = 'none';
-    });
-    
-    btn.classList.add('active');
-    btn.setAttribute('aria-selected', 'true');
-    btn.setAttribute('aria-current', 'page');
-    
-    const targetId = btn.getAttribute('data-tab');
-    let targetPanel = document.getElementById('si-tab-' + targetId) || document.getElementById('winui-tab-' + targetId);
-    
-    if (targetPanel) {
-        targetPanel.classList.add('active');
-        targetPanel.style.display = 'block';
+// The hardware reference tabs include example values. Export only measured data.
+document.addEventListener('click', async event => {
+    const button = event.target.closest('#refreshSysInfo, #exportSysInfo')
+    if (!button) return
+    const summary = document.getElementById('systemSummary')
+    button.disabled = true
+    try {
+        const sample = await window.utilityCall('stats')
+        if (!sample) throw Error('Live readings unavailable.')
+        const parts = [sample.osInfo?.distro, sample.osInfo?.release, sample.gpuName,
+            sample.ramTotal && sample.ramTotal + ' GiB RAM',
+            Number.isFinite(sample.cpu) && sample.cpu + '% CPU',
+            Number.isFinite(sample.ramPct) && sample.ramPct + '% memory']
+        summary.textContent = ['Live summary', ...parts, new Date().toLocaleTimeString()].filter(Boolean).join(' · ')
+        if (button.id === 'exportSysInfo') {
+            const link = document.createElement('a')
+            link.href = URL.createObjectURL(new Blob([JSON.stringify(sample,null,2)], {type:'application/json'}))
+            link.download = 'opticore-sysreport.json'
+            link.click()
+            setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+        }
+    } catch (error) {
+        summary.textContent = error.message
+    } finally {
+        button.disabled = false
     }
-});
+})

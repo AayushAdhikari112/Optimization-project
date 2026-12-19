@@ -5,8 +5,8 @@
 
     <div class="sysinfo-header">
         <div>
-            <h1 class="sysinfo-title">System Information</h1>
-            <p class="sysinfo-sub">Deep hardware and driver inventory. Live readings where available.</p>
+            <h2 class="sysinfo-title">Hardware overview</h2>
+            <p class="sysinfo-sub">The tabs show sample specifications. Refresh or export the live system summary below.</p>
         </div>
         <div class="sysinfo-actions">
             <button class="si-btn si-btn-ghost" id="refreshSysInfo" type="button" aria-label="Refresh system information">
@@ -27,6 +27,7 @@
         </div>
     </div>
 
+    <div id="systemSummary" role="status"></div>
     <div class="si-tabs" id="siTabs" role="tablist" aria-label="System information sections">
         <button class="si-tab active" id="os-tab" type="button" data-tab="os" role="tab" aria-selected="true" aria-current="page">
             <span class="si-tab-icon" aria-hidden="true">
@@ -671,34 +672,3 @@
     </div>
 
 </section>
-
-<script>
-// Tab switching for System Information section
-(function() {
-    const tabs = document.querySelectorAll('#section-diag-health .si-tab');
-    const panels = document.querySelectorAll('#section-diag-health .si-panel');
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            tabs.forEach(t => t.classList.remove('active'));
-            panels.forEach(p => p.classList.remove('active'));
-            tab.classList.add('active');
-            const target = document.getElementById('si-tab-' + tab.dataset.tab);
-            if (target) target.classList.add('active');
-        });
-    });
-
-    document.getElementById('exportSysInfo')?.addEventListener('click', () => {
-        const report = {
-            generated: new Date().toISOString(),
-            os: { edition: 'Windows 11 Home', build: '22631.4169', version: '23H2' },
-            cpu: { name: 'Intel Core i7-8750H', cores: 6, threads: 12 },
-            gpu: { primary: 'NVIDIA GTX 1060 6GB', driver: '536.99' },
-            memory: { total: '16 GB DDR4', channels: 'Dual', xmp: false },
-            note: 'Full report — export this JSON for support tickets or pre/post-tweak comparison.'
-        };
-        const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a'); a.href = url; a.download = 'opticore-sysreport.json'; a.click();
-    });
-})();
-</script>

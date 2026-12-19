@@ -420,3 +420,10 @@ body::before {
 
 @keyframes fadeIn  { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+
+/* Shared icon, description and action rows */
+.tweak-list .tweak-item { flex-wrap: wrap; min-width: 0; }
+.tweak-list .tweak-info { flex: 1 1 170px; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 540px) {
+  .tweak-list .run-btn { flex: 1 1 100%; min-height: 44px; white-space: normal; }
+}

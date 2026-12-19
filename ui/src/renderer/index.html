@@ -9,6 +9,7 @@
   />
   <title>OptiCore Suite — Maintenance</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="responsive.css" />
 </head>
 <body>
   <!-- Accessibility Live Region for Status Announcements -->
@@ -51,6 +52,7 @@
       <div id="content-container" class="content-container">
         <!-- Rendered by Router & Subpages -->
       </div>
+      <div id="action-bar-root" class="action-bar-container hidden" aria-live="polite"></div>
     </main>
   </div>
 
@@ -60,8 +62,6 @@
   <!-- Slide-out Queue Panel Container -->
   <div id="queue-panel-root" class="queue-panel-container hidden" aria-hidden="true"></div>
 
-  <!-- Floating Multi-select Action Bar Container -->
-  <div id="action-bar-root" class="action-bar-container hidden" aria-live="polite"></div>
 
   <!-- Renderer Bundled Logic -->
   <script src="index.js"></script>

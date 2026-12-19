@@ -669,7 +669,7 @@ body {
 
 .catalog-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: 16px;
 }
 
@@ -991,8 +991,8 @@ body {
   bottom: 0;
   right: 24px;
   width: 440px;
-  max-width: 95vw;
-  max-height: 540px;
+  max-width: calc(100vw - 48px);
+  max-height: min(540px, 90dvh);
   background: var(--bg-sidebar);
   border: 1px solid var(--border-medium);
   border-bottom: none;

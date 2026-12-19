@@ -53,7 +53,7 @@
 ================================================================ */
 .big-stat-row {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
     gap: 14px;
 }
 .big-stat-card {
@@ -894,7 +894,7 @@
 ================================================================ */
 .gpu-gauges-row {
     display: grid;
-    grid-template-columns: 260px 1fr 220px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
     gap: 16px;
 }
 
@@ -1050,7 +1050,13 @@
 .gpu-thermal-val   { font-size: 18px; font-weight: 700; }
 
 /* ── NVIDIA Preset ── */
+.nv-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+    gap: 12px; font-size: 13px;
+}
 .nv-set-item {
+    gap: 12px; min-width: 0; overflow-wrap: anywhere;
     display: flex; justify-content: space-between; align-items: center;
     padding: 8px 12px;
     background: rgba(255,255,255,0.03);
@@ -1060,3 +1066,9 @@
 .nv-set-label { color: var(--text2); }
 .nv-set-val { color: hsl(116,80%,70%); font-weight: 500; }
 
+
+#section-mon-gpu .panel-header { flex-wrap: wrap; gap: 12px; }
+#section-mon-gpu .toggle { flex: none; }
+#section-mon-gpu .gpu-thermal-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr)); }
+#section-mon-gpu .nv-set-val { color: var(--text); }
+.big-stat-card, .gpu-gauge-card { min-width: 0; overflow-wrap: anywhere; }

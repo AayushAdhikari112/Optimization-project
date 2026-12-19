@@ -27,102 +27,6 @@ window.runOptToggle = function(input) {
     window.openChanges('catalog')
 }
 
-// ─── Tweak Details Drawer ─────────────────────────────────────────
-let currentDrawerCard = null;
-
-window.closeTweakDrawer = function() {
-    const drawer = document.getElementById('tweakDetailsDrawer');
-    if (!drawer) return;
-    drawer.classList.remove('active');
-    drawer.setAttribute('aria-hidden', 'true');
-    currentDrawerCard = null;
-};
-
-window.openTweakDetails = function(card) {
-    const drawer = document.getElementById('tweakDetailsDrawer');
-    if (!drawer) return;
-
-    currentDrawerCard = card;
-    const title = card.querySelector('.pc-title')?.textContent.trim() || 'Optimization Detail';
-    const pill = card.querySelector('.pc-pill')?.textContent.trim() || 'Tweak';
-    const desc = card.querySelector('.pc-desc')?.textContent.trim() || 'System performance optimization.';
-
-    const titleEl = document.getElementById('tweakDrawerTitle');
-    const catEl = document.getElementById('tweakDrawerCategory');
-    const descEl = document.getElementById('tweakDrawerDesc');
-    const cmdCode = document.getElementById('tweakDrawerCmdCode');
-    const statusText = document.getElementById('tweakDrawerStatusText');
-    const actionContainer = document.getElementById('tweakDrawerActionContainer');
-
-    if (titleEl) titleEl.textContent = title;
-    if (catEl) catEl.textContent = pill;
-    if (descEl) descEl.textContent = desc;
-
-    if (statusText) statusText.textContent='Reference only'
-    if (cmdCode) cmdCode.closest('.tweak-drawer-section').hidden=true
-    drawer.querySelectorAll('.tweak-drawer-meta-grid,.tweak-drawer-section:last-child').forEach(el=>el.hidden=true)
-    if(actionContainer){
-        const btn=document.createElement('button')
-        btn.className='btn btn-primary'
-        btn.textContent='Open Change Center'
-        btn.onclick=()=>{window.closeTweakDrawer(); window.openChanges('catalog')}
-        actionContainer.replaceChildren(btn)
-    }
-    drawer.classList.add('active');
-    drawer.setAttribute('aria-hidden', 'false');
-};
-
-window.initTweakCardDetails = function() {
-    document.querySelectorAll('.section-apply-all,[onclick*="runOpt"],[onchange*="runOpt"]').forEach(control=>{
-        control.disabled=true
-        control.title='Unverified legacy operation. Review the Change Center for supported actions.'
-        if(control.tagName==='BUTTON') control.textContent='Reference only'
-        const label=control.closest('.pc-toggle-wrap')?.querySelector('.pc-toggle-label')
-        if(label) label.textContent='Reference only'
-    })
-    document.querySelectorAll('.premium-card').forEach(card => {
-        if (card.dataset.tweakDrawerBound) return;
-        card.dataset.tweakDrawerBound = 'true';
-
-        // Stop propagation on interactive controls so toggle/button click won't open drawer
-        card.querySelectorAll('input, label, button, .pc-toggle-wrap, .run-btn').forEach(ctrl => {
-            ctrl.addEventListener('click', (e) => {
-                e.stopPropagation();
-            });
-        });
-
-        // Clicking anywhere on the card opens the details drawer
-        card.addEventListener('click', () => {
-            window.openTweakDetails(card);
-        });
-    });
-
-    const drawer = document.getElementById('tweakDetailsDrawer');
-    if (drawer && !drawer.dataset.bound) {
-        drawer.dataset.bound = 'true';
-        document.getElementById('tweakDrawerCloseBtn')?.addEventListener('click', window.closeTweakDrawer);
-        drawer.addEventListener('click', (e) => {
-            if (e.target === drawer) window.closeTweakDrawer();
-        });
-        document.getElementById('tweakDrawerCopyBtn')?.addEventListener('click', () => {
-            const code = document.getElementById('tweakDrawerCmdCode')?.textContent || '';
-            if (code) {
-                navigator.clipboard.writeText(code).then(() => {
-                    const btn = document.getElementById('tweakDrawerCopyBtn');
-                    if (btn) {
-                        btn.textContent = '✓ Copied';
-                        setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
-                    }
-                }).catch(() => {});
-            }
-        });
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') window.closeTweakDrawer();
-        });
-    }
-};
-
-
 // ─── Clock ────────────────────────────────────────────────────
 function updateClock() {
     const el = document.getElementById('currentTime')
@@ -270,20 +174,19 @@ function initializeFirstRunExperience() {
 
 // ─── Navigation ───────────────────────────────────────────────
 const sectionTitles = {
-    toolbox: 'Toolbox',
     utilities: 'Utility Center',
     changes: 'Change Center',
     'software-install': 'Software Manager',
     dashboard:        'System Overview',
     'mon-overview':   'System Monitor — Overview',
     'mon-cpu':        'System Monitor — CPU',
-    'mon-ram':        'System Monitor — RAM',
+    'mon-ram':        'Memory',
     'mon-gpu':        'System Monitor — GPU',
-    'mon-disk':       'System Monitor — Disk I/O',
+    'mon-disk':       'Disk Monitor',
     'mon-network':    'System Monitor — Network',
     'mon-thermal':    'System Monitor — Thermal',
-    'cl-windows':     'Disk & System Cleanup',
-    'cl-browser':     'Network & TCP/IP Reset',
+    'cl-windows':     'Disk Cleanup',
+    'cl-browser':     'Network Reset',
     'cl-dev':         'Cleaner — Developer Cache',
     'cl-large':       'Cleaner — Large Files',
     'cl-dupes':       'Cleaner — Duplicate Finder',
@@ -296,18 +199,18 @@ const sectionTitles = {
     'perf-gaming':    'Extreme Gaming',
     'perf-cpu':       'CPU Tweaks',
     'perf-gpu':       'GPU Tweaks',
-    'diag-health':    'System Health',
+    'diag-health':    'System Information',
     'diag-disk':      'Diagnostics — Disk Health',
     'diag-integrity': 'Diagnostics — Windows Integrity',
     'diag-net':       'Diagnostics — Network Diagnostics',
     'diag-thermal':   'Diagnostics — Thermal Monitor',
     'diag-battery':   'Diagnostics — Battery',
-    'win-ui':         'Windows 10 Tweaks',
+    'win-ui':         'Windows UI',
     'win-features':   'Windows 11 Tweaks',
     'win-services':   'Services Manager',
     'win-input':      'Input Optimization',
     'priv-telemetry': 'Privacy — Telemetry',
-    'res-backups':    'Revert — Backups',
+    'res-backups':    'Restore Center',
     'res-history':    'Revert — Change History',
     'res-undo':       'Revert — Undo',
     'net-adapter':    'Network — Adapter Settings',
@@ -365,19 +268,6 @@ function getSectionLoaders() {
 }
 
 const loadedSections = new Set()
-const appLayout = document.getElementById('appLayout')
-const mobileNavToggle = document.getElementById('mobileNavToggle')
-const navScrim = document.getElementById('navScrim')
-
-function setMobileNavOpen(open) {
-    appLayout?.classList.toggle('nav-open', open)
-    mobileNavToggle?.setAttribute('aria-expanded', String(open))
-    mobileNavToggle?.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation')
-    if (mobileNavToggle) mobileNavToggle.title = open ? 'Close navigation' : 'Open navigation'
-}
-
-mobileNavToggle?.addEventListener('click', () => setMobileNavOpen(!appLayout?.classList.contains('nav-open')))
-navScrim?.addEventListener('click', () => setMobileNavOpen(false))
 
 // ─── Persona Profiles & 1-Click DNS Handlers ──────────────────
 function initPersonaProfiles() {
@@ -417,31 +307,15 @@ function initDnsSwitcher() {
     });
 }
 
-// Promise that resolves once section HTML has been injected into the DOM
-let _sectionsReadyResolve;
-const sectionsReady = new Promise(res => { _sectionsReadyResolve = res; });
-document.addEventListener('sectionsLoaded', () => {
-    _sectionsReadyResolve();
-    setTimeout(window.initTweakCardDetails, 30);
-    setTimeout(initPersonaProfiles, 40);
-    setTimeout(initDnsSwitcher, 50);
-});
-// If sections were already injected synchronously (Electron), resolve immediately
-if (document.getElementById('sections-container')?.children.length > 0) {
-    _sectionsReadyResolve();
-    setTimeout(window.initTweakCardDetails, 30);
-    setTimeout(initPersonaProfiles, 40);
-    setTimeout(initDnsSwitcher, 50);
-}
-sectionsReady.then(() => {
-    setTimeout(window.initTweakCardDetails, 50);
-    setTimeout(initPersonaProfiles, 60);
-    setTimeout(initDnsSwitcher, 70);
-});
+window.sectionsReady.then(() => {
+    window.initTweakCardDetails()
+    initPersonaProfiles()
+    initDnsSwitcher()
+})
 
 async function navigateTo(sectionId) {
     // Wait for async section HTML to land in the DOM
-    await sectionsReady;
+    await window.sectionsReady
 
     // Remove active from all navs
     document.querySelectorAll('.nav-item, .nav-sub').forEach(el => el.classList.remove('active'))
@@ -465,7 +339,6 @@ async function navigateTo(sectionId) {
     const target = document.getElementById('section-' + sectionId)
     if (target) {
         target.classList.add('active')
-        window.toolbox?.onNavigate(sectionId)
         window.gamingPage?.navigate(sectionId)
         if (sectionId === 'changes') window.renderChanges()
         if (sectionId === 'utilities') window.renderUtility()
@@ -522,7 +395,7 @@ document.querySelectorAll('.nav-group-header').forEach(header => {
 const pageSearch = document.getElementById('pageSearch')
 if (pageSearch) {
     const searchTargets = {
-        'toolbox':'toolbox', 'change center':'changes', 'preferences':'changes', 'audit':'changes',
+        'change center':'changes', 'preferences':'changes', 'audit':'changes',
         'utility': 'utilities', 'doctor': 'utilities',
         'dark mode': 'settings',
         'slow startup': 'perf-startup',
@@ -542,22 +415,13 @@ if (pageSearch) {
     pageSearch.addEventListener('input', () => {
         const query = pageSearch.value.trim().toLowerCase()
         document.querySelectorAll('.nav-item').forEach(item => {
-            item.hidden = query !== '' && !item.textContent.toLowerCase().includes(query) && !(item.dataset.section === 'toolbox' && window.toolbox?.find(query)) && !(item.dataset.section === 'utilities' && window.findUtility(query))
+            item.hidden = query !== '' && !item.textContent.toLowerCase().includes(query) && !(item.dataset.section === 'utilities' && window.findUtility(query))
         })
     })
 
     pageSearch.addEventListener('keydown', event => {
         if (event.key === 'Enter') {
             const query = pageSearch.value.trim().toLowerCase()
-            const match = query && !Object.hasOwn(searchTargets,query) && window.toolbox?.find(query)
-            if (match) {
-                event.preventDefault()
-                pageSearch.value = ''
-                pageSearch.dispatchEvent(new Event('input'))
-                pageSearch.blur()
-                window.toolbox.open(match.id)
-                return
-            }
             const tool=window.findUtility(query)
             if(tool) {
                 event.preventDefault()
@@ -577,7 +441,7 @@ if (pageSearch) {
     document.addEventListener('keydown', event => {
         if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
             event.preventDefault()
-            if (window.toolbox) return window.toolbox.palette()
+            if (document.querySelector('dialog[open]')) return
             if (matchMedia('(max-width: 1024px)').matches) setMobileNavOpen(true)
             pageSearch.focus()
             pageSearch.select()
@@ -678,15 +542,15 @@ function renderStats(data) {
     if (!data) return
 
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val }
-    const setW = (id, pct) => { const el = document.getElementById(id); if (el) el.style.width = Math.min(pct, 100) + '%' }
+    const setW = (id, pct) => { const el = document.getElementById(id); if (el) el.style.width = (Number.isFinite(pct) ? Math.max(0,Math.min(pct,100)) : 0) + '%' }
 
     // ── Dashboard stat cards ──
     set('cpuOverviewValue', (data.cpu == null ? '—' : data.cpu + '%'))
     setW('cpuOverviewBar', data.cpu)
     set('cpuTempBadge', data.cpuTemp ? data.cpuTemp + ' °C' : 'Unavailable')
-    set('ramOverviewUsed', data.ramUsed + ' GB')
-    set('ramOverviewTotal', data.ramTotal)
-    set('ramPctBadge', data.ramPct + '% used')
+    set('ramOverviewUsed', data.ramUsed == null ? '—' : data.ramUsed + ' GB')
+    set('ramOverviewTotal', data.ramTotal ?? '—')
+    set('ramPctBadge', data.ramPct == null ? '—' : data.ramPct + '% used')
     setW('ramOverviewBar', data.ramPct)
     set('diskOverviewValue', (data.diskPct == null ? '—' : data.diskPct + '%'))
     setW('diskOverviewBar', data.diskPct)
@@ -732,7 +596,7 @@ function renderStats(data) {
     }
 
     // Keep the dedicated GPU Monitor section live too
-    if (document.getElementById('section-gpu-monitor')?.classList.contains('active')) {
+    if (document.getElementById('section-mon-gpu')?.classList.contains('active')) {
         updateGpuMonitorLive(data)
     }
 
@@ -834,6 +698,7 @@ function updateThermalCard(tempId, barId, statusId, temp, label) {
 }
 
 function formatUptime(sec) {
+    if (!Number.isFinite(sec)) return "—"
     const h = Math.floor(sec / 3600)
     const m = Math.floor((sec % 3600) / 60)
     return h + 'h ' + m + 'm'

@@ -47,7 +47,7 @@
 
 #section-diag-health .sysinfo-title {
   margin: 0;
-  font-size: 32px;
+  font-size: 22px;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.04em;
@@ -300,7 +300,7 @@
 #section-diag-health .si-badge-violet {
   background: rgba(35,197,138,.12);
   border-color: rgba(35,197,138,.4);
-  color: #9de9c9;
+  color: var(--text);
 }
 
 #section-diag-health .si-dot {
@@ -416,7 +416,7 @@
   }
 
   #section-diag-health .sysinfo-title {
-    font-size: 30px;
+    font-size: 22px;
   }
 
   #section-diag-health .si-os-hero {
@@ -647,13 +647,14 @@
 #section-diag-health .hw-core-table {
   border: 1px solid var(--border);
   border-radius: 14px;
-  overflow: hidden;
+  overflow-x: auto;
   background: rgba(15,18,23,0.8);
 }
 
 #section-diag-health .hw-core-header,
 #section-diag-health .hw-core-row {
   display: grid;
+  min-width: 430px;
   grid-template-columns: 80px 100px 90px 1fr;
   gap: 12px;
   padding: 10px 14px;
@@ -741,6 +742,7 @@
 }
 
 #section-diag-health .hw-drive-top {
+  flex-wrap: wrap; overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -822,7 +824,7 @@
 #section-diag-health .hw-driver-table {
   border: 1px solid var(--border);
   border-radius: 12px;
-  overflow: hidden;
+  overflow-x: auto;
 }
 
 #section-diag-health .hw-driver-row {
@@ -1068,3 +1070,13 @@
 .ha-good-item::before { content: '✓'; }
 .ha-loading { color: var(--text3); font-size: 13px; }
 .ha-issues, .ha-good { display: flex; flex-direction: column; gap: 6px; }
+
+#systemSummary:empty { display: none; }
+#systemSummary { padding: 12px 16px; border-radius: 10px; background: var(--surface2); line-height: 1.6; overflow-wrap: anywhere; }
+#section-diag-health .sysinfo-header { margin-bottom: 0; }
+#section-diag-health .si-tabs { scrollbar-width: thin; }
+#section-diag-health .si-tabs::-webkit-scrollbar { display: block; height: 6px; }
+#section-diag-health .si-tab { min-height: 38px; }
+@media (max-width: 600px) {
+  #section-diag-health :is(.si-btn,.si-tab) { min-height: 44px; }
+}

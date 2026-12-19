@@ -1,0 +1,66 @@
+/* Standalone installer: constrain the panes before allowing their content to wrap. */
+.main-viewport, .content-container, .maintenance-container, .maintenance-module-viewport,
+.software-page-container, .software-content-split, .software-cards-viewport,
+.search-input-wrapper, .controls-right-actions, .app-card, .drawer-app-meta {
+  min-width: 0;
+  min-height: 0;
+}
+.sidebar, .drawer-panel, .queue-panel-body { overflow-y: auto; }
+.software-controls-bar, .controls-right-actions, .card-badges-row, .drawer-header,
+.queue-panel-header, .banner-notice { flex-wrap: wrap; }
+.search-input-wrapper { flex: 1 1 180px; }
+.subnav-tab-btn { flex: none; }
+.sort-select, .controls-right-actions > * { max-width: 100%; }
+.placeholder-view-container, .queue-job-item, .drawer-panel, .app-card { overflow-wrap: anywhere; }
+.action-bar-container {
+  position: static;
+  flex: none;
+  width: 100%;
+  max-height: 35dvh;
+  overflow-y: auto;
+  transform: none;
+  border-radius: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--bg-sidebar);
+}
+.action-bar-container.hidden { display: none; }
+.action-bar-container > div { flex-wrap: wrap; }
+.content-container { flex: 1; }
+.software-cards-viewport { padding-bottom: 24px; }
+@media (max-width: 1050px) {
+  .sidebar { width: 200px; min-width: 200px; padding: 14px 10px; }
+  .maintenance-header { padding: 16px 18px 0; }
+  .software-controls-bar, .software-cards-viewport { padding: 16px 18px; }
+  .software-filter-sidebar { width: 190px; min-width: 190px; padding: 16px 10px; }
+}
+@media (max-width: 860px), (max-height: 560px) {
+  .maintenance-container, .software-page-container { height: auto; }
+  .maintenance-module-viewport, .software-page-container, .software-content-split,
+  .software-cards-viewport { flex: none; overflow: visible; }
+  .software-content-split { flex-direction: column; }
+  .software-filter-sidebar { width: 100%; min-width: 0; max-height: 200px; border-right: 0; border-bottom: 1px solid var(--border-subtle); }
+  .filter-list { flex-flow: row wrap; gap: 6px; }
+  .filter-item-btn { width: auto; }
+  .placeholder-view-container { padding: 24px 8px; }
+}
+@media (max-width: 720px) {
+  .app-layout { flex-direction: column; height: 100dvh; }
+  .sidebar { width: 100%; flex: none; padding: 8px; border-right: none; border-bottom: 1px solid var(--border-subtle); }
+  .sidebar-brand, .sidebar-footer { display: none; }
+  .nav-list { flex-direction: row; overflow-x: auto; gap: 4px; }
+  .nav-list li { flex: 1 0 auto; }
+  .nav-item-btn { justify-content: center; gap: 4px; min-height: 44px; padding: 8px; }
+  .nav-item-content { gap: 5px; }
+  .controls-right-actions { gap: 8px; }
+  .software-controls-bar { gap: 12px; }
+  .search-input-wrapper { max-width: none; flex-basis: 100%; }
+  .drawer-panel { max-width: 100%; padding: 16px; }
+  .queue-panel-container { right: 8px; max-width: calc(100vw - 16px); }
+  .action-bar-container { padding: 10px; }
+}
+@media (max-width: 420px) {
+  .nav-item-content .nav-icon { display: none; }
+  .nav-item-btn { font-size: 13px; }
+}

@@ -1,5 +1,21 @@
 # OptiCore
 
+## UI development
+
+The web preview and main Electron dashboard share [dashboard.html](ui/dashboard.html)
+and [dashboard-v5.css](ui/dashboard-v5.css). Register a new section fragment once
+in [sections.js](ui/modules/js/sections.js). Keep markup in `ui/modules/html`,
+behavior in `ui/modules/js`, and styles in `ui/modules/css`. Shared sidebar and
+tab behavior lives in [navigation.js](ui/modules/js/navigation.js). The standalone
+installer has its own [responsive layout](ui/src/renderer/responsive.css).
+
+Run `npm run test:layout` from `ui` to build the installer and check the
+dashboard, login and installer in an isolated Electron window. The check uses
+fixtures, blocks external HTTP requests and tests five viewport sizes. It
+reports duplicate IDs, horizontal overflow, button clipping and overlapping
+controls. Tables can scroll inside their own containers. Set `LAYOUT_SHOTS=1`
+to save selected screenshots under `ui/dist` for visual review.
+
 ## Extreme Gaming
 
 Open Extreme Gaming in the sidebar or visit `/#gaming` in the web preview.
@@ -32,20 +48,6 @@ items. No registry, service, security, driver or anti-cheat changes are made
 by the session engine. Compare matched PresentMon CSV captures in Benchmark
 or configure PresentMon Console through `OPTICORE_PRESENTMON` for live capture.
 Reports stay in the current window. Missing metrics display a dash.
-
-## Toolbox
-
-Open Toolbox from the sidebar or go to `/#toolbox` in the web preview.
-Press **Ctrl+K** to search tools and pages, use the arrow keys to select a result,
-and press Enter to open it. Esc dismisses the launcher. Star tools to assign
-**Ctrl+Alt+1** through **Ctrl+Alt+9** in the order you added them. These shortcuts
-work inside OptiCore outside text fields. Favorites and the last eight tool IDs
-are saved locally. Clear the list from Recent.
-
-File organizer and Batch rename export copies in a ZIP, leaving originals
-unchanged. The clipboard shelf only keeps snippets you paste and pin. Snippets
-and the focus timer last until you reload or close the window. The Windows
-cards link to Utility Center and follow its desktop and web availability rules.
 
 ## Change Center
 

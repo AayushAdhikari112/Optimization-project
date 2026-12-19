@@ -567,42 +567,6 @@ body {
   transform: none !important;
 }
 
-/* Drawer & Modals */
-.tweak-drawer-panel {
-  background: #ffffff !important;
-  border-left: 1px solid #e2e8f0 !important;
-  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.08) !important;
-}
-
-.tweak-drawer-header {
-  border-bottom: 1px solid #e2e8f0 !important;
-}
-
-.tweak-drawer-title {
-  color: #0f172a !important;
-}
-
-.tweak-drawer-desc {
-  color: #475569 !important;
-}
-
-.tweak-drawer-meta-card {
-  background: #f8fafc !important;
-  border: 1px solid #e2e8f0 !important;
-  border-radius: 6px !important;
-}
-
-.tweak-drawer-cmd-box {
-  background: #f1f5f9 !important;
-  border: 1px solid #e2e8f0 !important;
-  border-radius: 6px !important;
-  color: #0f172a !important;
-}
-
-.tweak-drawer-footer {
-  border-top: 1px solid #e2e8f0 !important;
-}
-
 /* Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;

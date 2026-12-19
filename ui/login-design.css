@@ -39,6 +39,11 @@
     }
 }
 
+html { display: block; overflow: auto; }
+body { min-height: 100dvh; height: auto; overflow: visible; }
+.left-panel, .right-panel, .form-container { min-width: 0; }
+.left-hero, .form-header, .left-footer { overflow-wrap: anywhere; }
+.left-footer, .form-options { flex-wrap: wrap; gap: 8px; }
 html,
 body {
     background: var(--login-bg);
@@ -270,13 +275,13 @@ input:focus-visible {
     }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
     html,
     body {
         width: 100%;
         height: auto;
         min-height: 100%;
-        overflow: auto;
+        overflow: visible;
     }
 
     body {

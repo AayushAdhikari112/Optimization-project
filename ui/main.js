@@ -32,7 +32,7 @@ async function approveAction(event, action) {
 }
 ipcMain.handle('dashboard:sections',event=>{
     verifyDashboard(event)
-    return ['monitor','cleanup','performance','diagnostics','privacy-security','misc','windows','restore','network','hardware-info','software']
+    return require('./modules/js/sections.js')
       .map(name=>fs.readFileSync(path.join(__dirname,'modules','html',name+'.html'),'utf8')).join('\n')
 })
 ipcMain.handle('change',async(event,action,args)=>{

@@ -260,6 +260,8 @@ function initSettingsNav() {
     const grid = document.querySelector('#section-settings .settings-grid')
     if (!navBar || !grid) return
 
+    if (navBar.dataset.bound) return
+    navBar.dataset.bound = 'true'
     const tabs = navBar.querySelectorAll('.settings-nav-tab')
     const panels = grid.querySelectorAll('.settings-panel')
     const searchInput = document.getElementById('settingsQuickSearch')

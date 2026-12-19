@@ -10,6 +10,7 @@
     "demo": "npm run build && node scripts/start.mjs . --demo",
     "standalone": "node scripts/start.mjs dist/main/index.js",
     "build": "node scripts/build.mjs",
+    "test:layout": "npm run build && node scripts/start.mjs scripts/layout-check.cjs",
     "test": "npm run build && node --test tests/*.test.cjs",
     "package": "npm run build && electron-packager . OptiCore --platform=win32 --arch=x64 --out=release --overwrite"
   },

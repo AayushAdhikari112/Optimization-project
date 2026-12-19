@@ -68,5 +68,6 @@ await Promise.all([
 await Promise.all([
   cp(path.join(root, 'src/renderer/index.html'), path.join(output, 'renderer/index.html')),
   cp(path.join(root, 'src/renderer/styles.css'), path.join(output, 'renderer/styles.css')),
+  cp(path.join(root, 'src/renderer/responsive.css'), path.join(output, 'renderer/responsive.css')),
   cp(path.join(root, 'catalog'), path.join(output, 'catalog'), { recursive: true }),
 ])

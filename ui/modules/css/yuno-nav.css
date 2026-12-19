@@ -314,7 +314,7 @@ input:checked + .toggle-slider::before {
 .opt-rec-text  { font-size: 13px; font-weight: 700; color: var(--accent3); }
 .opt-why { font-size: 12.5px; color: var(--text2); line-height: 1.6; padding: 10px 14px; background: rgba(255,255,255,0.02); border-radius: 8px; }
 .opt-why strong { color: var(--accent3); margin-right: 4px; }
-.opt-actions { display: flex; gap: 10px; }
+.opt-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn-keep, .btn-disable {
     flex: 1; padding: 9px 16px;
     border-radius: 8px; font-size: 13px; font-weight: 600;

@@ -310,7 +310,7 @@
     manage.dataset.ready='true';
     manage.onclick=()=>window.openUtility('software');
     const badge=document.querySelector('.sw-status-badge');
-    window.utilityCall('winget').then(version=>{if(badge) badge.textContent='WinGet '+version})
+    window.utilityCall('winget').then(version=>{if(badge) badge.textContent=version?'WinGet '+version:'WinGet unavailable'})
       .catch(()=>{if(badge) badge.textContent='WinGet unavailable'});
     await loadCatalog();
     renderBundles();

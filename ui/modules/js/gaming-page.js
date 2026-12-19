@@ -256,6 +256,5 @@
   if(location.hash==='#gaming') navigateTo('perf-gaming')
   window.addEventListener('hashchange',()=>{
     if(location.hash==='#gaming') navigateTo('perf-gaming')
-    if(location.hash==='#toolbox') navigateTo('toolbox')
   })
 })()
