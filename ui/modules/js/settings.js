@@ -3,7 +3,7 @@
 const preferenceDefaults = {
     theme: 'dark',
     density: 'comfortable',
-    motion: 'full',
+    motion: 'false',
     confirmChanges: 'false',
     language: 'en',
     appMode: 'simple',
@@ -54,18 +54,37 @@ const preferenceDefaults = {
 }
 
 function applyAppearancePreferences() {
-    const theme = localStorage.getItem('opticore.theme') || preferenceDefaults.theme
-    const density = localStorage.getItem('opticore.density') || preferenceDefaults.density
-    const motion = localStorage.getItem('opticore.motion') || preferenceDefaults.motion
+    const root = document.documentElement
+    const get = key => localStorage.getItem(`opticore.${key}`) || preferenceDefaults[key]
+    const theme = get('theme')
 
-    if (theme === 'system') delete document.documentElement.dataset.theme
-    else document.documentElement.dataset.theme = theme
+    if (theme === 'system') delete root.dataset.theme
+    else root.dataset.theme = theme
 
-    if (density === 'compact') document.documentElement.dataset.density = density
-    else delete document.documentElement.dataset.density
+    // Each of these is a real, visible effect (see css/settings-plus.css).
+    if (get('density') === 'compact') root.dataset.density = 'compact'
+    else delete root.dataset.density
 
-    if (motion === 'reduce') document.documentElement.dataset.motion = motion
-    else delete document.documentElement.dataset.motion
+    // "Reduce motion" is a checkbox, so it stores 'true'/'false'. Older builds stored 'reduce'.
+    const motion = get('motion')
+    if (motion === 'true' || motion === 'reduce') root.dataset.motion = 'reduce'
+    else delete root.dataset.motion
+
+    if (get('fontSize') === 'large') root.dataset.fontsize = 'large'
+    else delete root.dataset.fontsize
+
+    if (get('highContrast') === 'true') root.dataset.contrast = 'high'
+    else delete root.dataset.contrast
+}
+
+function notify(message, kind) {
+    if (typeof window.ocToast === 'function') window.ocToast(message, kind)
+    else console.info(message)
+}
+
+function askConfirm(message, confirmLabel) {
+    if (typeof window.ocConfirm === 'function') return window.ocConfirm(message, confirmLabel)
+    return Promise.resolve(window.confirm(message))
 }
 
 function readStoredBool(key, fallback) {
@@ -142,7 +161,7 @@ function bindSettings() {
         const val = localStorage.getItem(`opticore.${key}`)
         if (!control) return
         if (control.type === 'checkbox') {
-            control.checked = val === null ? fallback : val === 'true'
+            control.checked = val === null ? fallback === 'true' : val === 'true'
             return
         }
         control.value = val === null ? fallback : val
@@ -163,7 +182,7 @@ function bindSettings() {
         const handler = () => {
             const value = control.type === 'checkbox' ? String(control.checked) : control.value
             localStorage.setItem(`opticore.${key}`, value)
-            if (key === 'theme' || key === 'density' || key === 'motion') {
+            if (['theme', 'density', 'motion', 'fontSize', 'highContrast'].includes(key)) {
                 applyAppearancePreferences()
             }
             if (key === 'appMode') {
@@ -180,8 +199,8 @@ function bindSettings() {
         assignChange(key, control)
     })
 
-    controls.resetSettingsBtn?.addEventListener('click', () => {
-        if (!window.confirm('Restore the default OptiCore preferences?')) return
+    controls.resetSettingsBtn?.addEventListener('click', async () => {
+        if (!(await askConfirm('Restore all preferences to their defaults?', 'Reset'))) return
         Object.entries(preferenceDefaults).forEach(([key, value]) => {
             localStorage.setItem(`opticore.${key}`, value)
         })
@@ -193,19 +212,22 @@ function bindSettings() {
             else control.value = fallback
         })
         if (controls.versionLabel) controls.versionLabel.textContent = preferenceDefaults.aboutVersion
+        localStorage.setItem('opticore.mode', preferenceDefaults.appMode)
+        document.dispatchEvent(new CustomEvent('opticore:settings-imported'))
+        notify('Preferences restored to defaults')
     })
 
     controls.clearHistoryBtn?.addEventListener('click', () => {
         const history = localStorage.getItem('opticore.history') || '[]'
         localStorage.setItem('opticore.history', '[]')
-        window.alert('History and logs were cleared.')
+        notify('History and logs cleared')
         console.info('OptiCore history cleared', history)
     })
 
     controls.clearCacheBtn?.addEventListener('click', () => {
         localStorage.removeItem('opticore.cache')
         localStorage.removeItem('opticore.history')
-        window.alert('Local OptiCore cache was cleared.')
+        notify('Local cache cleared')
     })
 
     controls.exportSettingsBtn?.addEventListener('click', () => {
@@ -233,14 +255,22 @@ function bindSettings() {
             reader.onload = () => {
                 try {
                     const payload = JSON.parse(String(reader.result || '{}'))
+                    let applied = 0
                     Object.entries(payload).forEach(([key, value]) => {
-                        if (Object.prototype.hasOwnProperty.call(preferenceDefaults, key)) {
-                            localStorage.setItem(`opticore.${key}`, String(value))
-                        }
+                        if (!Object.prototype.hasOwnProperty.call(preferenceDefaults, key)) return
+                        const control = controls[key]
+                        // Reject values a select no longer offers, so a stale export cannot blank a control.
+                        if (control && control.tagName === 'SELECT' && ![...control.options].some(o => o.value === String(value))) return
+                        localStorage.setItem(`opticore.${key}`, String(value))
+                        if (control) setFromStorage(key, preferenceDefaults[key], control)
+                        applied++
                     })
-                    window.alert('Settings imported. Please refresh the app.')
+                    applyAppearancePreferences()
+                    localStorage.setItem('opticore.mode', localStorage.getItem('opticore.appMode') || 'simple')
+                    document.dispatchEvent(new CustomEvent('opticore:settings-imported'))
+                    notify(applied + ' settings imported')
                 } catch {
-                    window.alert('Unable to import settings. Please check the file format.')
+                    notify('That file is not a valid OptiCore settings export', 'error')
                 }
             }
             reader.readAsText(file)
@@ -249,7 +279,7 @@ function bindSettings() {
     })
 
     controls.openLogFolderBtn?.addEventListener('click', () => {
-        window.alert('Log folder is not yet connected to a real file system path in this demo build.')
+        notify('Log folder is only available in the desktop app', 'warn')
     })
 
     initSettingsNav()

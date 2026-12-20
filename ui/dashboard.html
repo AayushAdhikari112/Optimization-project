@@ -13,10 +13,12 @@
             if (theme && theme !== 'system') document.documentElement.dataset.theme = theme;
             else if (!theme) document.documentElement.dataset.theme = 'dark';
             if (density === 'compact') document.documentElement.dataset.density = density;
-            if (motion === 'reduce') document.documentElement.dataset.motion = motion;
+            if (motion === 'reduce' || motion === 'true') document.documentElement.dataset.motion = 'reduce';
+            if (localStorage.getItem('opticore.fontSize') === 'large') document.documentElement.dataset.fontsize = 'large';
+            if (localStorage.getItem('opticore.highContrast') === 'true') document.documentElement.dataset.contrast = 'high';
         } catch {}
     </script>
-    <link rel="stylesheet" href="dashboard-v5.css?v=10">
+    <link rel="stylesheet" href="dashboard-v5.css?v=13">
 </head>
 <body>
 
@@ -345,7 +347,7 @@ window.onerror = function(msg, url, line, col, error) {
 <script src="modules/js/tweak-drawer.js"></script>
 <script src="modules/js/navigation.js"></script>
 <script src="modules/js/core.js?v=5"></script>
-    <script src="modules/js/settings.js?v=1"></script>
+    <script src="modules/js/settings.js?v=2"></script>
     <script src="modules/js/monitor.js?v=2"></script>
     <script src="modules/js/memory-helpers.js?v=1"></script>
     <script src="modules/js/memory-optimization.js?v=1"></script>
@@ -358,6 +360,7 @@ window.onerror = function(msg, url, line, col, error) {
 <script src="modules/js/safety-center.js?v=1"></script>
 <script src="modules/js/ui-rich.js?v=1"></script>
 <script src="modules/js/motion-rich.js?v=2"></script>
+<script src="modules/js/settings-plus.js?v=2"></script>
 
 
 
